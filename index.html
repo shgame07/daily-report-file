@@ -41,7 +41,7 @@ h1{font-size:clamp(2.25rem,5vw,3.8rem);line-height:1.28;letter-spacing:-.045em;m
 .section-head{max-width:650px;margin:0 auto 34px;text-align:center}.kicker{color:var(--blue);font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 h2{font-size:clamp(1.65rem,3.4vw,2.4rem);line-height:1.35;letter-spacing:-.025em;margin:8px 0 11px}
 .section-head p{margin:0;color:var(--muted)}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .feature{padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
 .feature-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:var(--pale);font-size:1.28rem}
 .feature h3{margin:15px 0 5px;font-size:1.07rem}.feature p{margin:0;color:var(--muted);font-size:.93rem}
@@ -62,7 +62,8 @@ h2{font-size:clamp(1.65rem,3.4vw,2.4rem);line-height:1.35;letter-spacing:-.025em
 .release h3{margin:5px 0 4px;font-size:1.04rem}.release p{margin:0;color:var(--muted);font-size:.93rem}
 .more{margin-top:18px;border:1px solid var(--line);border-radius:12px;background:#fff}
 .more summary{padding:13px 16px;color:var(--blue-dark);font-weight:750;cursor:pointer}
-.more-list{padding:0 18px 12px}
+.more-list{padding:0 18px 12px}.more .release-item{padding:13px 0}
+.demo-tabs{display:flex;gap:8px;margin:16px 0 12px}.demo-tabs button,.demo-filter button{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:8px;padding:8px 12px;font:inherit;font-size:.88rem;cursor:pointer}.demo-tabs button[aria-selected="true"],.demo-filter button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}.demo-filter{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:10px 0}.demo-filter small{color:var(--muted)}.demo-content{min-height:238px}.demo-card{padding:12px;margin:8px 0;border:1px solid var(--line);border-radius:10px;background:#fbfdfe}.demo-card strong{display:block}.demo-card p{margin:5px 0;color:#486171;font-size:.9rem}.demo-tags{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.demo-tags span{background:var(--pale);padding:2px 7px;border-radius:6px;font-size:.75rem;color:#315a72}.demo-check{display:flex;gap:9px;align-items:center}.demo-form{display:flex;gap:8px;margin-top:12px}.demo-form input,.demo-form select{min-width:0;padding:9px;border:1px solid var(--line);border-radius:8px;font:inherit}.demo-form input{flex:1}.demo-form button{border:0;border-radius:8px;background:var(--blue);color:white;font-weight:700;padding:9px 13px;cursor:pointer}.demo-note{margin-top:14px;color:var(--muted);font-size:.8rem}.site-version{text-align:center;margin:10px 0 0;font-size:.72rem;color:#8a9ba5}
 .download{padding:58px 0;background:#eaf5fb}
 .download-card{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:31px 34px;border-radius:17px;background:#fff;box-shadow:var(--shadow)}
 .download-card h2{margin:0 0 5px;font-size:1.55rem}.download-card p{margin:0;color:var(--muted);font-size:.92rem}
@@ -78,34 +79,26 @@ footer{padding:28px 0;color:var(--muted);font-size:.84rem}
   <div class="wrap nav">
     <a class="brand" href="./" aria-label="日報ファイル トップ"><span class="logo" aria-hidden="true">日</span><span>日報ファイル</span></a>
     <nav class="navlinks" aria-label="メインナビゲーション">
-      <a href="#features">できること</a><a href="#howto">使い方</a><a href="#updates">更新履歴</a>
+      <a href="#features">できること</a><a href="#preview">プレビュー</a><a href="#howto">使い方</a><a href="#updates">更新履歴</a>
     </nav>
-    <a class="nav-cta" href="app.html">アプリを開く <span aria-hidden="true">↗</span></a>
+    <a class="nav-cta" href="#download">ダウンロード <span aria-hidden="true">↓</span></a>
   </div>
 </header>
 <main id="main">
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="eyebrow"><span class="dot"></span> オフライン対応・無料配布 <span>v1.35</span></div>
+        <div class="eyebrow"><span class="dot"></span> オフライン対応・無料配布 <span>アプリ v1.35</span></div>
         <h1>日報も、予定も、<br>ひとつの場所に。</h1>
         <p class="lead">日報、ToDo、カレンダー、メモをまとめて管理。記録は自分のPCに保存する、ひとり用の日報アプリです。</p>
         <div class="actions">
-          <a class="btn primary" href="app.html">ブラウザで使う <span aria-hidden="true">→</span></a>
-          <a class="btn secondary" href="app.html" download="nippo-file-v1_35.html">HTMLを無料ダウンロード <span aria-hidden="true">↓</span></a>
+          <a class="btn primary" href="nippo-file-v1_35.html" download="nippo-file-v1_35.html">HTMLをダウンロード <span aria-hidden="true">↓</span></a>
+          <a class="btn secondary" href="#preview">操作プレビューを試す <span aria-hidden="true">→</span></a>
         </div>
         <p class="fine">Chrome / Edge 対応 · アカウント登録不要 · データは自分で選ぶPC内フォルダーへ</p>
-        <div class="tags"><span class="tag">日報と振り返り</span><span class="tag">ToDo・カレンダー</span><span class="tag">検索・タイムライン</span></div>
+        <div class="tags"><span class="tag">日報と振り返り</span><span class="tag">ToDo・カレンダー</span><span class="tag">メモとタグ</span><span class="tag">検索・タイムライン</span></div>
       </div>
-      <div class="preview" aria-label="日報ファイルの画面イメージ">
-        <div class="preview-top"><span class="preview-title">今日の記録</span><span class="today">● 保存済み</span></div>
-        <div class="preview-date">2026年12月13日（日）</div>
-        <h2>今日のToDo・予定</h2>
-        <div class="task"><span class="check done">✓</span><span>午前の打ち合わせ準備</span></div>
-        <div class="task"><span class="check"></span><span>資料の確認と共有</span></div>
-        <div class="task"><span class="check"></span><span>週の振り返りを書く</span></div>
-        <div class="note">日報・予定・メモを日付ごとにまとめて、あとから検索できます。</div>
-      </div>
+      <div class="preview demo-preview" id="preview" aria-label="日報ファイルの操作プレビュー"><div class="preview-top"><span class="preview-title">日報ファイルの操作プレビュー</span><span class="today">● お試し画面</span></div><div class="demo-tabs" role="tablist" aria-label="プレビュー画面"><button type="button" role="tab" aria-selected="true" data-demo-view="diary">日報</button><button type="button" role="tab" aria-selected="false" data-demo-view="todo">ToDo</button><button type="button" role="tab" aria-selected="false" data-demo-view="memo">メモ</button></div><div class="demo-filter" id="demo-filter" aria-label="タグで絞り込み"></div><div class="demo-content" id="demo-content" aria-live="polite"></div><p class="demo-note">タグで絞り込む、ToDoを完了にする、メモを追加する操作を試せます。ここでの変更は保存されません。実際に使うにはHTMLをダウンロードしてください。</p></div>
     </div>
   </section>
 
@@ -115,6 +108,7 @@ footer{padding:28px 0;color:var(--muted);font-size:.84rem}
       <div class="features">
         <article class="feature"><div class="feature-icon" aria-hidden="true">✍️</div><h3>日報と振り返り</h3><p>日付ごとにPlan・Do・Check・Actionを記録。前回のActionを次のPlanにつなげられます。</p></article>
         <article class="feature"><div class="feature-icon" aria-hidden="true">🗓️</div><h3>ToDoとカレンダー</h3><p>期限、繰り返し、サブタスクをまとめて管理。週のToDoと月のカレンダーを切り替えて確認できます。</p></article>
+        <article class="feature"><div class="feature-icon" aria-hidden="true">🏷️</div><h3>メモとタグで整理</h3><p>日報・ToDo・予定・メモに共通のタグを付けて管理。タグや期間で絞り込み、関連する記録をまとめて見返せます。</p></article>
         <article class="feature"><div class="feature-icon" aria-hidden="true">🔎</div><h3>検索とタイムライン</h3><p>日報・ToDo・予定・メモを横断して検索。タグや期間で絞り込み、時系列でも見返せます。</p></article>
       </div>
     </div>
@@ -135,11 +129,11 @@ footer{padding:28px 0;color:var(--muted);font-size:.84rem}
     <div class="wrap">
       <div class="section-head"><div class="kicker">How to start</div><h2>使い始めるのは、かんたん3ステップ</h2><p>アプリは無料でダウンロードできます。アカウント作成は不要です。</p></div>
       <div class="steps">
-        <article class="step"><h3>ブラウザで開くか、HTMLを保存</h3><p>Chrome または Edge でサイトから起動するか、下のボタンでHTMLファイルをダウンロードします。</p></article>
+        <article class="step"><h3>HTMLファイルをダウンロード</h3><p>ダウンロードしたファイルをPCに保存します。アプリ本体は1つのHTMLファイルです。</p></article>
         <article class="step"><h3>保存先フォルダーを選ぶ</h3><p>初回起動時に「新規登録」を選び、アプリ専用のフォルダーを指定します。</p></article>
-        <article class="step"><h3>日報を書き始める</h3><p>次回からは同じブラウザ・PCで開いて、同じ保存先フォルダーを選びます。</p></article>
+        <article class="step"><h3>日報を書き始める</h3><p>ダウンロードしたHTMLをChromeまたはEdgeで開き、日報・ToDo・予定・メモを管理します。</p></article>
       </div>
-      <p class="fine" style="text-align:center;margin-top:24px">フォルダーアクセス機能を使うため、Chrome または Edge の最新版をお使いください。保存先はブラウザごとに許可が必要です。</p>
+      <p class="fine" style="text-align:center;margin-top:24px">保存先フォルダーへのアクセスに対応したChromeまたはEdgeの最新版をお使いください。</p>
     </div>
   </section>
 
@@ -153,11 +147,43 @@ footer{padding:28px 0;color:var(--muted);font-size:.84rem}
         <article class="release-item"><div class="release-meta"><span class="version">v1.33</span><span>2026年12月11日</span></div><h3>使い方・仕様の検索を強化</h3><p>検索結果を関連度順に並べ、近い言葉や「〜したい」からも見つけやすくしました。更新履歴も検索できます。</p></article>
         <article class="release-item"><div class="release-meta"><span class="version">v1.32</span><span>2026年12月8日</span></div><h3>画面の表記と配置を整理</h3><p>用語をそろえ、狭い画面でのボタンや検索条件の配置を改善しました。</p></article>
         <article class="release-item"><div class="release-meta"><span class="version">v1.31</span><span>2026年12月8日</span></div><h3>ToDoとカレンダーの表示を統一</h3><p>週のToDoと月のカレンダーを同じタブで切り替え、期間や件数を見渡しやすくしました。</p></article>
-        <details class="more"><summary>さらに前の更新履歴を見る</summary><div class="more-list">
-          <article class="release-item"><div class="release-meta"><span class="version">v1.30</span><span>2026年12月8日</span></div><h3>今日の画面に最近の流れを追加</h3><p>ToDo・予定とカレンダーをひとつのタブにまとめ、日報・ToDo・予定・メモを時系列で見返せるようにしました。</p></article>
-          <article class="release-item"><div class="release-meta"><span class="version">v1.29</span><span>2026年12月8日</span></div><h3>日報にタイムラインを追加</h3><p>日報・ToDo・予定・メモを日付順に並べ、期間や種類、タグで絞り込めます。</p></article>
-          <article class="release-item"><div class="release-meta"><span class="version">v1.28</span><span>2026年12月8日</span></div><h3>日報・ToDo・予定・メモを横断して整理</h3><p>日報へのタグ付け、関連項目の表示、検索条件の保存、タグ別まとめを追加しました。</p></article>
-        </div></details>
+        <details class="more"><summary>初期からの更新履歴を見る（v1.30〜試作版・全35件）</summary><div class="more-list">
+<article class="release-item"><div class="release-meta"><span class="version">v1.30</span><span>2026年12月08日</span></div><p>(1)「ToDo・予定」と「カレンダー」を、1つのタブ「ToDo・カレンダー」にまとめました。見出しの「週 / 月」で切り替えます(週はToDoを早く見る画面、月はカレンダーで見渡す画面。中身はこれま…</p></article>
+<article class="release-item"><div class="release-meta"><span class="version">v1.29</span><span>2026年12月08日</span></div><p>日報タブに「タイムライン」を追加しました(見出しの「日／週／月」の隣)。日報・ToDo・予定・メモを、日付ごとに1本の流れで並べて見られます。種類(日報・ToDo・予定・メモ)の表示切り替え、期間(直…</p></article>
+<article class="release-item"><div class="release-meta"><span class="version">v1.28</span><span>2026年12月08日</span></div><p>日報・ToDo・予定・メモを横断して見やすくしました。(1)日報にもタグを付けられるようになりました(ToDo・予定・メモと共通)。検索のタグ絞り込みに日報も出ます。設定 › タグの名前変更・削除も日…</p></article>
+<article class="release-item"><div class="release-meta"><span class="version">v1.27</span><span>2026年12月07日</span></div><p>検索ページでタグを使えるようにし、使いやすさも上げました。検索欄の下の「タグで絞り込み」に、ToDo・予定・メモに付けたタグが件数つきで並び、クリックで絞り込めます(複数選ぶと、選んだタグすべてを持つ…</p></article>
+<article class="release-item"><div class="release-meta"><span class="version">v1.26</span><span>2026年12月06日</span></div><p>使う人の流れに合わせて、画面を整理しました(機能の削除はありません)。「今日」タブの追加の入力欄を、リストの下から上(進み具合のすぐ下)へ移動。項目が増えても入力欄が下へ押されなくなりました。「今日」…</p></article>
+<article class="release-item"><div class="release-meta"><span class="version">v1.25.5</span><span>2026年12月06日</span></div><p>見やすさの改善と点検(機能の追加はありません)。サブタスクの進捗バーが、項目名のあとに続いて折り返すように(週の表・カレンダーの詳細で、位置がずれたり「1/3」が縦に割れたりしていた)。画面が狭いとき…</p></article>
+<article class="release-item"><div class="release-meta"><span class="version">v1.25</span><span>2026年12月06日</span></div><p>繰り返しとToDoを強化。繰り返しに「回数で終了」を追加(回数を入れると終了日が自動で決まります)。繰り返しの1回分だけ、タイトル・時刻・時間帯を変えられる「この日だけ変更」を追加(変えた日は表に✎が…</p></article>
+<article class="release-item"><div class="release-meta"><span class="version">v1.24</span><span>2026年12月06日</span></div><p>データの安全と通知時間を強化。バックアップが使っている画像・添付を、「使っていない画像・添付」の整理で削除しないように(「バックアップの分も含めて削除」で消すこともできます)。バックアップから戻したと…</p></article>
+<article class="release-item"><div class="release-meta"><span class="version">v1.23</span><span>2026年12月05日</span></div><p>日報まわりを強化。日報タブの見出しの「日／週／月」で、週・月のまとめ(日報を書いた日数、完了したToDo、予定、最長の連続記入、日ごとの記録、Check・Actionの一覧)を表示し、文章にしてコピー…</p></article>
+<article class="release-item"><div class="release-meta"><span class="version">v1.22</span><span>2026年12月05日</span></div><p>今日・ToDo・予定タブの入力欄と週表のマスの読み取りを強化。午前・午後(午後3時、午後3時半)、「来週の金曜」「今週金曜」、3日後・2週間後・1か月後、来週末・今週末、今月15日・来月15日・月末、…</p></article>
+<article class="release-item"><div class="release-meta"><span class="version">v1.21</span><span>2026年12月05日</span></div><p>「このアプリの詳細」と「アップデート履歴」を、広がらない別ページに変更(「もどる」ボタン付き)。各画面の見出しと入力欄の横に「?」ボタンを追加し、押すとその画面の説明へ直接移動。メッセージ辞書(エラー…</p></article>
+<article class="release-item"><div class="release-meta"><span class="version">v1.20</span><span>2026年12月02日</span></div><p>設定の「このアプリ」に「このアプリの詳細」を追加。各タブの使い方、入力欄に書けるキーワード、繰り返し・完了・年度などの仕様、データ移行やバックアップの手順、いまの仕様でできないことを、キーワードで横断…</p></article>
+<article class="release-item"><div class="release-meta"><span class="version">v1.19.5</span><span>2026年11月27日</span></div><p>「動き」をオンにしていると、日報で前後の日へ移ったあとや編集ボタンを押したあとに、画面の配置が崩れる不具合を修正(動き用の名前が、既存の表示用の名前とぶつかっていたため)。週・月の移動やタブの切り替え…</p></article>
+<article class="release-item"><div class="release-meta"><span class="version">v1.19</span><span>2026年11月25日</span></div><p>設定の「外観」と「動作」を整理(見た目の設定は外観へ、起動・週の始まり・案内は動作へ。同名だった「表示モード」を「画面の明るさ」「絵文字の表示」に改名)。検索で日付・年・年度が使える(例: 11/24…</p></article>
+<article class="release-item"><div class="release-meta"><span class="version">v1.18</span><span>2026年11月24日</span></div><p>使いやすさの総点検。初回の使い方案内、言葉の統一(ToDo・予定・追加など)、ToDo・日報も本文クリックで編集、ボタンの大きさ設定(タッチ操作向け)、見出しに件数・今日の進み・完了を下に並べる表示、…</p></article>
+<article class="release-item"><div class="release-meta"><span class="version">v1.17</span><span>2026年11月24日</span></div><p>「動き」の設定(オフ/控えめ/標準)を追加。画面の切り替え、週・月・日の移動(進む向きにスライド)、ダイアログ、通知、ボタンの押し心地、完了チェック、追加・移動したToDoの強調に、少しだけ動きをつけ…</p></article>
+<article class="release-item"><div class="release-meta"><span class="version">v1.16</span><span>2026年11月24日</span></div><p>設定のバージョン番号の横の「詳細」を押すと、すべてのアップデートの一覧が開くように。シンプルモードの置き換え漏れ(ヒント表示・入力欄の例文・通知・確認画面・あとから出る表示)を解消。絵文字が絵文字にな…</p></article>
+<article class="release-item"><div class="release-meta"><span class="version">v1.15</span><span>2026年11月23日</span></div><p>ToDoの「週」と「先」を1つに統合し、日付を入れれば表へ、なければ「日付未定」へ自動で振り分け。追加欄を1つにまとめ、時刻つき(14:00)は予定◆として登録。日付未定のToDoは「今日／明日」ボタ…</p></article>
+<article class="release-item"><div class="release-meta"><span class="version">v1.14</span><span>2026年11月23日</span></div><p>設定の更新履歴を「詳細」で開閉できるように。メモは本文をクリックすると編集に切り替わります(✏️の案内つき)。日報が空のときは、画面中央に大きな「✏️ 日報を書く」ボタンを表示</p></article>
+<article class="release-item"><div class="release-meta"><span class="version">v1.13</span><span>2026年11月21日</span></div><p>書き出し・読み込みの安全性を強化(添付の失敗を検出、移行先が空か確認、件数の照合)。「今日」画面、自然文のクイック追加、前回Actionの引き継ぎ、ToDoテンプレート、未完了のまとめ移動、今日の振り…</p></article>
+<article class="release-item"><div class="release-meta"><span class="version">v1.12.5</span><span>2026年11月21日</span></div><p>設定に「タグ」を追加(名前変更・統合・削除・候補の表示切替)。入力画面の候補の✕を廃止。添付まわりの安全性を強化</p></article>
+<article class="release-item"><div class="release-meta"><span class="version">v1.12</span><span>2026年11月21日</span></div><p>日報にPDFなどを添付、検索のプレビュー、メモの「すべて」、タグ候補、設定の整理(データ・容量/アカウント)、入力量に合わせて画面が大きくなる</p></article>
+<article class="release-item"><div class="release-meta"><span class="version">v1.11</span><span>2026年11月</span></div><p>項目は閲覧モードで開き、鉛筆で編集。ToDoごとの通知設定。タグを1つずつ入力</p></article>
+<article class="release-item"><div class="release-meta"><span class="version">v1.10</span><span>2026年11月</span></div><p>容量表示と画像の圧縮設定。繰り返しの拡張(平日・隔週・毎月)。週表のドラッグ移動。UIの整理</p></article>
+<article class="release-item"><div class="release-meta"><span class="version">v1.09</span><span>2026年11月</span></div><p>日付が変わっても週表が動かない不具合を修正。週の始まりを選べるように。設定項目を追加</p></article>
+<article class="release-item"><div class="release-meta"><span class="version">v1.08</span><span>2026年11月</span></div><p>完了不要の「予定」を登録できるように(時刻・複数日・繰り返し)</p></article>
+<article class="release-item"><div class="release-meta"><span class="version">v1.07</span><span>日付記録なし</span></div><p>元に戻す表示、閉じる確認の見直し、過去の未完了の赤表示、キー操作</p></article>
+<article class="release-item"><div class="release-meta"><span class="version">v1.06</span><span>日付記録なし</span></div><p>メモに「通年」を追加。ToDoと日報の間にカレンダー(3段階)</p></article>
+<article class="release-item"><div class="release-meta"><span class="version">v1.05</span><span>日付記録なし</span></div><p>設定を2列に。テーマ色・ダークモード・文字サイズ</p></article>
+<article class="release-item"><div class="release-meta"><span class="version">v1.04</span><span>日付記録なし</span></div><p>メモをフォルダで整理(入れ子・ドラッグ)。検索を年度で絞り込み</p></article>
+<article class="release-item"><div class="release-meta"><span class="version">v1.03</span><span>日付記録なし</span></div><p>不具合修正と使いやすさ(完了済み一覧・検索ハイライト・バックアップから戻す・未使用画像の整理)</p></article>
+<article class="release-item"><div class="release-meta"><span class="version">v1.02</span><span>日付記録なし</span></div><p>PC向けのサイドバーUI。保存失敗の再試行、データ破損時の保護、別タブ警告</p></article>
+<article class="release-item"><div class="release-meta"><span class="version">v1.01</span><span>日付記録なし</span></div><p>メモを年度ごとに分割。通知を朝夕のみに。前回のフォルダをワンクリックで開く</p></article>
+<article class="release-item"><div class="release-meta"><span class="version">v1.00</span><span>日付記録なし</span></div><p>初版「日報ファイル」。日報+PDCA、週間表ToDo、メモ、全年度検索、年度ファイル、バックアップ、パスワードロック、通知</p></article>
+<article class="release-item"><div class="release-meta"><span class="version">試作版</span><span>日付記録なし</span></div><p>日記・日報・ToDo・検索・カレンダー、JSON保存、パスワード、外部通信の遮断</p></article>
+</div></details>
       </div>
     </div>
   </section>
@@ -165,10 +191,13 @@ footer{padding:28px 0;color:var(--muted);font-size:.84rem}
   <section class="download" id="download">
     <div class="wrap download-card">
       <div><div class="kicker">Free download · v1.35</div><h2>日報ファイルを使ってみる</h2><p>非商用利用は無料です。改変・再配布はライセンス条件に沿って行えます。</p></div>
-      <div class="actions"><a class="btn primary" href="app.html">ブラウザで使う →</a><a class="btn secondary" href="app.html" download="nippo-file-v1_35.html">HTMLをダウンロード ↓</a></div>
+      <div class="actions"><a class="btn primary" href="nippo-file-v1_35.html" download="nippo-file-v1_35.html">HTMLをダウンロード ↓</a></div>
     </div>
   </section>
 </main>
-<footer><div class="wrap foot"><div>© 2026 shgame07 · 日報ファイル v1.35</div><div class="foot-links"><a href="app.html">アプリを開く</a><a href="https://github.com/shgame07/daily-report-file/blob/main/README.md">使い方・仕様</a><a href="https://github.com/shgame07/daily-report-file/blob/main/LICENSE">ライセンス</a><a href="https://github.com/shgame07/daily-report-file">GitHub</a></div></div></footer>
+<footer><div class="wrap foot"><div>© 2026 shgame07 · 日報ファイル アプリ v1.35</div><div class="foot-links"><a href="#download">ダウンロード</a><a href="https://github.com/shgame07/daily-report-file/blob/main/README.md">使い方・仕様</a><a href="https://github.com/shgame07/daily-report-file/blob/main/LICENSE">ライセンス</a><a href="https://github.com/shgame07/daily-report-file">GitHub</a></div></div><small class="site-version">サイト v1.0.0</small></footer>
+<script>
+(()=>{const data={diary:[{title:"Plan・計画",body:"今週の記録を整理する",tags:["仕事","振り返り"]},{title:"Do・実行",body:"資料を確認し、チームに共有した",tags:["仕事"]},{title:"Check・評価",body:"午前中に集中して進められた",tags:["振り返り"]}],todo:[{title:"週次ミーティングの準備",tags:["仕事"],done:true},{title:"日報を書く",tags:["振り返り"],done:false},{title:"買い物リストを確認",tags:["個人"],done:false}],memo:[{title:"会議メモ",body:"次回までに画面案をまとめる",tags:["仕事"]},{title:"あとで読む",body:"日報テンプレートを見直す",tags:["振り返り"]}]};let view="diary",filter="すべて";const content=document.getElementById("demo-content"),filters=document.getElementById("demo-filter");function draw(){const all=data[view],tags=[...new Set(all.flatMap(x=>x.tags))];filters.innerHTML="<small>タグ:</small>"+["すべて",...tags].map(t=>"<button type=\"button\" data-tag=\""+t+"\" aria-pressed=\""+(filter===t)+"\">"+t+"</button>").join("");const items=all.filter(x=>filter==="すべて"||x.tags.includes(filter));content.innerHTML=items.map(x=>view==="todo"?"<label class=\"demo-card demo-check\"><input type=\"checkbox\" data-check=\""+all.indexOf(x)+"\" "+(x.done?"checked":"")+"><span>"+x.title+"<span class=\"demo-tags\">"+x.tags.map(t=>"<span>"+t+"</span>").join("")+"</span></span></label>":"<div class=\"demo-card\"><strong>"+x.title+"</strong><p>"+x.body+"</p><span class=\"demo-tags\">"+x.tags.map(t=>"<span>"+t+"</span>").join("")+"</span></div>").join("")||(view==="memo"?"":"<p class=\"fine\">このタグに一致する項目はありません。</p>");if(view==="memo")content.insertAdjacentHTML("beforeend","<form class=\"demo-form\" id=\"memo-form\"><input name=\"memo\" maxlength=\"60\" placeholder=\"メモを追加…\" required aria-label=\"メモ\"><select name=\"tag\" aria-label=\"タグ\"><option>仕事</option><option>振り返り</option><option>個人</option></select><button type=\"submit\">追加</button></form>");filters.querySelectorAll("[data-tag]").forEach(b=>b.onclick=()=>{filter=b.dataset.tag;draw()});content.querySelectorAll("[data-check]").forEach(c=>c.onchange=()=>{all[Number(c.dataset.check)].done=c.checked});const form=document.getElementById("memo-form");if(form)form.onsubmit=e=>{e.preventDefault();all.unshift({title:form.memo.value.trim(),body:"プレビュー内で追加したメモです",tags:[form.tag.value]});filter="すべて";draw()}}document.querySelectorAll("[data-demo-view]").forEach(b=>b.onclick=()=>{view=b.dataset.demoView;filter="すべて";document.querySelectorAll("[data-demo-view]").forEach(x=>x.setAttribute("aria-selected",String(x===b)));draw()});draw()})();
+</script>
 </body>
 </html>
