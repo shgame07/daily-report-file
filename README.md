@@ -3,7 +3,8 @@
 Looma は、日報・ToDo・カレンダー・メモをまとめて管理する、オフライン向けの個人用アプリです。アプリ本体は単体のHTMLファイルとして配布しています。
 
 - 配布サイト: https://shgame07.github.io/daily-report-file/
-- 使い方・FAQ: https://shgame07.github.io/daily-report-file/usage.html
+- 使い方: https://shgame07.github.io/daily-report-file/usage.html
+- よくある質問: https://shgame07.github.io/daily-report-file/faq.html
 - 全更新履歴: https://shgame07.github.io/daily-report-file/updates.html
 - アプリ本体: [looma-v1_50.html](looma-v1_50.html)
 
@@ -29,4 +30,4 @@ Looma は、日報・ToDo・カレンダー・メモをまとめて管理する�
 
 不具合報告・問い合わせ: https://github.com/shgame07/daily-report-file/issues
 
-サイト版: v1.1 · Looma: v1.50
+サイト版: v1.15 · Looma: v1.50
