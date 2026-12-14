@@ -97,11 +97,11 @@ addEventListener('message', e => {
   if (e.data === 'demo-ready') s.textContent = '';
   if (e.data === 'demo-error') s.textContent = 'お試し画面を準備できませんでした。';
 });
-document.getElementById('demo-reset').onclick = loadDemo;
+
 const demoMedia = matchMedia('(min-width: 900px), (min-width: 600px) and (max-width: 899px) and (orientation: landscape)');
 const syncDemo = () => {
   if (demoMedia.matches && !document.getElementById('demo-frame').srcdoc) loadDemo();
 };
 if (demoMedia.addEventListener) demoMedia.addEventListener('change', syncDemo);
 else demoMedia.addListener(syncDemo);
-syncDemo();
+
