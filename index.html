@@ -73,9 +73,11 @@ h2{font-size:clamp(1.65rem,3.4vw,2.4rem);line-height:1.35;letter-spacing:-.025em
 .download-card h2{margin:0 0 5px;font-size:1.55rem}.download-card p{margin:0;color:var(--muted);font-size:.92rem}
 footer{padding:28px 0;color:var(--muted);font-size:.84rem}
 .foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.foot-links{display:flex;gap:18px;flex-wrap:wrap}
-.site-version{text-align:center;margin:10px 0 0;font-size:.72rem;color:#8a817d}
+.site-version{text-align:center;margin:10px 0 0;font-size:.72rem;color:#8a817d}.more-faq{margin:22px 0 0;text-align:center}.more-faq a{display:inline-block;padding:9px 16px;border:1px solid var(--line);border-radius:9px;background:#fff;text-decoration:none;font-weight:700}.more-faq a:hover{border-color:var(--coral)}
 @media(max-width:800px){.hero{padding:55px 0}.hero-grid{grid-template-columns:1fr;gap:32px}.safety{grid-template-columns:1fr;gap:20px}.features{grid-template-columns:1fr}.feature{display:grid;grid-template-columns:43px 1fr;column-gap:13px}.feature-icon{grid-row:span 2}.feature h3{margin:0 0 3px}.steps{grid-template-columns:1fr;gap:8px}.section{padding:60px 0}}
 @media(max-width:560px){.wrap{width:min(100% - 28px,1100px)}header{height:66px}.navlinks{display:none}.nav-cta{padding:8px 12px;font-size:.85rem}.hero{padding:43px 0 48px}h1{font-size:2.35rem}.lead{font-size:1rem}.actions{display:grid}.btn{width:100%}.hero-panel{padding:19px}.safety{padding:22px}.download-card{align-items:flex-start;flex-direction:column;padding:24px}.foot{align-items:flex-start;flex-direction:column}.release-item{padding:17px 0}}
+
+.reveal-ready [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .58s ease,transform .58s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms)}.reveal-ready [data-reveal].is-visible{opacity:1;transform:translateY(0)}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal-ready [data-reveal]{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -98,55 +100,55 @@ footer{padding:28px 0;color:var(--muted);font-size:.84rem}
 </div></section>
 
 <section class="section" id="preview"><div class="wrap">
-<div class="section-head"><h2>ダウンロード前に、そのまま試せます</h2><p>下の画面は本物の v1.50 です。見本データ入りで、自由に操作できます。</p></div>
+<div class="section-head" data-reveal><h2>ダウンロード前に、そのまま試せます</h2><p>下の画面は本物の v1.50 です。見本データ入りで、自由に操作できます。</p></div>
 <p class="demo-phone">お試し画面はPCで開くと使えます。</p>
 <div class="demo-pc"><p>入力した内容は保存されません。ロックした場合のパスワードは demo1234 です。</p><p id="demo-status" role="status"></p><iframe id="demo-frame" title="Looma アプリのお試し画面"></iframe><button type="button" id="demo-reset">最初の状態に戻す</button></div>
 </div></section>
 
 <section class="section white" id="features"><div class="wrap">
-<div class="section-head"><div class="kicker">Features</div><h2>書く、管理する、見返す</h2><p>日々の記録と予定、メモをまとめて扱えます。</p></div>
+<div class="section-head" data-reveal><div class="kicker">Features</div><h2>書く、管理する、見返す</h2><p>日々の記録と予定、メモをまとめて扱えます。</p></div>
 <div class="features">
-<article class="feature"><div class="feature-icon" aria-hidden="true">✍️</div><h3>日報</h3><p>その日のできごとと、Plan・Do・Check・Actionを記録できます。</p></article>
-<article class="feature"><div class="feature-icon" aria-hidden="true">🗓️</div><h3>ToDoとカレンダー</h3><p>締め切り、繰り返し、サブタスクに対応。週と月で切り替えて確認できます。</p></article>
-<article class="feature"><div class="feature-icon" aria-hidden="true">🏷️</div><h3>メモとタグ</h3><p>フォルダーとタグで整理できます。</p></article>
-<article class="feature"><div class="feature-icon" aria-hidden="true">🔎</div><h3>検索とタイムライン</h3><p>日報・ToDo・予定・メモをまとめて探し、日付順に振り返れます。</p></article>
-<article class="feature"><div class="feature-icon" aria-hidden="true">◫</div><h3>選べる見た目</h3><p>シンプルとリッチの2つのモード。リッチでは大きなカードのホームを並べ替えたり、メモをボードに置いて線でつないだりできます。</p></article>
+<article class="feature" data-reveal><div class="feature-icon" aria-hidden="true">✍️</div><h3>日報</h3><p>その日のできごとと、Plan・Do・Check・Actionを記録できます。</p></article>
+<article class="feature" data-reveal><div class="feature-icon" aria-hidden="true">🗓️</div><h3>ToDoとカレンダー</h3><p>締め切り、繰り返し、サブタスクに対応。週と月で切り替えて確認できます。</p></article>
+<article class="feature" data-reveal><div class="feature-icon" aria-hidden="true">🏷️</div><h3>メモとタグ</h3><p>フォルダーとタグで整理できます。</p></article>
+<article class="feature" data-reveal><div class="feature-icon" aria-hidden="true">🔎</div><h3>検索とタイムライン</h3><p>日報・ToDo・予定・メモをまとめて探し、日付順に振り返れます。</p></article>
+<article class="feature" data-reveal><div class="feature-icon" aria-hidden="true">◫</div><h3>選べる見た目</h3><p>シンプルとリッチの2つのモード。リッチでは大きなカードのホームを並べ替えたり、メモをボードに置いて線でつないだりできます。</p></article>
 </div></div></section>
 
 <section class="section"><div class="wrap safety">
 <div><div class="kicker">Privacy & security</div><h2>記録を守るしくみ</h2><p class="safety-intro">データを暗号化して保存し、インターネットには送りません。</p></div>
 <div class="safety-list">
-<div class="safety-item"><span class="bullet">✓</span><div><b>暗号化して保存</b><span>日報、ToDo、メモ、設定、画像、添付、バックアップをAES-256で暗号化します。</span></div></div>
-<div class="safety-item"><span class="bullet">✓</span><div><b>外部と通信しない</b><span>アプリはインターネットに何も送りません。ネット接続がなくても使えます。</span></div></div>
-<div class="safety-item"><span class="bullet">✓</span><div><b>広告なし</b><span>広告もアカウント登録もありません。</span></div></div>
+<div class="safety-item" data-reveal><span class="bullet">✓</span><div><b>暗号化して保存</b><span>日報、ToDo、メモ、設定、画像、添付、バックアップをAES-256で暗号化します。</span></div></div>
+<div class="safety-item" data-reveal><span class="bullet">✓</span><div><b>外部と通信しない</b><span>アプリはインターネットに何も送りません。ネット接続がなくても使えます。</span></div></div>
+<div class="safety-item" data-reveal><span class="bullet">✓</span><div><b>広告なし</b><span>広告もアカウント登録もありません。</span></div></div>
 <div class="security-note"><b>注意：</b>パスワードと復旧コードの両方をなくすと、データは戻せません。テキストで書き出した日報は暗号化されません。</div>
 </div></div></section>
 
 <section class="section white" id="howto"><div class="wrap">
-<div class="section-head"><div class="kicker">How to start</div><h2>3ステップで始められます</h2></div>
-<div class="steps"><article class="step"><h3>ダウンロードする</h3><p>HTMLファイルをPCに保存します。</p></article><article class="step"><h3>開く</h3><p>ChromeかEdgeで開きます。</p></article><article class="step"><h3>登録する</h3><p>「新規登録」でパスワードを決め、空のフォルダーを選びます。表示される復旧コードは紙に控えてください。</p></article></div>
+<div class="section-head" data-reveal><div class="kicker">How to start</div><h2>3ステップで始められます</h2></div>
+<div class="steps"><article class="step" data-reveal><h3>ダウンロードする</h3><p>HTMLファイルをPCに保存します。</p></article><article class="step" data-reveal><h3>開く</h3><p>ChromeかEdgeで開きます。</p></article><article class="step" data-reveal><h3>登録する</h3><p>「新規登録」でパスワードを決め、空のフォルダーを選びます。表示される復旧コードは紙に控えてください。</p></article></div>
 <p class="fine" style="text-align:center;margin-top:24px">PC・Chromebook向け（Chrome / Edge）。スマートフォンには対応していません。</p>
 </div></section>
 
-<section class="section" id="updates"><div class="wrap"><div class="section-head"><div class="kicker">Update history</div><h2>更新履歴</h2><p>最近の更新を紹介します。</p></div><div class="release">
-<article class="release-item"><div class="release-meta"><span class="version">v1.50</span><span>2026年12月14日</span><span class="latest">最新</span></div><h3>名前とデザインを Looma に統一</h3><p>名前を「Looma」に変え、ロゴと配色を新しくしました。使い方・仕様の表記を整え、全体を点検しました</p></article>
-<article class="release-item"><div class="release-meta"><span class="version">v1.49</span><span>2026年12月14日</span></div><h3>リッチモードのホームを改良</h3><p>リッチモードでカードがその場で開くようになり、ホームに「前回のAction」「最近の流れ」を追加【ベータ版】</p></article>
-<article class="release-item"><div class="release-meta"><span class="version">v1.48</span><span>2026年12月13日</span></div><h3>リッチモードにホームと操作ボタンを追加</h3><p>リッチモードに下のメニューと大きなカードのホーム、「＋」ボタンを追加【ベータ版】</p></article>
+<section class="section" id="updates"><div class="wrap"><div class="section-head" data-reveal><div class="kicker">Update history</div><h2>更新履歴</h2><p>最近の更新を紹介します。</p></div><div class="release">
+<article class="release-item" data-reveal><div class="release-meta"><span class="version">v1.50</span><span>2026年12月14日</span><span class="latest">最新</span></div><h3>名前とデザインを Looma に統一</h3><p>名前を「Looma」に変え、ロゴと配色を新しくしました。使い方・仕様の表記を整え、全体を点検しました</p></article>
+<article class="release-item" data-reveal><div class="release-meta"><span class="version">v1.49</span><span>2026年12月14日</span></div><h3>リッチモードのホームを改良</h3><p>リッチモードでカードがその場で開くようになり、ホームに「前回のAction」「最近の流れ」を追加【ベータ版】</p></article>
+<article class="release-item" data-reveal><div class="release-meta"><span class="version">v1.48</span><span>2026年12月13日</span></div><h3>リッチモードにホームと操作ボタンを追加</h3><p>リッチモードに下のメニューと大きなカードのホーム、「＋」ボタンを追加【ベータ版】</p></article>
 <p class="fine"><a href="updates.html">v1.00・試作版までの全更新履歴を見る →</a></p>
 </div></div></section>
 
-<section class="section white" id="faq"><div class="wrap"><div class="section-head"><div class="kicker">FAQ</div><h2>よくある質問</h2></div><div class="faq-list">
+<section class="section white" id="faq"><div class="wrap"><div class="section-head" data-reveal><div class="kicker">FAQ</div><h2>よくある質問</h2></div><div class="faq-list" data-reveal>
 <details><summary>パスワードを忘れたら？</summary><p>復旧コードで再設定できます。両方なくした場合、データは戻せません。</p></details>
 <details><summary>古いバージョンから乗り換えられる？</summary><p>はい。先に保存フォルダーを丸ごとコピーし、v1.50で同じフォルダーを選んでください。暗号化するか確認されます。暗号化すると、古いバージョンでは開けなくなります。</p></details>
 <details><summary>「日報ファイル」のデータは使える？</summary><p>はい。名前はLoomaに変わりましたが、保存先フォルダーとデータは今までのまま使えます。</p></details>
 <details><summary>データは暗号化される？</summary><p>新しく登録した場合は暗号化されます。以前から使っている場合は、確認画面で暗号化を選んでください。テキストでの書き出しは暗号化されません。</p></details>
-</div></div></section>
+</div><p class="more-faq"><a href="faq.html">よくある質問をもっと見る →</a></p></div></section>
 
 <section class="download" id="download"><div class="wrap download-card">
 <div><div class="kicker">Free download · v1.50</div><h2>Loomaを使ってみる</h2><p>非商用利用は無料です。改変・再配布はライセンスの条件に従ってください。</p></div>
 <div class="actions"><a class="btn primary" href="looma-v1_50.html" download="looma-v1_50.html">無料でダウンロード <span aria-hidden="true">↓</span></a></div>
 </div></section>
 </main>
-<footer><div class="wrap foot"><div>© 2026 shgame07 · Looma v1.50</div><div class="foot-links"><a href="#download">ダウンロード</a><a href="usage.html">使い方・FAQ</a><a href="https://github.com/shgame07/daily-report-file/blob/main/LICENSE">ライセンス</a><a href="https://github.com/shgame07/daily-report-file/issues">不具合報告・問い合わせ</a><a href="https://github.com/shgame07/daily-report-file">GitHub</a></div></div><small class="site-version">サイト v1.1</small></footer>
-<script src="demo.js"></script>
+<footer><div class="wrap foot"><div>© 2026 shgame07 · Looma v1.50</div><div class="foot-links"><a href="#download">ダウンロード</a><a href="usage.html">使い方・FAQ</a><a href="https://github.com/shgame07/daily-report-file/blob/main/LICENSE">ライセンス</a><a href="https://github.com/shgame07/daily-report-file/issues">不具合報告・問い合わせ</a><a href="https://github.com/shgame07/daily-report-file">GitHub</a></div></div><small class="site-version">サイト v1.15</small></footer>
+<script src="demo.js"></script><script src="reveal.js"></script>
 </body></html>
