@@ -401,12 +401,22 @@ input::placeholder,textarea::placeholder{font-size:.88em}
 .seg{flex-wrap:wrap;max-width:100%}
 .row>button{max-width:100%;white-space:normal}
 .m51-pn>.m51-chip{max-width:60vw}
-</style></head><body>
+</style><style>/* v1.61m */
+#main .card,#main .kc,#main .ch,#main .hc,#main .hv{content-visibility:visible!important;contain:none!important}
+#main:not(.still) :is(.card,.kc,.ch,.hc,.hv),.md-rich #main>*{animation:none!important}
+#nav{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--c)!important}
+#app:not(.hide) #fab{position:fixed!important;right:18px}
+.sg>.sn{display:none!important}
+#fab.menu.open{transform:none}
+#add{max-height:calc(100dvh - 220px);overflow-y:auto}
+#add button.cur{color:var(--ac)!important;font-weight:700}
+</style>
+</head><body>
 <div id="login"></div>
 <div id="app" class="hide"><aside id="side"><div class="logo"><svg class="lm" viewBox="201 201 622 622" width="30" height="30" aria-hidden="true"><rect x="201" y="201" width="622" height="622" rx="112" fill="#f6f6f1"/><g fill="none" stroke-width="23"><circle cx="442" cy="606" r="90" stroke="#ea7a5b"/><path stroke="#1d2d4e" d="M436 612V357a40 40 0 0 0-80 0V532C356 578 392 612 436 612H642a40.5 40.5 0 0 1 0 81H515C470 693 436 658 436 612Z"/></g></svg><span>Looma</span></div><div id="nav"></div><div class="sf"><span id="st" onclick="retry()"></span><button onclick="lock()">🔒 ロック</button><span class="mt" id="vr"></span></div></aside><main id="main"></main></div>
 <dialog id="dlg"></dialog>
 <script>
-const SRC0=document.documentElement.outerHTML,APPV='1.60m';
+const SRC0=document.documentElement.outerHTML,APPV='1.61m';
 document.getElementById('vr').textContent='v'+APPV;
 const $=s=>document.querySelector(s),pd=n=>String(n).padStart(2,'0');
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1171,6 +1181,7 @@ const tdBar=(k,n)=>`<div class="tpb" title="完了 ${k} / ${n}"><i style="width:
 function dlgTg(){const t=DR.t;if(!t||t.kd==='e'||!own(t.id))return;const day=t.rp?(DR.od||TD()):TD();tg(t.id,day);$('#dlg').close()}
 function cmh(v){CF.cmh=v?1:0;touch('cfg');render()}
 const HIST=[
+['v1.61m','2026/12/16','下のタブバーや上のボタンが消えたまま戻らないことがある不具合を直しました。画面を切り替えるときの表示の揺れや、文字が一時的に消える現象を抑えました。設定では右下のボタンがメニュー(☰)になり、外観・このアプリなどをそこから選べます。'],
 ['v1.60m','2026/12/16','ロック中やログイン前にアプリの画面(下のタブなど)が残り、ロック後でも中身を開けてしまう不具合を直しました。ボタンの大きさは、選んでいない場合「標準」にしました。使い方の「左側」「右側」などの説明を、スマホの並びに合わせました。'],
 ['v1.59m','2026/12/16','無線でつないで統合する手順を見直しました。PCがQRを出し、スマホが読み取る形に固定しました(PCのカメラは使いません)。スマホに「返信コード」が出るので、「コードをコピー」「共有」でPCに送って貼り付けるか、見ながらPCの入力欄に入力します。コードは短く(約120〜140文字)、入力ミスは見つけて知らせます。1.58の無線とはつながらないため、PC・スマホとも1.59にしてください。つながっているのに「つながりませんでした」と出ることがある不具合と、「違いはありませんでした」のあとに画面が止まる不具合を直しました。文字が途中で切れて見えなかった所を直しました(設定・使い方のタブ列が横に隠れていた、画像サイズなどの切り替えが画面の外にはみ出していた、入力欄の例文が切れていた)。「クリック」「ドラッグ」「Enter」「このPC」「フォルダ」など、スマホに合わない言い回しを直しました(ログイン画面・今日・予定・メモ・検索・設定など)。「使い方・仕様」を、実際の動きに合わせて見直しました。'],
 ['v1.58m','2026/12/15','無線でつないで統合する機能を追加しました(設定 › アカウント › データの移行 › 「無線でつないで統合する」)。同じWi-Fi、またはスマホのテザリングにつないだ2つの端末を、直接つなぎます(インターネットやサーバーは使いません)。PCがQRを出し、スマホが読み取ります(PCのカメラは不要です)。スマホに出る短い返信コードを、コピー・共有してPCに貼り付けるか、見ながら入力すると、つながります。2つの画面の確認コードを見比べてから始まり、取り込む側で追加・更新・競合・削除を確認してから統合します。方向は「相手から取り込む」「相手に取り込んでもらう」「両方向」から選べます。ファイル経由の統合も、そのまま使えます。使い方・仕様に「無線でつないで統合する」を追加しました。'],
@@ -1655,7 +1666,7 @@ else if(ss==='tpl')h=sht('ToDoテンプレート')+vTpl()+vDia();
 else if(ss==='data')h=sht('保存容量')+'<div id="szbox" class="mt">計算中…</div>'+sht('画像')+sr('保存するときの画像サイズ','これから追加する画像に使います。すでに保存した画像はそのままです',sgc('imx',[['800','小(800px)'],['1280','標準(1280px)'],['1920','大(1920px)'],['0','元のサイズ']],String(IMX())))+sr('画質','低いほど容量は小さくなります',sgc('iq',[['0.6','低'],['0.8','標準'],['0.92','高']],String(IQ())))+`<div class="sr" style="display:block"><b>保存済みの画像をまとめて圧縮</b><div class="mt">上の設定より大きい画像を縮め、画質を合わせ直します。小さくなる画像だけが対象で、実行前に節約できる容量を確認できます</div><div id="icbox" style="margin-top:10px"><button onclick="imgPlan()">調べる</button></div></div>`+sht('その他')+sr('日報をテキストで書き出す','日報だけを読みやすい文章にします(暗号化されません)','<button onclick="expT()">テキストで書き出す</button>')+sr('今年度を作成','新年度のデータが未作成のときに使います。未完了のToDoを引き継ぎます','<button onclick="mkFy()">作成</button>');
 else if(ss==='acct')h=sht('ロックとパスワード')+sr('データの暗号化',CF.k?'オン: 日報・ToDo・メモ・設定・画像・添付・バックアップを暗号化して保存しています':'オフ: パスワードを設定(または次のログインで確認)すると、暗号化できます','')+sr('パスワード','起動時のロックと暗号化の鍵に使います(8文字以上がおすすめ)','<button onclick="chPw()">変更</button>')+sr('自動ロック','操作しないでいると、この時間でロックします',`<select onchange="CF.al=+this.value;touch('cfg');vSet()">${[[1,'1分'],[5,'5分'],[15,'15分'],[30,'30分'],[60,'1時間'],[240,'4時間'],[720,'12時間'],[0,'しない']].map(([v,l])=>`<option value="${v}" ${ALM()===v?'selected':''}>${l}</option>`).join('')}</select>`)+(CF.k?sr('パスワード入力を省く','この端末に鍵を覚えさせます。期間中は空欄のままログインできますが、この端末を使える人は誰でも開けます。自分専用の端末だけで使ってください。「ロック」を押すと忘れます',`<select onchange="setRem(this.value)">${[[0,'省かない'],[1,'1日'],[7,'7日'],[30,'30日']].map(([v,l])=>`<option value="${v}" ${(CF.rem||0)===v?'selected':''}>${l}</option>`).join('')}</select>`):'')+(CF.pw?sr('ロック解除のPIN',CF.pin?'設定済み: ロックした画面は数字だけで解除できます(5回間違えるとパスワードが必要)':'ロックした画面を、短い数字で解除できるようにします',`<button onclick="setPin()">${CF.pin?'変更・解除':'設定'}</button>`):'')+sr('復旧コード','パスワードを忘れたときに使います。再発行すると古いコードは使えません','<button onclick="rcNew()">再発行</button>')+sr('今すぐロック','すぐに画面を隠します','<button onclick="lock()">🔒 ロックする</button>')+sht('バックアップ')+sr('過去の状態に戻す','データを保存した日ごとに1個、年度ごとに自動でバックアップしています(日報・ToDo・メモが対象)。画像・添付のファイルはコピーせず、バックアップが使っているものを整理で削除しないことで、戻したときに残るようにしています<div id="bkbox" style="margin-top:4px"></div>','<button onclick="bkUi()">バックアップを開く</button>')+sr('残すバックアップの数','年度ごとに、新しいほうからこの個数を残し、古いものから自動で削除します(次にバックアップを作るときに整理されます)',sgc('bkn',BKS.map(n=>[String(n),n+'個']),String(BKN())))+sr('月ごとの古いバックアップ','上の個数より古いバックアップのうち、月ごとに1個(その月で最後のもの)を、最大12か月分残します',onoff(!!CF.bkm,"CF.bkm=true;touch('cfg');render()","CF.bkm=false;touch('cfg');render()"))+sht('データの移行')+sr('全データを書き出す','別の端末へ移すとき用です(画像・添付ファイルも含みます。暗号化がオンなら、書き出したファイルも暗号化されます)。読み込みは、ログイン画面の「データ移行」から行います','<button onclick="exp()">JSONで書き出す</button>')+sr('他の端末のデータと統合する','PCとスマホなど、別々に使った2つのデータを、追加・変更した分だけ1つにそろえます。先に相手の端末で「JSONで書き出す」を行い、そのファイルをここで選びます。競合や削除は、1件ずつ確認します(統合の前に、自動でバックアップを作ります)','<button onclick="mgOpen()">ファイルを選んで統合</button>')+sr('無線でつないで統合する','PCとスマホを、同じWi-Fi(またはテザリング)につないで、QRコードを読み取って統合します。ファイルを運ぶ必要はなく、データはインターネットを通りません。確認コードを見比べてから始まり、取り込む側で内容を確認します','<button onclick="wlOpen()">無線でつなぐ</button>')+sr('保存先','通信はせず、このスマホのアプリの中だけに保存します',`<b>アプリ内</b>`);
 else h=sr('Looma','バージョン '+APPV,'')+sr('この端末','複数の端末でデータをそろえる(統合)とき、どの端末で変えたかを見分ける印です。日報・ToDoなどのデータには含まれず、統合用の書き出しファイルにだけ入ります','<b>'+LM56.kind+' ・ '+LM56.dev().slice(1,7)+'</b>')+sr('使い方・仕様','各タブの使い方、書き方のルール、仕組み、手順、メッセージ(エラー)の意味、いまの仕様でできないことを、キーワードで調べられます(検索タブで「?」から始めて入力しても探せます)','<button onclick="hlpOpen()">開く</button>')+sr('アップデート履歴','バージョンごとの変更内容','<button onclick="histOpen()">開く</button>')+sht('開発者向け')+sr('開発者向けページ','コードのダウンロードと、作り替えて使う方法を見られます','<button onclick="devOpen()">開く</button>');
-$('#main').innerHTML=`<div class="hd"><h2>設定</h2></div><div class="sg"><div class="sn">${SSN.map(([k,n])=>`<button class="${ss===k?'on':''}" onclick="ss='${k}';vSet()">${n}</button>`).join('')}</div><div class="pn">${h}</div></div>`;if(ss==='data')szFill();if(ss==='acct')bkFill()}
+$('#main').innerHTML=`<div class="hd"><h2>${(SSN.find(x=>x[0]===ss)||[0,'設定'])[1]}</h2></div><div class="sg"><div class="sn">${SSN.map(([k,n])=>`<button class="${ss===k?'on':''}" onclick="ss='${k}';vSet()">${n}</button>`).join('')}</div><div class="pn">${h}</div></div>`;if(ss==='data')szFill();if(ss==='acct')bkFill()}
 const sgc=(k,o,c)=>`<div class="seg">${o.map(([v,n])=>`<button class="${c===v?'on':''}" onclick="setCf('${k}','${v}')">${n}</button>`).join('')}</div>`;
 function setCf(k,v){if(k==='bkn')v=+v;if(k==='imx'||k==='iq'){v=+v;IC=null}CF[k]=v;if(k==='ws'){WS=v;wk=wkNow()}if(k==='cs')CS=v;touch('cfg');render()}
 function nt(c){if(!c){CF.nt=false;touch('cfg');render();return}if(!window.Notification)return alert('このブラウザは通知に対応していません。Chromeなどで開くと使えます');Notification.requestPermission().then(p=>{CF.nt=p==='granted';touch('cfg');render()})}
@@ -2025,11 +2036,13 @@ const $app=$('#app');
 $app.insertAdjacentHTML('beforeend','<div id="add"><button data-a="d">日報を書く</button><button data-a="t">ToDo・予定</button><button data-a="m">メモ</button></div><button id="fab" aria-label="追加">＋</button>');
 $('.sf button').insertAdjacentHTML('beforebegin','<button id="sbtn" aria-label="検索">🔍</button>');
 $('#sbtn').onclick=()=>{tab='search';render()};
-const fab=open=>{$('#fab').classList.toggle('open',open);$('#add').classList.toggle('open',open)};
+const addHtml=$('#add').innerHTML;let fabSet=null;
+const fab=open=>{const m=tab==='set',f=$('#fab');if(m!==fabSet||(m&&open)){fabSet=m;$('#add').innerHTML=m?SSN.map(([k,n])=>`<button data-s="${k}" class="${ss===k?'cur':''}">${n}</button>`).join(''):addHtml}f.textContent=m?(open?'✕':'☰'):'＋';f.setAttribute('aria-label',m?'設定メニュー':'追加');f.classList.toggle('menu',m);f.classList.toggle('open',open);$('#add').classList.toggle('open',open)};
+document.addEventListener('click',e=>{if($('#add').classList.contains('open')&&!e.target.closest('#add,#fab'))fab(false)});
 $('#fab').onclick=()=>fab(!$('#add').classList.contains('open'));
-$('#add').onclick=e=>{const a=e.target.dataset.a;if(!a)return;fab(false);if(a==='t')openT();else if(a==='m')openM();else{tab='diary';dv='d';cur=TD();render()}};
-new MutationObserver(()=>{const i=[...$('#nav').children].findIndex(b=>b.classList.contains('on'));if(i>=0)$('#nav').style.setProperty('--i',i);document.body.dataset.am=amode();fab(false)}).observe($('#nav'),{childList:true});
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+$('#add').onclick=e=>{const k=e.target.dataset.s;if(k){fab(false);ss=k;vSet();window.scrollTo(0,0);return}const a=e.target.dataset.a;if(!a)return;fab(false);if(a==='t')openT();else if(a==='m')openM();else{tab='diary';dv='d';cur=TD();render()}};
+new MutationObserver(()=>{const i=[...$('#nav').children].findIndex(b=>b.classList.contains('on'));if(i>=0)$('#nav').style.setProperty('--i',i);document.body.dataset.am=amode();fab(false);const sf=$('.sf');sf&&sf.classList.remove('m51-hide')}).observe($('#nav'),{childList:true});
+if('serviceWorker' in navigator){const sw=navigator.serviceWorker,had=!!sw.controller;let nv=0;sw.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{});else if(nv){nv=0;setTimeout(()=>location.reload(),300)}}));sw.addEventListener('controllerchange',()=>{if(had)nv=1})}
 navigator.storage&&navigator.storage.persist&&navigator.storage.persist();
 if(!matchMedia('(display-mode: standalone)').matches)new MutationObserver((_,o)=>{if($('#login .p')&&!$('#a2h'))$('#login').insertAdjacentHTML('beforeend','<p id="a2h" class="mt">先に「ホーム画面に追加」してから登録してください(iPhone: 共有 → ホーム画面に追加 / Android: メニュー → アプリをインストール)</p>')}).observe($('#login'),{childList:true});
 /* 長押しで移動・開く(ドラッグ、ダブルクリックの代わり) */
@@ -2089,8 +2102,9 @@ function bar(){const sf=$('.sf');if(!sf||$('#m51menu'))return;const b=document.c
 bar();
 // keyboard
 const isIn=e=>e&&e.matches&&e.matches('input:not([type=checkbox]):not([type=radio]):not([type=date]):not([type=month]),textarea');
-addEventListener('focusin',e=>{if(isIn(e.target)&&!e.target.closest('#m51s'))document.body.classList.add('m51-kb')});
-addEventListener('focusout',()=>setTimeout(()=>{if(!isIn(document.activeElement))document.body.classList.remove('m51-kb')},150));
+// タブバーは実際にキーボードが出ている間だけ隠す(状態を毎回見直す)
+const bh={};function kbChk(){const k=innerWidth>screen.width*.9&&innerWidth>innerHeight?'l':'p',h=window.visualViewport?visualViewport.height*visualViewport.scale:innerHeight;bh[k]=Math.max(bh[k]||0,h,innerHeight);const e=document.activeElement;document.body.classList.toggle('m51-kb',!!(e&&isIn(e)&&!e.closest('#m51s')&&bh[k]-h>130));const sf=$('.sf');if(sf&&scrollY<60)sf.classList.remove('m51-hide')}
+addEventListener('focusin',kbChk);addEventListener('focusout',()=>setTimeout(kbChk,150));window.visualViewport&&visualViewport.addEventListener('resize',kbChk);setInterval(kbChk,500);
 // top bar auto-hide
 let ly=0,tk=0;addEventListener('scroll',()=>{if(tk)return;tk=1;requestAnimationFrame(()=>{tk=0;const y=scrollY,sf=$('.sf');if(!sf)return;if(y<60||y<ly-4)sf.classList.remove('m51-hide');else if(y>ly+8&&!document.body.classList.contains('m51-kb'))sf.classList.add('m51-hide');ly=y})},{passive:true});
 })();

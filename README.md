@@ -4,7 +4,7 @@ Looma は日報・ToDo・予定・メモをまとめて管理する、端末内�
 
 - 紹介サイト: https://shgame07.github.io/daily-report-file/
 - PC版 v1.60: [looma-v1_60.html](looma-v1_60.html) をChromeまたはEdgeで開きます。
-- スマホ版 v1.60m: [Looma mobile edition](https://shgame07.github.io/daily-report-file/looma-mobile-edition/)
+- スマホ版 v1.61m: [Looma mobile edition](https://shgame07.github.io/daily-report-file/looma-mobile-edition/)
 - スマホ版ZIP: [looma-mobile-edition.zip](looma-mobile-edition.zip)
 - FAQ: https://shgame07.github.io/daily-report-file/faq.html
 - 使い方: https://shgame07.github.io/daily-report-file/usage.html
