@@ -1,4 +1,4 @@
-const APP_FILE = 'looma-v1_50.html';
+const APP_FILE = 'looma-v1_' + LOOMAVERSION.pc.slice(2).replace('.', '_') + '.html';
 
 // アプリより先に実行: 保存先などをメモリ上の仮のものに差し替える
 function demoShim() {
@@ -98,10 +98,5 @@ addEventListener('message', e => {
   if (e.data === 'demo-error') s.textContent = 'お試し画面を準備できませんでした。';
 });
 
-const demoMedia = matchMedia('(min-width: 900px), (min-width: 600px) and (max-width: 899px) and (orientation: landscape)');
-const syncDemo = () => {
-  if (demoMedia.matches && !document.getElementById('demo-frame').srcdoc) loadDemo();
-};
-if (demoMedia.addEventListener) demoMedia.addEventListener('change', syncDemo);
-else demoMedia.addListener(syncDemo);
+
 
