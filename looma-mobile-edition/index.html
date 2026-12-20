@@ -701,7 +701,7 @@ body.upd76:not(.md-rich) #m51menu:not(.uns75)::after{content:'';position:absolut
    (4) 更新履歴 HIST にも、新しい版の文を追加する(SW_NOTES とは別に持っている)。
    (5) 出力は index.html と sw.js の両方。sw.js が変わらないと、ブラウザは更新に気づかず、「新しいバージョンがあります」の帯も出ない。
    詳しくは README.txt。 */
-const SRC0=document.documentElement.outerHTML,APPV='1.77m';
+const SRC0=document.documentElement.outerHTML,APPV='1.77.1m';
 document.getElementById('vr').textContent='v'+APPV;
 const ICONS={
   // ① サイドバー・ドック・プライバシー
@@ -2645,7 +2645,7 @@ b.onclick=e=>{if(e.target.closest('button,a')&&!e.target.closest('.m51-it button
 requestAnimationFrame(()=>{s.classList.add('open');$('#m51o').classList.add('open')});document.body.classList.add('m51-lock')}
 function shClose(quick){const s=$('#m51s');if(!s)return;s.classList.remove('open');$('#m51o').classList.remove('open');document.body.classList.remove('m51-lock');
 SH.ph.forEach(([c,n])=>{if(c.parentNode&&n.parentNode)c.parentNode.replaceChild(n,c);else if(n.parentNode)n.remove()});SH.ph=[]}
-window.m51Sheet=shOpen;window.m51Close=shClose;
+window.m51Sheet=shOpen;window.m51Close=shClose;window.shOpen=shOpen; /* v1.77.1m: menu75()・calOpt75() が外側から shOpen を直接呼ぶので、公開しておく(これが無いと三本線が反応しない) */
 function fold(host,nodes,title){nodes=nodes.filter(Boolean);if(!host||!nodes.length||host.querySelector('.m51-mb'))return;const h=document.createElement('div');h.className='m51-hold';h.hidden=true;nodes.forEach(n=>h.appendChild(n));host.appendChild(h);const b=document.createElement('button');b.className='m51-mb';b.textContent='⋯';b.setAttribute('aria-label','その他の操作');b.onclick=()=>shOpen(title,[...h.children].filter(n=>n.nodeType===1&&!n.classList.contains('m51-keep')));host.appendChild(b);return h}
 function m51(){
 if(CF&&CF.am51!==1){CF.am51=1;if(!+CF.am)CF.am='2';touch('cfg');setAm()}
@@ -3817,6 +3817,7 @@ HIST.unshift(['v1.76m','2026/12/20','スマホの通常モードの言葉を、�
   {const e=H('pcmobile');if(e)e.b=e.b.map(([k,v])=>k==='n'?['p',v.join('')]:[k,v])}
   _hlA=null;
   HIST.unshift(['v1.77m','2026/12/20','端末間の統合(無線・ファイル)で引き継ぐ設定を整理しました。これまでは、年度の始まりの月(一致の確認のみ)とボードの配置だけでしたが、日記のテンプレート、ToDoのテンプレート、タグの「候補に出さない」設定、保存した検索条件も、統合の確認画面で取り込むかどうかを選べます(相手にだけあるものを追加します。同じ名前で内容が違うものは、チェックしたときだけ相手の内容に置き換えます。この端末の内容を消すことはありません)。外観・通知・起動時の画面・セキュリティ・バックアップ保持数は、これまで通り端末ごとの設定で、統合しても変わりません。スマホ版の設定から、「アイコンの表示」と「動き」を削除しました(OSの「視差効果を減らす」には、これまで通り自動で従います。保存済みの値が残っていても無視されます)。「使い方・仕様」に「PC版とスマホ版で引き継がれる設定／端末ごとの設定」を加えました。新しいバージョンがあるときは、画面の帯の［内容を見る］で更新内容を確認してから、好きなときに更新できます。［あとで］を選んでも、三本線メニューの「設定」の「更新あり」や、設定 › このアプリ から、いつでも更新できます(［今すぐ更新］では、保存していないデータを先に保存します)。データの形・暗号化・リッチモードは変えていません。']);
+  HIST.unshift(['v1.77.1m','2026/12/20','スマホ版の右上の三本線(メニュー)を押しても何も起きない不具合を直しました。メニューを開く処理が、下からせり上がるメニューの部品を呼び出せず、エラーで止まっていたためです。カレンダーの「表示」メニューも同じ原因だったので、あわせて直りました。データの形・暗号化・リッチモードは変えていません。']);
 }
 
 
