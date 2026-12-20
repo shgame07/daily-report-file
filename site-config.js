@@ -1,5 +1,5 @@
 // Looma release identifiers. Update these values when publishing a new series.
-const LOOMA_VERSION=Object.freeze({site:'1.26',pc:'1.72',mobile:'1.72m',mobileEdition:'Looma mobile edition'});
+const LOOMA_VERSION=Object.freeze({site:'1.26.1',pc:'1.77',mobile:'1.77m',mobileEdition:'Looma mobile edition'});
 window.LOOMAVERSION=LOOMA_VERSION;
 document.querySelectorAll('[data-current-version]').forEach(el=>{const key=el.dataset.currentVersion;if(Object.hasOwn(LOOMA_VERSION,key))el.textContent=LOOMA_VERSION[key]});
 document.querySelectorAll('[data-mobile-edition]').forEach(el=>el.textContent=LOOMA_VERSION.mobileEdition);

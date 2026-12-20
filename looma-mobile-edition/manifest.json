@@ -2,7 +2,7 @@
  "id": "./",
  "name": "Looma mobile edition",
  "short_name": "Looma",
- "description": "日報・ToDo・メモ・カレンダーをまとめて管理するアプリ",
+ "description": "日記・ToDo・メモ・カレンダーをまとめて管理するアプリ",
  "lang": "ja",
  "start_url": "./",
  "scope": "./",

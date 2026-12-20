@@ -530,12 +530,178 @@ body.rbfull .rbv{left:104px;bottom:8px}body.rbfull .rbside{left:112px;max-height
 body:not(.md-rich) textarea{line-height:1.7}
 .ct,.tag,.mt,.kc,.bc,.hc{font-variant-numeric:tabular-nums}
 </style>
+<style>
+/* ===== v1.75m: スマホ版 通常モードの再設計(リッチモードには影響しない: すべて body:not(.md-rich) に限定) ===== */
+:root{--nv75:58px;--vh75:100dvh}
+#t75,#bar75,#a75,#o75,#s75{display:none}
+body.md-rich #t75,body.md-rich #bar75,body.md-rich #a75,body.md-rich #o75,body.md-rich #s75{display:none!important}
+
+/* ---- 上部ヘッダー: 左=画面タイトル(カレンダーは年月・月移動) / 右=検索・メニュー ---- */
+body:not(.md-rich) .sf{background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;border-bottom:1px solid var(--ln)!important;justify-content:flex-start;gap:2px;padding-left:6px!important;padding-right:6px!important}
+body:not(.md-rich) .sf.m51-hide{transform:none!important}
+body:not(.md-rich) .sf #st,body:not(.md-rich) .sf .m51-brand{display:none!important}
+body:not(.md-rich) .sf>button{background:none!important;border:0!important;color:var(--fg)}
+body:not(.md-rich) #t75{display:flex;align-items:center;gap:2px;flex:1;min-width:0;overflow:hidden;margin-right:auto}
+.k75-ar,.k75-bk{min-width:38px;min-height:38px;padding:0!important;font-size:26px;line-height:1;background:none;border:0;color:var(--fg);display:inline-grid;place-items:center}
+.k75-ym,.k75-dd{position:relative;display:inline-flex;align-items:center}
+.k75-ym b{font-size:1.18em;white-space:nowrap;padding:0 2px}
+.k75-ym input,.k75-dd input{position:absolute;inset:0;opacity:0;width:100%;height:100%;padding:0;border:0;min-width:0}
+.k75-td{min-height:30px;font-size:.8em;padding:2px 11px;border-radius:999px;border:1px solid var(--ln);background:var(--c);margin-left:4px;white-space:nowrap}
+.k75-tt{font-size:1.15em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k75-sub{margin-left:8px;white-space:nowrap}
+body:not(.md-rich) #m51menu{font-size:0;position:relative;min-width:42px}
+body:not(.md-rich) #m51menu::before{content:'';position:absolute;inset:0;margin:auto;width:23px;height:23px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'/%3E%3C/svg%3E") center/contain no-repeat}
+#m51menu.uns75::after{content:'';position:absolute;top:6px;right:7px;width:10px;height:10px;border-radius:50%;background:var(--ac2);border:2px solid var(--bg)}
+body:not(.md-rich) #main .hd>h2:first-child{display:none}
+
+/* ---- 下部タブ(3つ固定): 今日 / カレンダー / メモ ---- */
+body:not(.md-rich) #nav{position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;width:auto!important;display:grid!important;grid-template-columns:repeat(3,1fr)!important;grid-auto-rows:auto!important;gap:0!important;padding:0 0 env(safe-area-inset-bottom)!important;border-radius:0!important;border:0!important;border-top:1px solid var(--ln)!important;background:var(--c)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;overflow:visible!important}
+body:not(.md-rich) #nav::before{display:none!important}
+body:not(.md-rich) #nav button{min-height:var(--nv75);font-size:11px!important;box-shadow:none!important;border-radius:0!important}
+body:not(.md-rich) #nav button.n-today::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M8.3 12.4l2.5 2.5 4.9-5.2'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M8.3 12.4l2.5 2.5 4.9-5.2'/%3E%3C/svg%3E")}
+body:not(.md-rich) #nav button.n-cal::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.8' y='5' width='16.4' height='15' rx='3.2'/%3E%3Cpath d='M3.8 10h16.4M8.5 3v4M15.5 3v4'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.8' y='5' width='16.4' height='15' rx='3.2'/%3E%3Cpath d='M3.8 10h16.4M8.5 3v4M15.5 3v4'/%3E%3C/svg%3E")}
+body:not(.md-rich) #nav button.n-memo::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3.5h8.5L19 8v12.5H6z'/%3E%3Cpath d='M14 3.5V8.5h5M9 13h7M9 16.5h5'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3.5h8.5L19 8v12.5H6z'/%3E%3Cpath d='M14 3.5V8.5h5M9 13h7M9 16.5h5'/%3E%3C/svg%3E")}
+
+/* ---- 画面の余白 ---- */
+body:not(.md-rich) #main{padding:calc(env(safe-area-inset-top) + 62px) 14px calc(env(safe-area-inset-bottom) + var(--nv75) + 84px)!important;max-width:720px!important;margin:0 auto!important}
+body[data-tab=today]:not(.md-rich) #main{padding-bottom:calc(env(safe-area-inset-bottom) + var(--nv75) + 96px)!important}
+body[data-tab=cal]:not(.md-rich) #main{padding:calc(env(safe-area-inset-top) + 52px) 0 calc(env(safe-area-inset-bottom) + var(--nv75))!important;max-width:none!important;width:100%;margin:0!important;height:var(--vh75,100dvh);min-height:0!important;overflow:hidden!important;display:flex;flex-direction:column;box-sizing:border-box}
+
+/* ---- 右下の＋(カレンダー・メモ・設定のみ) ---- */
+body:not(.md-rich) #app:not(.hide) #fab{bottom:calc(env(safe-area-inset-bottom) + var(--nv75) + 14px)!important;right:16px}
+body:not(.md-rich)[data-f75="0"] #app:not(.hide) #fab,body:not(.md-rich)[data-f75="0"] #a75{display:none!important}
+body:not(.md-rich) #a75{display:none;position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom) + var(--nv75) + 84px);z-index:22;flex-direction:column;align-items:flex-end;gap:10px}
+body:not(.md-rich) #a75.open{display:flex}
+#a75 button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;background:var(--c)!important;border:1px solid var(--ln)!important;box-shadow:0 6px 18px rgba(0,0,0,.18);font-weight:700;white-space:nowrap}
+
+/* ---- カレンダー(TimeTree風) ---- */
+.k75-wd{flex:none;display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:12px;color:var(--mt);padding:5px 0;border-bottom:1px solid var(--ln);background:var(--bg)}
+.k75-wd .sa,.k75-c.sa .n{color:#2b6cd4}.k75-wd .su,.k75-c.su .n{color:#d33b3b}
+.k75-tf{flex:none;font-size:.8em;padding:3px 12px;background:var(--lt)}
+.k75-g{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
+.k75-w{position:relative;flex:1 1 0;min-height:0;display:grid;grid-template-columns:repeat(7,1fr);border-bottom:1px solid var(--ln);overflow:hidden}
+.k75-c{position:relative;height:100%;text-align:center;padding-top:2px;font-size:13px;cursor:pointer;-webkit-tap-highlight-color:transparent;min-width:0}
+.k75-c .n{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 3px;border-radius:11px;font-variant-numeric:tabular-nums}
+.k75-c.td .n{background:var(--ac);color:var(--ot)!important}
+.k75-c.ot .n{opacity:.4}
+.k75-c.sel{background:var(--lt)}
+.k75-c .dm{position:absolute;top:6px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--ac2)}
+.k75-l{position:absolute;left:0;right:0;top:24px;bottom:0;pointer-events:none;overflow:hidden}
+.k75-i{position:absolute;height:17px;line-height:17px;font-size:10.5px;padding:0 4px;border-radius:4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;box-sizing:border-box}
+.k75-i.e{background:var(--ac2);color:#fff;font-weight:700}
+.k75-i.t{background:var(--lt);color:var(--ac);border-left:3px solid var(--ac);border-radius:3px}
+.k75-i.t.dn{opacity:.5;text-decoration:line-through}
+.k75-i.t.od{color:var(--wr);border-left-color:var(--wr)}
+.k75-i.sb{border-top-left-radius:0;border-bottom-left-radius:0}
+.k75-i.eb{border-top-right-radius:0;border-bottom-right-radius:0}
+.k75-m{position:absolute;height:17px;line-height:17px;font-size:10px;color:var(--mt);text-align:center;overflow:hidden;white-space:nowrap}
+
+/* ---- 日付タップで出るボトムシート ---- */
+body:not(.md-rich) #o75{display:block;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s}
+body:not(.md-rich) #o75.open{opacity:1;pointer-events:auto}
+body:not(.md-rich) #s75{display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:var(--m51kb,0px);z-index:41;max-width:640px;margin:0 auto;max-height:calc(var(--vh75) * .74 - var(--m51kb,0px));background:var(--c);color:var(--fg);border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.18);padding-bottom:env(safe-area-inset-bottom);transform:translateY(110%);transition:transform .28s cubic-bezier(.2,.9,.3,1);visibility:hidden}
+body:not(.md-rich) #s75.open{transform:none;visibility:visible}
+.k75-gr{flex:none;width:44px;height:5px;border-radius:3px;background:var(--ln);margin:8px auto 2px}
+.k75-sh-h{flex:none;display:flex;align-items:center;gap:2px;padding:0 6px 4px}
+.k75-sh-t{flex:1;text-align:center;font-size:1.08em;display:flex;align-items:center;justify-content:center;gap:8px}
+.k75-x{min-width:38px;min-height:38px;padding:0!important;background:none;border:0;font-size:18px;color:var(--mt)}
+.k75-sb{flex:1 1 auto;min-height:60px;overflow-y:auto;overscroll-behavior:contain;padding:0 16px 10px}
+.k75-sb h4{margin:14px 0 4px;font-size:.9em;color:var(--mt)}
+.k75-sq{flex:none;display:flex;gap:8px;padding:8px 12px;border-top:1px solid var(--ln)}
+.k75-sq input{flex:1;min-width:0;min-height:44px;border-radius:999px;padding:8px 16px;font-size:16px;background:var(--bg)}
+.k75-add{flex:none;width:44px;height:44px;padding:0!important;border-radius:50%;background:var(--ac2)!important;color:#fff;border:0!important;font-size:24px;line-height:1}
+.k75-dc{padding:10px 12px;border:1px solid var(--ln);border-radius:12px;margin-bottom:8px;cursor:pointer}
+.k75-dc .tx{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* ---- 予定・ToDoの行(今日タブ・シート共通) ---- */
+.k75-h{margin:18px 0 6px;font-size:1.05em}
+body:not(.md-rich) #main>.k75-h:first-child{margin-top:2px}
+.k75-em{margin:4px 0 10px}
+.k75-r{display:flex;align-items:center;gap:10px;min-height:46px;padding:4px 2px;border-bottom:1px solid var(--ln)}
+.k75-r .tm{flex:none;width:3.6em;font-size:.8em;color:var(--mt);font-variant-numeric:tabular-nums}
+.k75-r.ev{border-left:4px solid var(--ac2);padding-left:10px;border-radius:2px;cursor:pointer}
+.k75-r .tt{flex:1;min-width:0;overflow-wrap:anywhere}
+.k75-r.td input[type=checkbox]{flex:none;width:22px;height:22px}
+.k75-r.dn .tt{text-decoration:line-through;opacity:.55}
+.k75-r.od .tt{color:var(--wr)}
+.k75-f{margin:18px 0 0}
+.k75-f>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 14px;border:1px solid var(--ln);border-radius:12px;background:var(--c);cursor:pointer}
+.k75-f>summary::-webkit-details-marker{display:none}
+.k75-f[open]>summary{margin-bottom:8px}
+.k75-cnt{font-weight:700}
+.k75-ly{display:flex;gap:8px;align-items:baseline;padding:6px 2px;font-size:.85em;cursor:pointer}
+.k75-ly .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mt)}
+
+/* ---- 今日タブの固定入力バー: [日記] [クイック入力] [＋/送信] ---- */
+body:not(.md-rich)[data-tab=today] #bar75{display:flex;position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + var(--nv75));z-index:21;align-items:center;gap:8px;padding:8px 12px;background:var(--c);border-top:1px solid var(--ln)}
+body.m51-kb:not(.md-rich)[data-tab=today] #bar75{bottom:var(--m51kb,0px)}
+#bar75 input{flex:1;min-width:0;min-height:44px;border-radius:999px;padding:8px 16px;font-size:16px;background:var(--bg)}
+#bd75{position:relative;flex:none;width:44px;height:44px;padding:0!important;border-radius:50%;display:grid;place-items:center;background:var(--bg)}
+#bd75 .dm{display:none;position:absolute;top:7px;right:7px;width:9px;height:9px;border-radius:50%;background:var(--ac2);border:2px solid var(--bg)}
+#bs75{flex:none;width:44px;height:44px;padding:0!important;border-radius:50%;background:var(--ac2)!important;color:#fff;border:0!important;font-size:26px;line-height:1;display:grid;place-items:center}
+
+/* ---- 日記 ---- */
+.k75-dh{display:flex;align-items:center;gap:2px;margin:0 0 8px;flex-wrap:wrap}
+.k75-dd b{font-size:1.1em;padding:0 4px}
+.k75-stk{margin-left:auto;font-size:.85em;color:var(--mt)}
+.k75-pa{margin:6px 0}
+.k75-ta{width:100%;min-height:38dvh;font-size:16px;line-height:1.8;border-radius:14px;padding:12px}
+.k75-pd{margin:12px 0;border:1px solid var(--ln);border-radius:12px;background:var(--c);padding:0 12px}
+.k75-pd>summary{min-height:48px;display:flex;align-items:center;gap:6px;cursor:pointer}
+.k75-pd[open]{padding-bottom:12px}
+body:not(.md-rich) #main .k75-g2{display:grid;grid-template-columns:1fr!important;gap:6px}
+
+/* ---- その他の記録(タイムライン・週・月のまとめ) ---- */
+.k75-rh{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.k75-sg{width:100%;display:flex}
+.k75-sg button{flex:1}
+.k75-pn{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.k75-ab{margin-left:auto}
+
+/* ===== v1.76m ===== */
+/* 保存できなかったときの赤い表示(タップで再試行)は、ヘッダーに残す */
+body:not(.md-rich) .sf #st.er{display:inline-block!important;flex:none!important;max-width:36vw;margin:0 2px 0 0!important;padding:5px 10px;border-radius:999px;background:var(--lt);font-size:11px;line-height:1.3;white-space:normal;text-align:center}
+/* お知らせ(トースト)が下のタブ・入力バーに隠れないように */
+body:not(.md-rich) #tt{bottom:calc(env(safe-area-inset-bottom) + var(--nv75) + 84px)!important}
+body[data-tab=today]:not(.md-rich) #tt{bottom:calc(env(safe-area-inset-bottom) + var(--nv75) + 140px)!important}
+body.m51-kb:not(.md-rich) #tt{bottom:calc(var(--m51kb,0px) + 76px)!important}
+body:not(.md-rich)[data-tab=today] #sv{bottom:calc(env(safe-area-inset-bottom) + var(--nv75) + 150px)!important}
+/* 今日タブの入力バー: 入力中のプレビュー */
+#pv75{display:none;position:absolute;left:0;right:0;bottom:100%;padding:5px 14px;font-size:12px;line-height:1.4;color:var(--mt);background:var(--c);border-top:1px solid var(--ln);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#pv75 b{color:var(--fg)}
+/* 画面の切り替え時、カレンダーが「ふわっ」と動いて見にくくならないように(月カレンダーは動かさない) */
+body[data-tab=cal]:not(.md-rich) #main.an-f{animation:none!important}
+
+/* 新しいバージョンのお知らせ(小さな帯) */
+#upd75{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 58px);transform:translate(-50%,-12px);z-index:60;display:flex;align-items:center;gap:6px;max-width:94vw;padding:6px 8px 6px 14px;border-radius:999px;background:var(--fg);color:var(--c);font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .22s,transform .22s}
+#upd75.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#upd75 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#upd75 button{flex:none;min-height:34px!important;padding:0 12px!important;border-radius:999px;border:0!important;font-size:13px;white-space:nowrap}
+#upd75 .u{background:var(--ac2)!important;color:#fff!important;font-weight:700}
+#upd75 .l{background:transparent!important;color:var(--c)!important;opacity:.8}
+@media(prefers-reduced-motion:reduce){#upd75{transition:none}}
+/* v1.77m 追加: 更新前の確認(帯・メニューの印・確認モーダル) */
+body.m51-kb #upd75,body:has(#lnw) #upd75,body:has(#dlg[open]) #upd75,body:has(#app.hide) #upd75,body.m51-lock #upd75{opacity:0!important;pointer-events:none!important}
+body.upd76:not(.md-rich) #m51menu:not(.uns75)::after{content:'';position:absolute;top:6px;right:7px;width:10px;height:10px;border-radius:50%;background:#1f9d6b;border:2px solid var(--bg)}
+.upd-bg,#add button.upd76::after{margin-left:6px;padding:1px 7px;border-radius:999px;background:#1f9d6b;color:#fff;font-size:11px;font-weight:700;vertical-align:middle;white-space:nowrap}
+#add button.upd76::after{content:'更新あり'}
+.upd76l{margin:6px 0;padding-left:1.3em}.upd76l li{margin:0 0 8px;line-height:1.55}
+.lne{color:var(--er,#c0392b);font-size:14px;line-height:1.5;margin:0 0 8px}.lne:empty{display:none}
+.lnf button:disabled{opacity:.6}
+</style>
 </head><body>
 <div id="login"></div>
 <div id="app" class="hide"><aside id="side"><div class="logo"><svg class="lm" viewBox="201 201 622 622" width="30" height="30" aria-hidden="true"><rect x="201" y="201" width="622" height="622" rx="112" fill="#f6f6f1"/><g fill="none" stroke-width="23"><circle cx="442" cy="606" r="90" stroke="#ea7a5b"/><path stroke="#1d2d4e" d="M436 612V357a40 40 0 0 0-80 0V532C356 578 392 612 436 612H642a40.5 40.5 0 0 1 0 81H515C470 693 436 658 436 612Z"/></g></svg><span>Looma</span></div><div id="nav"></div><div class="sf"><span id="st" onclick="retry()"></span><button onclick="lock()">ロック</button><span class="mt" id="vr"></span></div></aside><main id="main"></main></div>
 <dialog id="dlg"></dialog>
 <script>
-const SRC0=document.documentElement.outerHTML,APPV='1.72m';
+/* ★ 版を上げるときの注意(別のClaudeや人が作業するときも必ず守る) ★
+   (1) この行の APPV を新しい版番号にする。
+   (2) sw.js の先頭にある SW_VER を、APPV と同じ値にする。
+   (3) sw.js の SW_NOTES を、新しい版の更新内容(箇条書き)に書き換える。画面の「更新前の確認」にそのまま出る。
+   (4) 更新履歴 HIST にも、新しい版の文を追加する(SW_NOTES とは別に持っている)。
+   (5) 出力は index.html と sw.js の両方。sw.js が変わらないと、ブラウザは更新に気づかず、「新しいバージョンがあります」の帯も出ない。
+   詳しくは README.txt。 */
+const SRC0=document.documentElement.outerHTML,APPV='1.77m';
 document.getElementById('vr').textContent='v'+APPV;
 const ICONS={
   // ① サイドバー・ドック・プライバシー
@@ -790,7 +956,7 @@ const rad=(nm,cur,vals,fn)=>vals.map(([v,t])=>`<label style="margin-right:12px;w
 let h=`<h3 style="margin-top:0">端末間の統合</h3><div class="mt">相手の端末ID: ${esc(S.dev?S.dev.slice(1,7):'不明')} ・ 書き出し: ${S.at?esc(new Date(S.at).toLocaleString('ja-JP')):'不明'}</div>`;
 if(S.old)h+='<div class="wr" style="margin:8px 0">このファイルには更新時刻の記録がありません(v1.56より前の形式です)。内容が違うものは、すべて確認になります</div>';
 h+=`<div style="margin:10px 0;padding:8px 10px;border:1px solid var(--ln);border-radius:10px">追加 ${n('adds')} ・ 更新 ${n('updates')} ・ <b>競合 ${n('conflicts')}</b> ・ 削除の候補 ${n('dels')} ・ 削除済みの確認 ${n('restores')}<div class="mt" style="margin-top:4px">何も選ばなければ、データは変わりません。統合の直前に、自動でバックアップを作ります。</div></div>`;
-h+=sec('競合(1件ずつ確認)',n('conflicts'),'両方の端末で変えられた、または、どちらが新しいか分からないものです。初期値は「保留」で、保留のままだと今回は何も変えず、次回もう一度確認します。<div class="row" style="margin-top:6px"><button onclick="mgBulk(\'hold\')">すべて保留</button><button onclick="mgBulk(\'L\')">すべてこの端末</button><button onclick="mgBulk(\'S\')">すべて相手</button><button onclick="mgBulk(\'both\')">すべて両方残す</button></div>',
+h+=mgCfgView();h+=sec('競合(1件ずつ確認)',n('conflicts'),'両方の端末で変えられた、または、どちらが新しいか分からないものです。初期値は「保留」で、保留のままだと今回は何も変えず、次回もう一度確認します。<div class="row" style="margin-top:6px"><button onclick="mgBulk(\'hold\')">すべて保留</button><button onclick="mgBulk(\'L\')">すべてこの端末</button><button onclick="mgBulk(\'S\')">すべて相手</button><button onclick="mgBulk(\'both\')">すべて両方残す</button></div>',
 P.conflicts.map((op,i)=>{
 if(op.kind==='D'){const cf=Object.keys(op.fields).filter(x=>op.fields[x].st==='C'),au=Object.keys(op.fields).filter(x=>op.fields[x].st==='S');
 return `<div style="border:1px solid var(--ln);border-radius:10px;padding:8px 10px;margin:8px 0"><b>${lab(op)}</b>${au.length||op.rest?`<div class="mt">競合していない欄(${au.map(x=>MGDF[x]).join('・')}${op.rest?(au.length?'・':'')+'タグ・関連・添付など':''})は、そのまま取り込みます(すべて保留のときは取り込みません)</div>`:''}`+cf.map(x=>{const f=op.fields[x],cur=((D.con[op.k]||{})[x])||'hold';
@@ -828,9 +994,9 @@ window.RBC_PEND=x.config;clearTimeout(tm);await flush();if(dirty.size)return fai
 const RY={};for(const f in x.years){if(!/^(0|\d{4})$/.test(f))continue;const d=x.years[f]||{};RY[f]={todos:(d.todos||[]).map(ct),days:cd(d.days||{}),memos:(d.memos||[]).map(cm),folders:cfs(d.folders),fut:d.fut||0,tb:d.tb}}
 LM56.cleanR(RY);
 const P=MG56.plan(Y,RY,{seenR:sy?LM56.seenGet(sy.dev):0,lastL:sy?+((sy.seen||{})[LM56.dev()])||0:0,pend:sy?LM56.pendGet(sy.dev):new Set()});
-const tot=P.adds.length+P.updates.length+P.conflicts.length+P.dels.length+P.restores.length;
-if(!tot){if(sy){LM56.seenSet(sy.dev,sy.at);touch('cfg')}if(hooks)hooks.done({none:1});alert('統合する違いはありませんでした'+(P.info.localNewer?'\n(この端末だけが変えたものが '+P.info.localNewer+'件 あります。相手に反映するには、相手の端末でこの端末のデータを統合してください)':''));return true}
-MGS={plan:P,dec:{add:{},upd:{},del:{},res:{},con:{}},x,RY,getMedia,hooks:hooks||null,dev:sy&&sy.dev,at:sy&&+sy.at,old:!sy,first:!sy||!LM56.seenGet(sy.dev)};
+const tot=P.adds.length+P.updates.length+P.conflicts.length+P.dels.length+P.restores.length,CFP=cfgPlan(x.config);
+if(!tot&&!CFP.length){if(sy){LM56.seenSet(sy.dev,sy.at);touch('cfg')}if(hooks)hooks.done({none:1});alert('統合する違いはありませんでした'+(P.info.localNewer?'\n(この端末だけが変えたものが '+P.info.localNewer+'件 あります。相手に反映するには、相手の端末でこの端末のデータを統合してください)':''));return true}
+MGS={plan:P,dec:{add:{},upd:{},del:{},res:{},con:{}},cfp:CFP,cdec:Object.fromEntries(CFP.map(i=>[i.k,{a:1,o:0}])),x,RY,getMedia,hooks:hooks||null,dev:sy&&sy.dev,at:sy&&+sy.at,old:!sy,first:!sy||!LM56.seenGet(sy.dev)};
 if(typeof WLS!=='undefined'&&WLS)WLS.ui=0;
 mgHook();$('#dlg').innerHTML=mgView();ED=0;if(!$('#dlg').open)$('#dlg').showModal();$('#dlg').scrollTop=0;return true}catch(e){return fail('統合を始められませんでした: '+e.message)}}
 let MGB=0;
@@ -847,14 +1013,14 @@ async function mgApply(){const S=MGS;if(!S||S.busy)return;S.busy=1;
 try{const bkE=[];
 for(const f of Object.keys(Y)){try{const y=Y[f],d=y.dir||await R.getDirectoryHandle(fdn(f)),b=await d.getDirectoryHandle('backups',{create:true});await wj(b,'restore-before-'+TD()+'-'+Date.now()+'.json',{todos:y.todos,days:y.days,memos:y.memos,folders:y.folders,fut:y.fut,tb:y.tb||{}})}catch(e){bkE.push(fdn(f))}}
 if(bkE.length&&!confirm('統合の前のバックアップを作れなかった年度があります('+bkE.join('・')+')。\nこのまま統合しますか?')){S.busy=0;return}
-if(window.RBC_PEND){rbMerge(window.RBC_PEND);window.RBC_PEND=null}const med=await mgMedia(S);
+if(window.RBC_PEND){rbMerge(window.RBC_PEND);window.RBC_PEND=null}S.cres=cfgApply(S);const med=await mgMedia(S);
 const rep=MG56.apply(Y,S.plan,S.dec,{nid,now:Date.now(),mk,fyOf});
 for(const a of rep.adopt)LM56.adopt(a.k,a.o,a.f);
 for(const f of rep.touched)touch(+f);
 if(S.dev){LM56.seenSet(S.dev,S.at);LM56.pendSet(S.dev,MG56.unresolved(rep));touch('cfg')}
 clearTimeout(tm);await flush();
 const nu=S.dev?MG56.unresolved(rep).length:0;
-$('#dlg').innerHTML=`<h3 style="margin-top:0">統合しました</h3><div>追加 ${rep.added.length}件 ・ 更新 ${rep.updated.length}件 ・ 競合の解決 ${rep.resolved.length}件${rep.copied.length?'(うち、両方残したコピー '+rep.copied.length+'件)':''} ・ 削除 ${rep.deleted.length}件 ・ 戻したもの ${rep.restored.length}件</div>${nu?`<div class="mt" style="margin-top:6px">保留にしたもの・外したものが ${nu}件 あります。次回の統合で、もう一度確認します</div>`:''}<div class="mt" style="margin-top:6px">画像・添付: ${med.copied}件 を取り込みました</div>${med.missing.length?`<div class="wr" style="margin-top:6px">${ic('warn')} ファイルに入っていなかった画像・添付が ${med.missing.length}件 あります(相手の端末に残っています)</div>`:''}<div class="mt" style="margin-top:8px">統合の前の状態は、バックアップ(restore-before-…)に残っています。${S.hooks?'':'同じ内容にそろえるには、この端末でも「JSONで書き出す」を行い、相手の端末で統合してください。'}</div><div class="row" style="margin-top:12px"><button class="p" onclick="mgClose()">閉じる</button></div>`;
+$('#dlg').innerHTML=`<h3 style="margin-top:0">統合しました</h3><div>追加 ${rep.added.length}件 ・ 更新 ${rep.updated.length}件 ・ 競合の解決 ${rep.resolved.length}件${rep.copied.length?'(うち、両方残したコピー '+rep.copied.length+'件)':''} ・ 削除 ${rep.deleted.length}件 ・ 戻したもの ${rep.restored.length}件</div>${nu?`<div class="mt" style="margin-top:6px">保留にしたもの・外したものが ${nu}件 あります。次回の統合で、もう一度確認します</div>`:''}${S.cres&&S.cres.length?`<div class="mt" style="margin-top:6px">共有する設定: ${S.cres.map(esc).join(' ・ ')}</div>`:''}<div class="mt" style="margin-top:6px">画像・添付: ${med.copied}件 を取り込みました</div>${med.missing.length?`<div class="wr" style="margin-top:6px">${ic('warn')} ファイルに入っていなかった画像・添付が ${med.missing.length}件 あります(相手の端末に残っています)</div>`:''}<div class="mt" style="margin-top:8px">統合の前の状態は、バックアップ(restore-before-…)に残っています。${S.hooks?'':'同じ内容にそろえるには、この端末でも「JSONで書き出す」を行い、相手の端末で統合してください。'}</div><div class="row" style="margin-top:12px"><button class="p" onclick="mgClose()">閉じる</button></div>`;
 S.fin=1;MGS=null;render();if(S.hooks)S.hooks.done({a:rep.added.length,u:rep.updated.length,r:rep.resolved.length,d:rep.deleted.length,h:nu})}catch(e){S.busy=0;alert('統合できませんでした: '+e.message+'\n(統合の前のバックアップは、設定 › アカウント › バックアップから戻せます)')}}
 
 /* ===== v1.58: 無線(WebRTC直結+QR) 接続情報の圧縮・復元 ===== */
@@ -1028,7 +1194,82 @@ function wlSum(x){return x&&!x.none?`追加 ${x.a|0}件 ・ 更新 ${x.u|0}件 �
 function wlPhase(s){if(WLS!==s)return;const r=s.phases[s.p];if(r===undefined)return wlFinish(s);const recv=(r==='h')===(s.role==='host');
 if(recv){s.recvNow=s.p+1;wlShow('<h3 style="margin-top:0">相手のデータを受け取っています…</h3><div class="mt">しばらくお待ちください</div>'+WLX);s.link.send({t:'want'}).catch(e=>wlFail(e.message))}
 else if(!s.shownRes)wlShow('<h3 style="margin-top:0">相手の端末で、内容を確認しています</h3><div class="mt">相手の端末で「統合する」まで進むのを待ちます。この画面を閉じると中止します</div>'+WLX)}
-function wlPayload(){LM56.pre();const x={config:{fm:FM(),bp:CF.bp,bd:CF.bd,bf:CF.bf},years:{},sync:{v:1,dev:LM56.dev(),at:Date.now(),seen:LM56.seenMap()}};for(const f of Object.keys(Y)){const y=Y[f];x.years[f]={todos:y.todos,days:y.days,memos:y.memos,folders:y.folders,fut:y.fut,tb:y.tb||{}}}return x}
+/* ===== v1.77: 端末間の統合(無線・ファイル)で引き継ぐ「設定」 =====
+   【共有する(統合で引き継ぐ)】 dt=日報(日記)テンプレート / tpl=ToDoテンプレート / th=タグの「候補に出さない」 / ss=保存した検索条件
+                                  bp・bd・bf=ボード配置(既存) / fm=年度の始まりの月(既存。引き継ぐのではなく一致の確認のみ)
+   【端末ごと(引き継がない)】   外観(UI・色・文字・モード md)・通知(nt など)・起動時の画面(st / スマホ版は localStorage)・
+                                  セキュリティ(k・PIN・自動ロック・入力の省略)・バックアップ保持数(bkn)
+   【安全】 相手の設定が空・欠けているときは何もしない。この端末の内容を消さない(追加だけ。同名で内容が違うものは、確認画面でチェックしたときだけ置き換え)。
+            相手の値は、この端末の読み込み時と同じ基準で整えてから使う(使えない値は無視)。 */
+const CFG_DAYS={all:'共通','1':'月','2':'火','3':'水','4':'木','5':'金','6':'土','0':'日'};
+const cfgSame=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const cfgLab=k=>({dt:'日報(日記)のテンプレート',tpl:'ToDoのテンプレート',th:'タグの「候補に出さない」設定',ss:'保存した検索条件'})[k]||k;
+function cfgClean(k,v){
+  try{
+    if(k==='th')return(Array.isArray(v)?v:[]).filter(x=>typeof x==='string'&&x&&x.length<=100).slice(0,500);
+    if(k==='ss')return(Array.isArray(v)?v:[]).filter(s=>s&&typeof s==='object'&&typeof s.n==='string'&&s.n).slice(0,20).map(s=>({n:s.n.slice(0,30),q:String(s.q||'').slice(0,200),g:(Array.isArray(s.g)?s.g:[]).filter(x=>typeof x==='string'&&x).slice(0,10),k:['日報','ToDo','予定','メモ'].includes(s.k)?s.k:'',y:/^\d{4}$/.test(String(s.y||''))?String(s.y):'',c:s.c?1:0,p:['7','30','n30','wk','mo','pm','fy'].includes(s.p)?s.p:'',f:okd(s.f)?(s.f||''):'',o:okd(s.o)?(s.o||''):'',s:s.s===1?1:-1}));
+    if(k==='tpl')return(Array.isArray(v)?v:[]).filter(t=>t&&typeof t==='object'&&typeof t.ti==='string'&&t.ti.trim()).slice(0,30).map(t=>({n:String(t.n||t.ti).slice(0,40),ti:t.ti.slice(0,500),sb:(Array.isArray(t.sb)?t.sb:[]).filter(x=>typeof x==='string'&&x.trim()).slice(0,50).map(x=>x.slice(0,300)),tg:(Array.isArray(t.tg)?t.tg:[]).filter(x=>typeof x==='string'&&x).slice(0,20),pr:[1,2,3].includes(+t.pr)?+t.pr:2,de:String(t.de||'').slice(0,3000)}));
+    if(k==='dt'){const o={};if(v&&typeof v==='object')for(const w of['all','0','1','2','3','4','5','6']){const x=v[w];if(!x||typeof x!=='object')continue;const y={};let has=0;for(const[f]of DTF){if(typeof x[f]==='string'){y[f]=x[f].slice(0,3000);if(y[f].trim())has=1}}if(has)o[w]=y}return o}
+  }catch(e){}
+  return k==='dt'?{}:[];
+}
+/* 書き出し・無線で相手へ渡す「共有する設定」(空のものは入れない) */
+function cfgShare(){const o={};try{for(const k of['dt','tpl','th','ss']){const v=cfgClean(k,CF&&CF[k]);if(k==='dt'?Object.keys(v).length:v.length)o[k]=v}}catch(e){}return o}
+/* 相手の設定とこの端末の違い(取り込み候補)。何も無ければ空の配列 */
+function cfgPlan(c){
+  const out=[];if(!c||typeof c!=='object')return out;
+  try{
+    {const r=cfgClean('th',c.th),l=Array.isArray(CF.th)?CF.th:[],add=r.filter(t=>!l.includes(t));if(add.length)out.push({k:'th',add,diff:[]})}
+    for(const k of['tpl','ss']){
+      const r=cfgClean(k,c[k]),l=Array.isArray(CF[k])?CF[k]:[],cap=k==='tpl'?30:20,add=[],diff=[];
+      for(const t of r){const m=l.find(x=>x&&x.n===t.n);if(!m)add.push(t);else{const lm=cfgClean(k,[m])[0];if(!lm||!cfgSame(lm,t))diff.push(t)}}
+      if(add.length||diff.length)out.push({k,add,diff,room:Math.max(0,cap-l.length)});
+    }
+    {const r=cfgClean('dt',c.dt),l=cfgClean('dt',CF.dt),add=[],diff=[];for(const w in r){if(!l[w])add.push(w);else if(!cfgSame(l[w],r[w]))diff.push(w)}if(add.length||diff.length)out.push({k:'dt',add,diff,r})}
+  }catch(e){return[]}
+  return out;
+}
+/* 統合の確認画面に出す「共有する設定」 */
+function mgCfgView(){
+  const S=MGS,L=S&&S.cfp;if(!L||!L.length)return'';
+  const nm=(a,f)=>a.slice(0,6).map(f).join('・')+(a.length>6?' ほか':'');
+  const row=it=>{
+    const d=S.cdec[it.k]||{a:1,o:0},k=it.k,isD=k==='dt',lab=x=>isD?esc(CFG_DAYS[x]||x):k==='th'?'#'+esc(x):esc(x.n);
+    let h=`<div style="border:1px solid var(--ln);border-radius:10px;padding:8px 10px;margin:8px 0"><b>${esc(cfgLab(k))}</b>`;
+    if(it.add.length){
+      const over=!isD&&k!=='th'&&it.add.length>it.room?`<div class="wr">上限があるため、追加できるのは ${it.room}件までです(超えた分は追加しません)</div>`:'';
+      h+=`<label style="display:block;margin:5px 0"><input type="checkbox" ${d.a?'checked':''} onchange="mgCfg('${k}','a',this.checked)"> 相手にだけあるものを追加する(${it.add.length}${isD?'曜日分':'件'})<div class="mt">${nm(it.add,lab)}</div></label>${over}`;
+    }
+    if(it.diff.length)h+=`<label style="display:block;margin:5px 0"><input type="checkbox" ${d.o?'checked':''} onchange="mgCfg('${k}','o',this.checked)"> ${isD?'同じ曜日で内容が違うもの':'同じ名前で内容が違うもの'}(${it.diff.length}${isD?'曜日分':'件'})を、相手の内容に置き換える<div class="mt">${nm(it.diff,lab)} ・ チェックしなければ、この端末の内容のままです</div></label>`;
+    return h+'</div>';
+  };
+  return `<details open style="margin:12px 0"><summary><b>共有する設定</b>(${L.length}項目)</summary><div class="mt" style="margin:4px 0 6px">テンプレート・タグの候補・保存した検索条件は、両方の端末で共通にできます。この端末の内容を消すことはありません。外観・通知・起動時の画面・セキュリティ・バックアップ保持数は、端末ごとの設定なので引き継ぎません。</div>${L.map(row).join('')}</details>`;
+}
+function mgCfg(k,f,v){const d=MGS&&MGS.cdec&&MGS.cdec[k];if(d)d[f]=v?1:0}
+/* 統合の実行時に、選ばれた共有設定を取り込む(追加が基本。置き換えは、チェックされたものだけ)。結果の説明の配列を返す */
+function cfgApply(S){
+  const res=[];if(!S||!S.cfp||!CF)return res;
+  try{
+    for(const it of S.cfp){
+      const d=(S.cdec||{})[it.k]||{a:1,o:0};let na=0,no=0;
+      if(it.k==='th'){if(d.a){const l=CF.th=Array.isArray(CF.th)?CF.th:[];for(const t of it.add){if(l.length>=500)break;if(!l.includes(t)){l.push(t);na++}}}}
+      else if(it.k==='tpl'||it.k==='ss'){
+        const cap=it.k==='tpl'?30:20,l=CF[it.k]=Array.isArray(CF[it.k])?CF[it.k]:[];
+        if(d.a)for(const t of it.add){if(l.length>=cap)break;if(!l.some(x=>x&&x.n===t.n)){l.push(t);na++}}
+        if(d.o)for(const t of it.diff){const i=l.findIndex(x=>x&&x.n===t.n);if(i>=0){l[i]=t;no++}}
+      }else if(it.k==='dt'){
+        const o=CF.dt=CF.dt&&typeof CF.dt==='object'?CF.dt:{};
+        if(d.a)for(const w of it.add){const cur=o[w];if(!cur||!Object.values(cur).some(x=>typeof x==='string'&&x.trim())){o[w]=it.r[w];na++}}
+        if(d.o)for(const w of it.diff){o[w]=it.r[w];no++}
+      }
+      if(na||no)res.push(cfgLab(it.k)+(na?' 追加'+na:'')+(no?' 置き換え'+no:''));
+    }
+    if(res.length)touch('cfg');
+  }catch(e){res.push('設定の取り込みでエラーがありました: '+e.message)}
+  return res;
+}
+
+function wlPayload(){LM56.pre();const x={config:Object.assign({fm:FM(),bp:CF.bp,bd:CF.bd,bf:CF.bf},cfgShare()),years:{},sync:{v:1,dev:LM56.dev(),at:Date.now(),seen:LM56.seenMap()}};for(const f of Object.keys(Y)){const y=Y[f];x.years[f]={todos:y.todos,days:y.days,memos:y.memos,folders:y.folders,fut:y.fut,tb:y.tb||{}}}return x}
 async function mdRead(kind,name){const re=kind==='images'?/^[\w.-]+$/:/^f-[\w.-]+$/;if(!re.test(name))return null;try{const d=await R.getDirectoryHandle(kind),h=await d.getFileHandle(name),f=await decB(await h.getFile());return await new Promise((ok,ng)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ng;r.readAsDataURL(f)})}catch(e){return null}}
 function wlFinish(s){if(s.fin)return;s.fin=1;s.ui=0;if(!s.shownRes)wlShow(`<h3 style="margin-top:0">無線での統合が終わりました</h3><div style="margin:8px 0;white-space:pre-wrap">${esc(s.log.join('\n')||'')}</div><div class="row"><button class="p" onclick="$('#dlg').close()">閉じる</button></div>`,0);setTimeout(()=>{if(WLS===s)wlStop()},2500)}
 async function wlMsg(s,m){if(WLS!==s)return;try{
@@ -1367,7 +1608,7 @@ const tdBar=(k,n)=>`<div class="tpb" title="完了 ${k} / ${n}"><i style="width:
 function dlgTg(){const t=DR.t;if(!t||t.kd==='e'||!own(t.id))return;const day=t.rp?(DR.od||TD()):TD();tg(t.id,day);$('#dlg').close()}
 function cmh(v){CF.cmh=v?1:0;touch('cfg');render()}
 const HIST=[
-['v1.72m','2026/12/19','チャット検索の入力欄を画面の下に固定し、やり取りが増えても入力欄が下へずれないようにしました。質問を送ると、その質問が見える位置まで自動で動きます。チャット検索の画面では、入力欄と重なる右下の「＋」ボタンを隠します。あわせて、チャット検索で探せる言葉の幅を広げました。「明日」「来週」「来月」「3日後」「過去2週間」のような日付、「どうしたら」「どこから」「間違えて」「固まる」のような言い回し、「保存」「並べ替え」「優先度」「ロック」などの類義語に対応し、見つからないときは言葉を1つずつ単独で探して近い候補を出します。この類義語はキーワード検索にも効きます。'],
+['v1.72m','2026/12/19','チャット検索の入力欄を画面の下に固定し、やり取りが増えても入力欄が下へずれないようにしました。質問を送ると、その質問が見える位置まで自動で動きます。チャット検索の画面では、入力欄と重なる右下の「＋」ボタンを隠します。あわせて、チャット検索で探せる言葉の幅を広げました。「明日」「来週」「来月」「3日後」「過去2週間」のような日付、「どうしたら」「どこから」「間違えて」「固まる」のような言い回し、「保存」「並べ替え」「優先度」「ロック」などの類義語に対応し、見つからないときは言葉を1つずつ単独で探して近い候補を出します。この類義語はキーワード検索にも効きます。メモは、入力するたびに自動で保存されるようにし、画面の外側をタップしても閉じられるようにしました。右下の「＋」に「予定を追加」を加え、いま開いている画面のまま、予定をすぐ追加できます。'],
 ['v1.71m','2026/12/18','上部の検索ボタンの絵文字を、文字の色に合わせて色が変わる線のアイコンに置き換えました。下のタブは前の版から線のアイコンのままです。'],
 ['v1.70m','2026/12/18','検索に「チャット検索」を追加しました。「1年前 日報」のように書くと、近い記録や使い方を1件ずつ提案し、「それじゃない」で次の候補を出します。更新後のログインで、新機能のお知らせを出すようにしました。リッチモードを正式版にしました。ボードのカードが「日付未定」の列で週の表から消える不具合、位置が壊れたカードが見えなくなる不具合、カードの操作部分のタップのしにくさ、統合をやめても配置が変わってしまう不具合を直しました。ボードのカードの色をダークモードでも読めるようにし、スマホではカードの本文の文字選択と表の横スクロールができるようにしました。ToDoのカード表示にタグ絞り込みの解除ボタンを出し、完了済みのToDoを別の列に移したあとも「元に戻す」で元の状態に戻るようにしました。チャット検索で「2026年11月」「11/24」「2026年度」のような日付指定も使えるようにしました。'],
 ['v1.69m','2026/12/17','リッチモードのボードが上のバーに隠れる不具合を直しました。タブレット向けの表示を追加しました。通知をオフにしたとき、すぐ反映するようにしました。保存に関係のないエラーで保存の警告が出ないようにしました。ロック時と画像の整理時に、表示用の画像データを破棄するようにしました。'],
@@ -1579,7 +1820,7 @@ const HELP=[
 ['p','「詳しく入力…」や、項目を開いて編集したときに出る画面です。ToDoと予定で、使える項目が少し違います。'],
 ['l',['種類: ToDo / 予定(◆)。','タイトル: 必須です。','日付: ToDoは空欄にすると「日付未定」になります。予定は必須です。','時間帯(朝 / 昼)と時刻(任意)。','繰り返し: なし / 毎日 / 平日 / 毎週 / 隔週 / 毎月 / 毎月(第◯◯曜日)。','終了日: 予定では「複数日の予定」の最終日、繰り返しでは「繰り返しの終了日」になります。','期限(任意): 日付未定のToDoにだけ入れられる期限日です。日付を入れると、期限ではなく日付として扱われます。','優先度: 高 / 中 / 低(標準は中)。ToDoだけ。','期限の通知: 受け取る / 受け取らない。ToDoだけで、繰り返しは対象外です。','タグ、サブタスク(ToDoだけ。完了数に合わせて進捗バーが動きます)、詳細メモ、添付、関連する日報。繰り返しにした項目には、「回数で終了」の欄が出ます。']],
 ['l',['項目を開くと、まず閲覧表示です。または本文クリックで編集に入ります。「複製」で同じ内容のコピーを作れ、「削除」は直後なら「元に戻す」で戻せます。']],
-['n',['編集中に閉じると「保存せずに閉じますか？」と確認されます。保存せずに閉じた内容は残りません。']]]},
+['n',['ToDo・予定は、編集中に閉じると「保存せずに閉じますか？」と確認されます。保存せずに閉じた内容は残りません。メモは入力するたびに自動で保存されるので、確認なしで閉じられます(画面の外側をタップしても閉じます)。']]]},
 {id:'set-look',c:'tab',t:'設定 › 外観',go:'set',k:'テーマカラー ダーク ライト 文字の大きさ 文字の太さ アイコン 絵文字 シンプルモード 動き ボタンの大きさ 初期設定',r:['set','set-view'],b:[
 ['l',['テーマカラー: 初期の色は「Looma」(紺とコーラル)です。8色から選ぶか、好きな色を指定できます。','画面の明るさ: ライト / ダーク。','文字の大きさ: 小 / 標準 / 大 / 特大。文字の太さ: 細め / 標準 / やや太め / 太め(見出しやボタンの太字もこの設定に合わせて変わります)。「標準」は、読みやすい落ち着いた太さです。','アイコンの表示: 通常 / シンプル。シンプルにすると、画面のアイコンを消して文字だけの表示にします(自分で入力した文字の中の絵文字は、確認画面・通知も含めて☆などの線だけの記号に置き換わります)。','動き: オフ / 控えめ / 標準。OSの「動きを減らす」設定のときは自動でオフになります。','ボタンの大きさ: 自動(タッチ画面のときだけ大きめ) / 標準(はじめの設定) / 大きめ。','「初期設定に戻す」は、色・明るさ・文字の大きさと太さを元に戻します。']]]},
 {id:'set-view',c:'tab',t:'設定 › 動作・通知',go:'set',k:'起動時に開く画面 週の始まり 今日から 月曜から はじめての案内 通知 ToDo名を出さない 初期値',r:['notify','set-look'],b:[
@@ -1667,7 +1908,7 @@ const HELP=[
 {id:'e-misc',c:'err',t:'そのほかの案内(パスワードが未設定です / 書き出せる日報がまだありません / 年度を作成します)',k:'未設定 ロック 書き出せる日報 年度を作成 作成済み 案内',r:['lock','textexp','fy'],b:[
 ['l',['「パスワードが未設定です。ここで設定するとロックできます」: ロックボタンを押したとき、パスワードを設定していないと出ます。設定 › アカウントで設定します。','「書き出せる日報がまだありません」: 日報が1つもないときの、テキスト書き出しの案内です。','「◯◯年度を作成します。未完了のToDoは自動で引き継がれます」: 新年度の自動作成のお知らせです。「◯◯年度は作成済みです」は、手動で作ろうとしたときの案内です。']]]},
 {id:'e-confirm',c:'err',t:'確認画面の意味(破棄・削除・戻す・移動・圧縮・統合)',k:'確認 ダイアログ OK キャンセル 破棄 削除 圧縮 統合 戻しますか 保存せずに閉じますか',r:['undo','bk'],b:[
-['l',['「編集内容を破棄して、閲覧に戻りますか？」: 編集中の変更を捨てます。','「保存せずに閉じますか？」: 入力した内容は残りません。','「◯◯を◯の状態に戻しますか？現在の内容は置き換わります」: バックアップから戻します。直前の状態は、backups フォルダに「restore-before-…」で残ります。','「期限切れのToDo◯件を、すべて明日(今日)に移動しますか?」: 一括移動です。「元に戻す」はできません。','「タグ「◯」を削除します…」: ToDo・メモから外れ、元に戻せません。「◯を◯に統合しますか」は、同じ名前のタグがあるときの確認です。','「◯枚の画像を圧縮して上書きします」: 元の画像には戻せません。','「◯個の、使われていない画像・ファイルを削除しますか？」: ファイル自体が消えます。','「◯だけ、この繰り返しを外しますか？」: 指定の日だけ、繰り返しから外します。','「この添付(画像)を外しますか？」: 画面からは外れますが、ファイル自体は残ります。','「このテンプレートを削除しますか?」: テンプレートだけが消えます(作成済みのToDoは変わりません)。']]]},
+['l',['「編集内容を破棄して、閲覧に戻りますか？」: 編集中の変更を捨てます。','「保存せずに閉じますか？」: ToDo・予定の入力内容は残りません(メモは自動で保存されます)。','「◯◯を◯の状態に戻しますか？現在の内容は置き換わります」: バックアップから戻します。直前の状態は、backups フォルダに「restore-before-…」で残ります。','「期限切れのToDo◯件を、すべて明日(今日)に移動しますか?」: 一括移動です。「元に戻す」はできません。','「タグ「◯」を削除します…」: ToDo・メモから外れ、元に戻せません。「◯を◯に統合しますか」は、同じ名前のタグがあるときの確認です。','「◯枚の画像を圧縮して上書きします」: 元の画像には戻せません。','「◯個の、使われていない画像・ファイルを削除しますか？」: ファイル自体が消えます。','「◯だけ、この繰り返しを外しますか？」: 指定の日だけ、繰り返しから外します。','「この添付(画像)を外しますか？」: 画面からは外れますが、ファイル自体は残ります。','「このテンプレートを削除しますか?」: テンプレートだけが消えます(作成済みのToDoは変わりません)。']]]},
 {"id":"helpsearch","c":"in","t":"「使い方・仕様」ページの検索のコツ","k":"検索 使い方 仕様 ヘルプ 探し方 コツ 関連度 類語 除外 最近の検索 おすすめ Enter クリア 更新履歴 ひらがな カタカナ","r":["search","q-search-minus"],"b":[["l",["結果は、関連度の高い順に並びます。見出し(項目名)に言葉が入っているものが先に出ます。例: 「メモ」と検索すると、まず「メモ」タブの説明が出ます。","スペースで区切ると、すべての言葉を含む項目に絞り込みます(例: 繰り返し 終了)。「-単語」を付けると、その言葉を含む項目を除きます(例: 通知 -ブラウザ)。","ひらがな・カタカナ、全角・半角、大文字・小文字の違いは区別しません。","似た言葉でも探します(例: 通知=お知らせ、削除=消す、移行=引っ越し、ダーク=暗い)。","結果には、見つかった部分の文章が2行まで出ます。項目をクリックすると、説明が開きます(結果が3件以下のときは、自動で開きます)。「すべて開く」「すべて閉じる」も使えます。","検索欄で Enter を押すと、いちばん上の結果が開きます。「クリア」で検索欄を空にします。","ぴったりの項目がないときは、近い項目を出します。","検索欄が空のときは、「最近の検索」(このアプリを開いている間だけ覚えます)と「おすすめ」のキーワードが出ます。","「検索」タブからも、検索欄に「?」から始めて入力すると(例: ?繰り返し)、使い方・仕様を探せます。ふつうの検索のときも、言葉に強く当てはまる項目があれば、検索欄の下に最大3件を案内します。","分類のボタンで絞り込めます。「やりたいこと」は、「〜したい」から探せる項目です。「更新履歴」は、いつ何が追加・変更されたかを探せます。"]]]},
 {"id":"q-memo-diff","c":"faq","t":"「メモ」タブと、「今日」の「ひとこと」の違い","go":"memo","k":"メモ ひとこと 一言 ノート 日報 どっち 使い分け 違い","r":["memo","today","diary","rel"],"b":[["l",["「メモ」タブ: タイトルを付けて、年度・フォルダ・タグ・添付で整理しておく、残しておきたい情報用です。","「今日」タブの「ひとこと」欄: 思いついたことを、「14:05 内容」のように時刻つきで、今日の日報の本文の末尾に書き足す欄です(メモタブには入りません)。","日報の本文は、1日につき1つです。日報とメモをつなげたいときは、「関連付け」を使います。"]]]},
 {"id":"q-memo-find","c":"faq","t":"メモを探したい","go":"memo","k":"メモ 探す 見つからない フォルダ タグ 検索 すべて","r":["memo","search","tag"],"b":[["l",["「メモ」タブの「すべて」: 全年度・全フォルダのメモを一覧し、タグで絞り込めます。","「検索」タブ: 種類で「メモ」を選ぶと、メモのタイトル・本文・タグ・フォルダ名・添付のファイル名から探せます(日報・ToDoは含みません)。","日付(11/24・2026年度など)や、期間のボタンでも絞り込めます。期間は、メモの更新日または作成日が対象です。"]]]},
@@ -1787,7 +2028,7 @@ if(PCV){
 {const sp=(id,f)=>{const e=H(id);if(!e)return;e.b.forEach(b=>{if(typeof b[1]==='string')b[1]=f(b[1]);else if(Array.isArray(b[1]))b[1]=b[1].map(f)})};
  const fx=x=>x.replace(/(?:クリック|タップ)(?:する)?か、\s*Ctrl ?\+ ?S で、?/g,'タップして、').replace(/Ctrl ?\+ ?S で即保存できます。/g,'').replace(/\(Ctrl\+Sで再保存\)/g,'').replace(/このPCを使える人は/g,'この端末を使える人は').replace(/このPCに/g,'この端末に').replace(/自分専用のPCだけで/g,'自分専用の端末だけで').replace(/(?:クリック|タップ)か ?Ctrl ?\+ ?S で/g,'タップで');
  HELP.forEach(e=>sp(e.id,fx));{const i=HELP.findIndex(x=>x.id==='md-palette');if(i>=0)HELP.splice(i,1);HELP.forEach(e=>{if(e.r)e.r=e.r.filter(x=>x!=='md-palette')})}
- const q=H('q-shortcuts');if(q){q.t='すばやく操作したい(スマホの操作)';q.k='ショートカット 操作 すばやく 長押し 追加 検索 移動 戻る スマホ';q.r=['sp'];q.b=[['p','スマホには、キーボードのショートカットはありません。次の操作が近道です。'],['l',['追加: 右下の「＋」で、日報・ToDo・メモを追加します。','検索: 右上の虫眼鏡で検索します。','移動: 項目を長押しして持ち上げ、移動先をタップします。','戻る: 画面の左上の「← 戻る」を押します。']]]}}
+ const q=H('q-shortcuts');if(q){q.t='すばやく操作したい(スマホの操作)';q.k='ショートカット 操作 すばやく 長押し 追加 検索 移動 戻る スマホ';q.r=['sp'];q.b=[['p','スマホには、キーボードのショートカットはありません。次の操作が近道です。'],['l',['追加: 右下の「＋」で、予定をその場ですぐ追加できます。日報・ToDo・メモの追加もここからです。','検索: 右上の虫眼鏡で検索します。','移動: 項目を長押しして持ち上げ、移動先をタップします。','戻る: 画面の左上の「← 戻る」を押します。']]]}}
 HLSYN.push(['無線','ワイヤレス','wifi','wi-fi','テザリング'].map(hlF),['統合','マージ','合体','転送','データ転送','そろえる'].map(hlF),['qr','qrコード','二次元コード'].map(hlF),['返信コード','コード入力','貼り付け'].map(hlF));
 if(HLKW.length<11)HLKW.splice(4,0,'無線でつなぐ');
 })();
@@ -1857,14 +2098,14 @@ const sr=(t,d,c)=>`<div class="sr"><div><b>${t}</b>${d?`<div class="mt">${d}</di
 const sg=(k,o,c)=>`<div class="seg">${o.map(([v,n])=>`<button class="${+c===+v?'on':''}" onclick='setUI("${k}",${v})'>${n}</button>`).join('')}</div>`;
 const onoff=(on,a,b)=>`<div class="seg"><button class="${on?'on':''}" onclick="${a}">オン</button><button class="${on?'':'on'}" onclick="${b}">オフ</button></div>`;
 function vSet(){const PR=[['Looma(紺とコーラル)','#1d2d4e'],['水色','#3a9bd5'],['緑','#3fa66b'],['ピンク','#e0678f'],['紫','#8b6fd1'],['オレンジ','#e68a2e'],['赤','#d9534f'],['グレー','#6b7f8c']];let h='';
-if(ss==='look')h=modeUi()+sht('色と明るさ')+sr('テーマカラー','',PR.map(([n,c])=>`<button class="sw ${UI.ac===c?'cur':''}" title="${n}" style="background:${c}" onclick='setUI("ac","${c}")'></button>`).join('')+`<input type="color" value="${UI.ac}" title="好きな色を選ぶ" onchange="setUI('ac',this.value)">`)+sr('画面の明るさ','',sg('dk',[[0,'ライト'],[1,'ダーク']],UI.dk))+sht('文字')+sr('文字の大きさ','',sg('fs',[[13,'小'],[15,'標準'],[17,'大'],[19,'特大']],UI.fs))+sr('文字の太さ','',sg('fw',[[300,'細め'],[400,'標準'],[500,'やや太め'],[600,'太め']],UI.fw))+sht('見た目の工夫')+sr('アイコンの表示','画面のアイコンを消して、文字だけの表示にします(自分で入力した文字の中の絵文字は、確認画面・通知も含めて☆などの線だけの記号に置き換わります)',sgc('sm',[['0','通常モード'],['1','シンプルモード']],CF.sm==='1'?'1':'0'))+sr('動き','画面の切り替えやボタンなどに、少しだけ動きをつけます(OSで「動きを減らす」設定のときは自動でオフ)',sgc('am',[['0','オフ'],['1','控えめ'],['2','標準']],CF.am||'0'))+sr('ボタンの大きさ','タッチ操作しやすいように、ボタンやチェックを大きくします(自動: タッチ画面のときだけ大きめ)',sgc('ts',[['a','自動'],['0','標準'],['1','大きめ']],CF.ts||'0'))+sr('タブの件数バッジ','左のタブに、「今日」は未完了のToDo、「ToDo・カレンダー」は期限切れの件数を表示します',onoff(CF.nb!==false,"CF.nb=true;touch('cfg');render()","CF.nb=false;touch('cfg');render()"))+sr('初期設定に戻す','色・明るさ・文字の大きさと太さを元に戻します',`<button onclick="setUI('reset')">元に戻す</button>`);
+if(ss==='look')h=modeUi()+sht('色と明るさ')+sr('テーマカラー','',PR.map(([n,c])=>`<button class="sw ${UI.ac===c?'cur':''}" title="${n}" style="background:${c}" onclick='setUI("ac","${c}")'></button>`).join('')+`<input type="color" value="${UI.ac}" title="好きな色を選ぶ" onchange="setUI('ac',this.value)">`)+sr('画面の明るさ','',sg('dk',[[0,'ライト'],[1,'ダーク']],UI.dk))+sht('文字')+sr('文字の大きさ','',sg('fs',[[13,'小'],[15,'標準'],[17,'大'],[19,'特大']],UI.fs))+sr('文字の太さ','',sg('fw',[[300,'細め'],[400,'標準'],[500,'やや太め'],[600,'太め']],UI.fw))+sht('見た目の工夫')+sr('ボタンの大きさ','タッチ操作しやすいように、ボタンやチェックを大きくします(自動: タッチ画面のときだけ大きめ)',sgc('ts',[['a','自動'],['0','標準'],['1','大きめ']],CF.ts||'0'))+sr('タブの件数バッジ','左のタブに、「今日」は未完了のToDo、「ToDo・カレンダー」は期限切れの件数を表示します',onoff(CF.nb!==false,"CF.nb=true;touch('cfg');render()","CF.nb=false;touch('cfg');render()"))+sr('初期設定に戻す','色・明るさ・文字の大きさと太さを元に戻します',`<button onclick="setUI('reset')">元に戻す</button>`);
 else if(ss==='view')h=sht('起動')+sr('起動時に開く画面','',sgc('st',[['today','今日'],['tc','ToDo・カレンダー'],['diary','日報'],['memo','メモ']],CF.st==='todo'||CF.st==='cal'?'tc':(CF.st||'today')))+sr('ToDo・カレンダーを開いたときの表示','「前回のまま」は最後に見ていた表示(週か月)を覚えます。タブの中の「週 / 月」でいつでも切り替えられます',sgc('tvm',[['last','前回のまま'],['w','いつも週'],['m','いつも月']],CF.tvm||'last'))+sr('検索タブを開いたときの表示','',sgc('sq',[['k','キーワード検索'],['c','チャット検索'],['last','前回のまま']],CF.sq||'k'))+sht('週の表示')+sr('ToDoの週の始まり','「月曜から」は月〜日で固定します。「今日から」は今日を一番左にして7日分を表示し、日付が変わると自動でずれます',sgc('ws',[['m','月曜から'],['t','今日から']],WS))+sr('カレンダーの週の始まり','',sgc('cs',[['m','月曜'],['s','日曜']],CS))+sht('日報の表示')+sr('去年の今日','1〜5年前の同じ日の日報を表示します',onoff(CF.ly!==false,"CF.ly=true;touch('cfg');render()","CF.ly=false;touch('cfg');render()"))+sr('連続記入日数','今日タブの見出しと日報タブの右側に、連続して日報を書いた日数などを表示します',onoff(CF.stk!==false,"CF.stk=true;touch('cfg');render()","CF.stk=false;touch('cfg');render()"))+sht('年度')+sr('年度の始まり','',`<select onchange="setFm(this.value)">${[...Array(12)].map((_,i)=>`<option value="${i+1}" ${FM()===i+1?'selected':''}>${i+1}月</option>`).join('')}</select>`)+sht('案内')+sr('はじめての案内','','<button onclick="gdRe()">表示する</button>');
 else if(ss==='note')h=sr('ブラウザ通知','期限が近いToDoを、下の時間帯にお知らせします(ToDoごとにオフにもできます)',onoff(CF.nt,'nt(true)','nt(false)'))+sr('何日前から知らせるか','この日数以内に期限が来るToDoと、期限切れを知らせます','<select onchange="CF.nd=+this.value;touch(\'cfg\');render();ntSync()">'+[0,1,2,3,5,7,14,30].map(n=>'<option value="'+n+'"'+(ND()===n?' selected':'')+'>'+(n?n+'日以内':'当日のみ')+'</option>').join('')+'</select>')+sr('通知する時間帯','いまは「'+nwTxt()+'」です。この時間帯のあいだ、アプリを開いたときと30分ごとに確認します(閉じている間の通知は、ホーム画面に追加したAndroidのChromeなどで、端末が決めるタイミングに届くことがあります。時刻は保証されず、件数のみです)'+(CF.nt?'':' ※「ブラウザ通知」がオフなので、いまは通知されません'),'<div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">'+nwRow('a','朝')+nwRow('b','夕方')+'</div>')+sr('通知にToDo名を出さない','件数だけを表示します',onoff(CF.np,`CF.np=true;touch('cfg');render()`,`CF.np=false;touch('cfg');render()`))+sr('新しいToDoの通知の初期値','ToDoを追加するときの「期限の通知」の初期設定です。ToDoごとに変えられます。通知オフのToDoは、期限が近くても画面上の案内・ブラウザ通知に出ません',onoff(CF.nd!==false,`CF.nd=true;touch('cfg');render()`,`CF.nd=false;touch('cfg');render()`));
 else if(ss==='tag')h=vTags();
 else if(ss==='tpl')h=sht('ToDoテンプレート')+vTpl()+vDia();
 else if(ss==='data')h=sht('保存容量')+'<div id="szbox" class="mt">計算中…</div>'+sht('画像')+sr('保存するときの画像サイズ','これから追加する画像に使います。すでに保存した画像はそのままです',sgc('imx',[['800','小(800px)'],['1280','標準(1280px)'],['1920','大(1920px)'],['0','元のサイズ']],String(IMX())))+sr('画質','',sgc('iq',[['0.6','低'],['0.8','標準'],['0.92','高']],String(IQ())))+`<div class="sr" style="display:block"><b>保存済みの画像をまとめて圧縮</b><div class="mt">上の設定より大きい画像だけを縮めます</div><div id="icbox" style="margin-top:10px"><button onclick="imgPlan()">調べる</button></div></div>`+sht('その他')+sr('日報をテキストで書き出す','日報だけを読みやすい文章にします(暗号化されません)','<button onclick="expT()">テキストで書き出す</button>')+sr('今年度を作成','新年度のデータが未作成のときに使います。未完了のToDoを引き継ぎます','<button onclick="mkFy()">作成</button>');
 else if(ss==='acct')h=sht('ロックとパスワード')+sr('データの暗号化',CF.k?'オン: 日報・ToDo・メモ・設定・画像・添付・バックアップを暗号化して保存しています':'オフ: パスワードを設定(または次のログインで確認)すると、暗号化できます','')+sr('パスワード','起動時のロックと暗号化の鍵に使います(8文字以上がおすすめ)','<button onclick="chPw()">変更</button>')+sr('自動ロック','',`<select onchange="CF.al=+this.value;touch('cfg');vSet()">${[[1,'1分'],[5,'5分'],[15,'15分'],[30,'30分'],[60,'1時間'],[240,'4時間'],[720,'12時間'],[0,'しない']].map(([v,l])=>`<option value="${v}" ${ALM()===v?'selected':''}>${l}</option>`).join('')}</select>`)+(CF.k?sr('パスワード入力を省く','この端末に鍵を覚えさせます。期間中は空欄のままログインできますが、この端末を使える人は誰でも開けます。自分専用の端末だけで使ってください。「ロック」を押すと忘れます',`<select onchange="setRem(this.value)">${[[0,'省かない'],[1,'1日'],[7,'7日'],[30,'30日']].map(([v,l])=>`<option value="${v}" ${(CF.rem||0)===v?'selected':''}>${l}</option>`).join('')}</select>`):'')+(CF.pw?sr('ロック解除のPIN',CF.pin?'設定済み: ロックした画面は数字だけで解除できます(5回間違えるとパスワードが必要)':'ロックした画面を、短い数字で解除できるようにします',`<button onclick="setPin()">${CF.pin?'変更・解除':'設定'}</button>`):'')+sr('復旧コード','パスワードを忘れたときに使います。再発行すると古いコードは使えません','<button onclick="rcNew()">再発行</button>')+sr('今すぐロック','','<button onclick="lock()">'+ic('lock')+' ロックする</button>')+sht('バックアップ')+sr('過去の状態に戻す','データを保存した日ごとに1個、年度ごとに自動でバックアップしています(日報・ToDo・メモが対象)。画像・添付のファイルはコピーせず、バックアップが使っているものを整理で削除しないことで、戻したときに残るようにしています<div id="bkbox" style="margin-top:4px"></div>','<button onclick="bkUi()">バックアップを開く</button>')+sr('残すバックアップの数','年度ごとに、新しいほうからこの個数を残し、古いものから自動で削除します(次にバックアップを作るときに整理されます)',sgc('bkn',BKS.map(n=>[String(n),n+'個']),String(BKN())))+sr('月ごとの古いバックアップ','上の個数より古いバックアップのうち、月ごとに1個(その月で最後のもの)を、最大12か月分残します',onoff(!!CF.bkm,"CF.bkm=true;touch('cfg');render()","CF.bkm=false;touch('cfg');render()"))+sht('データの移行')+sr('全データを書き出す','別の端末へ移すとき用です(画像・添付ファイルも含みます。暗号化がオンなら、書き出したファイルも暗号化されます)。読み込みは、ログイン画面の「データ移行」から行います','<button onclick="exp()">JSONで書き出す</button>')+sr('他の端末のデータと統合する','PCとスマホなど、別々に使った2つのデータを、追加・変更した分だけ1つにそろえます。先に相手の端末で「JSONで書き出す」を行い、そのファイルをここで選びます。競合や削除は、1件ずつ確認します(統合の前に、自動でバックアップを作ります)','<button onclick="mgOpen()">ファイルを選んで統合</button>')+sr('無線でつないで統合する','PCとスマホを、同じWi-Fi(またはテザリング)につないで、QRコードを読み取って統合します。ファイルを運ぶ必要はなく、データはインターネットを通りません。確認コードを見比べてから始まり、取り込む側で内容を確認します','<button onclick="wlOpen()">無線でつなぐ</button>')+sr('保存先','通信はせず、このスマホのアプリの中だけに保存します',`<b>アプリ内</b>`);
-else h=sr('Looma','バージョン '+APPV,'')+sr('この端末','複数の端末でデータをそろえる(統合)とき、どの端末で変えたかを見分ける印です。日報・ToDoなどのデータには含まれず、統合用の書き出しファイルにだけ入ります','<b>'+LM56.kind+' ・ '+LM56.dev().slice(1,7)+'</b>')+sr('使い方・仕様','各タブの使い方、書き方のルール、仕組み、手順、メッセージ(エラー)の意味、いまの仕様でできないことを、キーワードで調べられます(検索タブで「?」から始めて入力しても探せます)','<button onclick="hlpOpen()">開く</button>')+sr('アップデート履歴','','<button onclick="histOpen()">開く</button>')+sht('開発者向け')+sr('開発者向けページ','','<button onclick="devOpen()">開く</button>');
+else h=sr('Looma','バージョン '+APPV,'')+(window.updRow?window.updRow():'')+sr('この端末','複数の端末でデータをそろえる(統合)とき、どの端末で変えたかを見分ける印です。日報・ToDoなどのデータには含まれず、統合用の書き出しファイルにだけ入ります','<b>'+LM56.kind+' ・ '+LM56.dev().slice(1,7)+'</b>')+sr('使い方・仕様','各タブの使い方、書き方のルール、仕組み、手順、メッセージ(エラー)の意味、いまの仕様でできないことを、キーワードで調べられます(検索タブで「?」から始めて入力しても探せます)','<button onclick="hlpOpen()">開く</button>')+sr('アップデート履歴','','<button onclick="histOpen()">開く</button>')+sht('開発者向け')+sr('開発者向けページ','','<button onclick="devOpen()">開く</button>');
 $('#main').innerHTML=`<div class="hd"><h2>${(SSN.find(x=>x[0]===ss)||[0,'設定'])[1]}</h2></div><div class="sg"><div class="sn">${SSN.map(([k,n])=>`<button class="${ss===k?'on':''}" onclick="ss='${k}';vSet()">${n}</button>`).join('')}</div><div class="pn">${h}</div></div>`;if(ss==='data')szFill();if(ss==='acct')bkFill()}
 const sgc=(k,o,c)=>`<div class="seg">${o.map(([v,n])=>`<button class="${c===v?'on':''}" onclick="setCf('${k}','${v}')">${n}</button>`).join('')}</div>`;
 function setCf(k,v){if(k==='bkn')v=+v;if(k==='imx'||k==='iq'){v=+v;IC=null}CF[k]=v;if(k==='ws'){WS=v;wk=wkNow()}if(k==='cs')CS=v;touch('cfg');render()}
@@ -1910,7 +2151,7 @@ function drawMV(){const m=DR.m;$('#dlg').innerHTML=`<div class="vh"><h3>${esc(m.
 function editM(){DR.v=0;DR.nf=DR.f;drawM();base()}
 function cancelM(){if(DR.n)return closeD();if(dirtyD()&&!confirm('編集内容を破棄して、閲覧に戻りますか？'))return;const m=((Y[DR.f]||{}).memos||[]).find(x=>x.id===DR.m.id);if(!m)return $('#dlg').close();DR.m=JSON.parse(JSON.stringify(m));DR.nf=DR.f;DR.v=1;drawMV()}
 function colM(){const m=DR.m;m.ti=$('#mt').value;m.bd=$('#mb').value;const nf=+$('#mf').value;if(nf!==DR.nf){DR.nf=nf;m.fd=''}else m.fd=$('#mfd').value}
-function drawM(){const m=DR.m;$('#dlg').innerHTML=`<label class="lb">タイトル</label><input id="mt" value="${esc(m.ti)}" style="width:100%" onkeydown="if(event.key==='Enter'&&!event.isComposing&&event.keyCode!==229)saveM()"><div class="row"><div><label class="lb">年度・通年</label><select id="mf" onchange="colM();drawM()">${yopts(DR.nf)}</select></div><div style="flex:1"><label class="lb">フォルダ</label><select id="mfd" style="width:100%">${fopts(DR.nf,m.fd,'')}</select></div></div>${DR.n?'':`<p class="mt">作成 ${m.cr}(${fyOf(m.cr)}年度) ・ 更新 ${m.upd}</p>`}<label class="lb">タグ(1つずつ入力して改行)</label><div id="tgbw">${tagBox(m.tg)}</div><label class="lb">本文</label><textarea id="mb" style="min-height:180px">\n${esc(m.bd)}</textarea><label class="lb">添付(画像・PDFなど)</label><div>${thumbs(m.im)}</div>${fileList(m.af,'rmF')}<input type="file" multiple onchange="addAtt(this,DR.m,colM,drawM)"><div class="row" style="margin-top:14px"><button class="p" onclick="saveM()">保存</button><button onclick="${DR.n?'closeD()':'cancelM()'}">${DR.n?'閉じる':'キャンセル'}</button></div>`;ED=1;if(!$('#dlg').open)$('#dlg').showModal();fill()}
+function drawM(){const m=DR.m;$('#dlg').innerHTML=`<label class="lb">タイトル</label><input id="mt" value="${esc(m.ti)}" style="width:100%" onkeydown="if(event.key==='Enter'&&!event.isComposing&&event.keyCode!==229)saveM()"><div class="row"><div><label class="lb">年度・通年</label><select id="mf" onchange="colM();drawM()">${yopts(DR.nf)}</select></div><div style="flex:1"><label class="lb">フォルダ</label><select id="mfd" style="width:100%">${fopts(DR.nf,m.fd,'')}</select></div></div>${DR.n?'':`<p class="mt">作成 ${m.cr}(${fyOf(m.cr)}年度) ・ 更新 ${m.upd}</p>`}<label class="lb">タグ(1つずつ入力して改行)</label><div id="tgbw">${tagBox(m.tg)}</div><label class="lb">本文</label><textarea id="mb" style="min-height:180px">\n${esc(m.bd)}</textarea><label class="lb">添付(画像・PDFなど)</label><div>${thumbs(m.im)}</div>${fileList(m.af,'rmF')}<input type="file" multiple onchange="addAtt(this,DR.m,colM,drawM)"><div class="row" style="margin-top:14px"><button class="p" onclick="saveM()">保存</button><button onclick="${DR.n?'closeD()':'cancelM()'}">${DR.n?'閉じる':'閲覧に戻る'}</button></div>`;ED=1;if(!$('#dlg').open)$('#dlg').showModal();fill()}
 function saveM(){if(atWait())return;colM();tgPend(DR.m);const m=DR.m,nf=DR.nf,of=DR.f;if(!m.cr)m.cr=TD();m.upd=TD();if(!DR.n&&nf!==of){const oy=Y[of];oy.memos=oy.memos.filter(x=>x.id!==m.id);touch(of)}const y=mk(nf),i=y.memos.findIndex(x=>x.id===m.id);if(i>=0)y.memos[i]=m;else y.memos.push(m);touch(nf);if(nf!==of){memoFy=nf;mfd=m.fd}if(DR.n){$('#dlg').close();render()}else{DR.f=nf;DR.m=JSON.parse(JSON.stringify(m));DR.v=1;render();drawMV()}}
 function delM(){const f=DR.f,y=Y[f],i=y.memos.findIndex(x=>x.id===DR.m.id);if(i<0)return;const m=y.memos.splice(i,1)[0];touch(f);$('#dlg').close();render();toast('メモを削除しました',()=>{mk(f).memos.splice(i,0,m);touch(f);render()})}
 function selSR(i,k){const r=window.SR&&SR[i];if(!r||!$('#sp'))return;SRI=i;if(k)SRK=1;document.querySelectorAll('#sr .card').forEach((c,n)=>{c.classList.toggle('sel',n===i);if(k&&n===i)c.scrollIntoView({block:'nearest'})});$('#sp').innerHTML=`<div class="mt">${r[1]} ・ ${r[5]}</div>`+r[6]()+`<div class="row" style="margin-top:12px"><button class="p" onclick="srOpen(${i})">${r[1]==='日報'?'この日の日報を開く':'開く'}</button></div>`;fill()}
@@ -2071,7 +2312,7 @@ function gdOk(){CF.gd=1;touch('cfg');render()}
 function gdRe(){CF.gd=0;touch('cfg');tab='today';render()}
 function setTs(){try{const v=CF.ts||'0';document.documentElement.classList.toggle('bt',v==='1'||(v==='a'&&matchMedia('(any-pointer:coarse)').matches))}catch(e){}}
 let LK='',LS='',AID='',AK='';
-function amode(){try{return matchMedia('(prefers-reduced-motion: reduce)').matches?0:(+(CF.am==null?2:CF.am)||0)}catch(e){return 0}}
+function amode(){try{return matchMedia('(prefers-reduced-motion: reduce)').matches?0:2}catch(e){return 0}}
 function setAm(){const c=document.documentElement.classList,m=amode();c.remove('a1','a2');if(m)c.add('a'+m)}
 function render(){if(tab==='diary'&&LK!=='diary'){dv=dvNext||'d';dvNext=''}if(tab==='todo'||tab==='cal'){const v=tab==='cal'?'m':'w';if(CF.tv!==v){CF.tv=v;touch('cfg')}}const sub=tab==='todo'?wk:tab==='cal'?cmM:tab==='diary'?(dv==='w'?rvW:dv==='m'?rvM+'-01':cur):'';$('#main').classList.toggle('still',tab===LK&&sub===LS);document.body.dataset.tab=tab;if(tab!==LK)XP.clear();render0();xApply();setAm();const m=amode(),el=$('#main');if(m&&LK&&(tab!==LK||sub!==LS)){el.classList.remove('an-f','an-l','an-r');void el.offsetWidth;el.classList.add(tab!==LK?'an-f':sub>LS?'an-l':'an-r')}LK=tab;LS=sub;if(m===2&&AID)document.querySelectorAll(`[data-id="${AID}"]`).forEach(x=>x.classList.add(AK==='c'?'a-d':'a-n'));AID='';AK=''}
 let TE=-1;
@@ -2083,7 +2324,7 @@ function tplOk(){const ti=$('#tt').value.trim(),n=$('#tn').value.trim()||ti;if(!
 function tplMng(){const a=CF.tpl||[];$('#dlg').innerHTML=`<h3 style="margin-top:0">${ic('setTpl')} テンプレートの管理</h3>${a.map((x,i)=>`<div class="card row"><span style="flex:1"><b>${esc(x.n)}</b> <span class="mt">サブタスク ${(x.sb||[]).length}件</span></span><button onclick="tplEd(${i})">✎ 編集</button><button class="wr" onclick="tplDel(${i},1)">削除</button></div>`).join('')||'<p class="mt">まだありません</p>'}<div class="row" style="margin-top:14px"><button class="p" onclick="tplEd(-1)">＋ テンプレートを追加</button><button onclick="$('#dlg').close()">閉じる</button></div>`;ED=0;if(!$('#dlg').open)$('#dlg').showModal();simp()}
 const SM={'🔒':'▣','🏠':'⌂','📅':'▦','🗓':'▦','📓':'▤','📝':'✎','🔍':'⌕','📁':'▢','📋':'☰','📎':'∥','🎨':'❖','🔔':'♢','🏷':'#','💾':'⊡','👤':'○','📚':'≡','📌':'☆','🌙':'☽','🙈':'◌','⏰':'◔','✔':'✓','☑':'☑\uFE0E','⚠':'△','⚙':'✲','✏':'✎','ℹ':'ⓘ','⬇':'↓'},EMT='✔☑⚠⚙✏ℹ⬇',TXT='◀▶◆●■→←',SMR=new RegExp('('+Object.keys(SM).concat([...TXT]).join('|')+')[\\uFE0E\\uFE0F]?','g'),RT=new RegExp(SMR.source);
 const nz=(s,on)=>s.replace(SMR,(m,c)=>on&&SM[c]?SM[c]:TXT.includes(c)?c+'\uFE0E':EMT.includes(c)?c+(on?'\uFE0E':'\uFE0F'):c);
-const simpOn=()=>{try{return !!CF&&CF.sm==='1'}catch(e){return false}};
+const simpOn=()=>false;
 function sTxt(n,on){const p=n.parentNode;if(p&&p.closest&&p.closest('textarea,script,style'))return;if(n._o==null){if(!RT.test(n.nodeValue))return;n._o=n.nodeValue}const v=nz(n._o,on);if(v!==n.nodeValue)n.nodeValue=v}
 function sEl(r,on){const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),a=[];let n;while(n=w.nextNode())a.push(n);a.forEach(x=>sTxt(x,on));[r,...r.querySelectorAll('[title],[placeholder]')].forEach(e=>['title','placeholder'].forEach(k=>{if(!e.hasAttribute(k))return;e._oa=e._oa||{};if(e._oa[k]==null){if(!RT.test(e.getAttribute(k)))return;e._oa[k]=e.getAttribute(k)}const v=nz(e._oa[k],on);if(e.getAttribute(k)!==v)e.setAttribute(k,v)}))}
 function simp(){document.body.classList.toggle('sm-on',simpOn());sEl(document.body,simpOn())}
@@ -2355,16 +2596,16 @@ if(!window.showSaveFilePicker)window.showSaveFilePicker=async o=>{const parts=[]
  b.onclick=async()=>{try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click()}b.remove()}catch(e){}};
  document.body.append(b)}})}};
 const $app=$('#app');
-$app.insertAdjacentHTML('beforeend','<div id="add"><button data-a="d">日報を書く</button><button data-a="t">ToDo・予定</button><button data-a="m">メモ</button></div><button id="fab" aria-label="追加">＋</button>');
+$app.insertAdjacentHTML('beforeend','<div id="add"><button data-a="e">予定を追加</button><button data-a="d">日報を書く</button><button data-a="t">ToDo・予定</button><button data-a="m">メモ</button></div><button id="fab" aria-label="追加">＋</button>');
 $('.sf button').insertAdjacentHTML('beforebegin','<button id="sbtn" aria-label="検索">'+ic('search','keep')+'</button>');
 $('#sbtn').onclick=()=>{tab='search';render()};
 const addHtml=$('#add').innerHTML;let fabSet=null;
-const fab=open=>{const m=tab==='set',f=$('#fab');if(m!==fabSet||(m&&open)){fabSet=m;$('#add').innerHTML=m?SSN.map(([k,n])=>`<button data-s="${k}" class="${ss===k?'cur':''}">${n}</button>`).join(''):addHtml}f.textContent=m?(open?'✕':'☰'):'＋';f.setAttribute('aria-label',m?'設定メニュー':'追加');f.classList.toggle('menu',m);f.classList.toggle('open',open);$('#add').classList.toggle('open',open)};
+const fab=open=>{const m=tab==='set',f=$('#fab');if(m!==fabSet||(m&&open)){fabSet=m;$('#add').innerHTML=m?SSN.map(([k,n])=>`<button data-s="${k}" class="${(ss===k?'cur':'')+(k==='about'&&window.updPend&&window.updPend()?' upd76':'')}">${n}</button>`).join(''):addHtml}f.textContent=m?(open?'✕':'☰'):'＋';f.setAttribute('aria-label',m?'設定メニュー':'追加');f.classList.toggle('menu',m);f.classList.toggle('open',open);$('#add').classList.toggle('open',open)};
 document.addEventListener('click',e=>{if($('#add').classList.contains('open')&&!e.target.closest('#add,#fab'))fab(false)});
 $('#fab').onclick=()=>fab(!$('#add').classList.contains('open'));
-$('#add').onclick=e=>{const k=e.target.dataset.s;if(k){fab(false);ss=k;vSet();window.scrollTo(0,0);return}const a=e.target.dataset.a;if(!a)return;fab(false);if(a==='t')openT();else if(a==='m')openM();else{tab='diary';dv='d';cur=TD();render()}};
+$('#add').onclick=e=>{const k=e.target.dataset.s;if(k){fab(false);ss=k;vSet();window.scrollTo(0,0);return}const a=e.target.dataset.a;if(!a)return;fab(false);if(a==='t')openT();else if(a==='m')openM();else if(a==='e')qeOpen();else{tab='diary';dv='d';cur=TD();render()}};
 new MutationObserver(()=>{const i=[...$('#nav').children].findIndex(b=>b.classList.contains('on'));if(i>=0)$('#nav').style.setProperty('--i',i);document.body.dataset.am=amode();fab(false);const sf=$('.sf');sf&&sf.classList.remove('m51-hide')}).observe($('#nav'),{childList:true});
-if('serviceWorker' in navigator){const sw=navigator.serviceWorker,had=!!sw.controller;let nv=0;sw.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{});else if(nv){nv=0;setTimeout(()=>location.reload(),300)}}));sw.addEventListener('controllerchange',()=>{if(had)nv=1})}
+/* v1.76m: 新しい版は「待機」させ、画面の帯で知らせる(自動の再読み込みはしない)。帯の処理は下の「v1.76m ③」 */ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{})}
 navigator.storage&&navigator.storage.persist&&navigator.storage.persist();
 if(!matchMedia('(display-mode: standalone)').matches)new MutationObserver((_,o)=>{if($('#login .p')&&!$('#a2h'))$('#login').insertAdjacentHTML('beforeend','<p id="a2h" class="mt">先に「ホーム画面に追加」してから登録してください(iPhone: 共有 → ホーム画面に追加 / Android: メニュー → アプリをインストール)</p>')}).observe($('#login'),{childList:true});
 /* 長押しで移動・開く(ドラッグ、ダブルクリックの代わり) */
@@ -2389,7 +2630,7 @@ start:spL(['先に「ホーム画面に追加」します。iPhoneは共有 → 
 mig:spL(['送る側の「その他」で書き出します。スマホでは、表示される保存ボタンを押して共有・保存します。','受け取る側のログイン画面の「データ移行」で、パスワードか復旧コードを入力して、そのファイルを選びます。','スマホにデータがある場合は、確認のうえ丸ごと置き換えます。合体はしません。失敗した場合は今のデータが残ります。','PC版へ移すときは、空のフォルダを読み込み先にします。'])};
 const spFix=v=>Array.isArray(v)?v.map(spFix).filter(x=>x!==null):typeof v!=='string'?v:/Nキー|N と \/|Esc|画面を隠|ショートカット|マウス|右クリック/.test(v)&&v.length>12?null:v.replace(/ダブルクリック/g,'長押し').replace(/ドラッグして/g,'長押しで持ち上げ、移動先をタップして').replace(/ドラッグで/g,'長押しと移動先のタップで').replace(/ドラッグ/g,'長押し移動').replace(/クリック/g,'タップ').replace(/左のタブ/g,'下のタブ').replace(/左下/g,'画面の上').replace(/左側:/g,'上:').replace(/右側の下の/g,'下の方の').replace(/右側:/g,'下:').replace(/左上の入力欄/g,'上の入力欄').replace(/Enter(キー)?/g,'キーボードの改行').replace(/保存先フォルダ|保存フォルダ/g,'アプリ内の保存領域');
 for(let i=HELP.length-1;i>=0;i--){const h=HELP[i];if(h.id==='keys'){HELP.splice(i,1);continue}h.b=SPB[h.id]||spFix(h.b);h.t=h.t.replace(/・画面を隠す/,'').replace(/左下/g,'画面の上').replace(/ドラッグ|クリック/g,'タップ').replace('保存フォルダの中身と前回のフォルダ','データの保存場所');if(h.r)h.r=h.r.filter(x=>x!=='keys')}
-HELP.unshift({id:'sp',c:HELP[0].c,t:'スマホ版の操作',go:'today',k:'スマホ 長押し 移動 追加 検索 タブ ホーム画面',r:['start','mig'],b:spL(['下のタブは「今日・日報・予定・メモ・その他」です。','右下の「＋」で日報・ToDo・メモを追加し、右上の虫眼鏡で検索します。','移動: 項目を長押しして持ち上げ、移動先をタップします。同じ項目をタップすると中止します。','ボードの空いた所の追加や、検索結果を開く操作は、長押しでできます。'])});
+HELP.unshift({id:'sp',c:HELP[0].c,t:'スマホ版の操作',go:'today',k:'スマホ 長押し 移動 追加 検索 タブ ホーム画面',r:['start','mig'],b:spL(['下のタブは「今日・日報・予定・メモ・その他」です。','右下の「＋」で、予定をその場ですぐ追加したり、日報・ToDo・メモを追加したりでき、右上の虫眼鏡で検索します。','移動: 項目を長押しして持ち上げ、移動先をタップします。同じ項目をタップすると中止します。','ボードの空いた所の追加や、検索結果を開く操作は、長押しでできます。'])});
 
 /* ===== v1.51m ===== */
 (function(){
@@ -2420,7 +2661,7 @@ M.querySelectorAll('.bn.in').forEach(b=>{if(b.querySelector('[onclick^="gdOk"]')
 const _r0=render0;render0=function(){_r0();try{m51()}catch(e){console.error(e)}};
 const _r=render;render=function(){const y=scrollY,same=(typeof LK!=='undefined'&&tab===LK);_r.apply(this,arguments);if(same&&$('#main').classList.contains('still'))requestAnimationFrame(()=>{if(Math.abs(scrollY-y)>2)scrollTo(0,y)})};
 // top bar menu
-function bar(){const sf=$('.sf');if(!sf||$('#m51menu'))return;const b=document.createElement('button');b.id='m51menu';b.textContent='☰';b.setAttribute('aria-label','メニュー');sf.appendChild(b);b.onclick=()=>shOpen('メニュー',null,[[ic('lock')+' ロックする',()=>lock()],[ic('setData')+' 今すぐ保存',()=>{clearTimeout(tm);flush()}],[ic('setAct')+' 設定',()=>{tab='set';render();scrollTo(0,0)}],[ic('help')+' 使い方・仕様',()=>{if(tab!=='help'&&tab!=='hist')HB=tab;tab='help';render();scrollTo(0,0)}],[ic('history')+' 更新履歴',()=>{histOpen();scrollTo(0,0)}]])}
+function bar(){const sf=$('.sf');if(!sf||$('#m51menu'))return;const b=document.createElement('button');b.id='m51menu';b.textContent='☰';b.setAttribute('aria-label','メニュー');sf.appendChild(b);b.onclick=()=>shOpen('メニュー',null,[[ic('lock')+' ロックする',()=>lock()],[ic('setData')+' 今すぐ保存',()=>{clearTimeout(tm);flush()}],[ic('setAct')+' 設定'+(window.updBadge?window.updBadge():''),()=>{tab='set';render();scrollTo(0,0)}],[ic('help')+' 使い方・仕様',()=>{if(tab!=='help'&&tab!=='hist')HB=tab;tab='help';render();scrollTo(0,0)}],[ic('history')+' 更新履歴',()=>{histOpen();scrollTo(0,0)}]])}
 bar();
 // keyboard
 const isIn=e=>e&&e.matches&&e.matches('input:not([type=checkbox]):not([type=radio]):not([type=date]):not([type=month]),textarea');
@@ -2557,7 +2798,7 @@ CSK=[['日報',/日報|日記|日誌|pdca|plan|check|action/g],['ToDo',/todo|タ
 HLSYN.push(...[['データ転送','転送','移行','引っ越し','統合','同期','無線','qr','スマホに送る','pcに送る','データ移行'],['戻す','復元','バックアップ','元に戻す','復旧','bk','リストア'],['パスワード','pw','暗証番号','pin','復旧コード','ログインできない','開けない'],['引き継ぎ','引継ぎ','持ち越し','次年度'],['直す','修正','訂正','変更','変える','編集'],['やり方','手順','方法','使い方','仕方','作り方'],['エラー','失敗','不具合','バグ','動かない','おかしい'],['qr','qrコード','二次元コード'],['打たない','入力しない','省く','省略','自動ログイン','覚える','空欄','毎回'],['消す','削除','整理','消去','捨てる'],['見る','表示','見られる','見える'],['忘れる','忘れた','忘れて','忘れ','わすれた','わすれ'],['戻す','戻せ','戻し'],['消す','消せ','消し','消した','消えた'],['大きさ','大きく','大きい','おおきく','小さく','小さい'],['繰り返し','くりかえし','繰返し'],['開けない','開かない','入れない','見られない']].map(g=>g.map(hlF)));
 const CSV=[['消す','けす','消せ','消し'],['戻す','もどす','戻せ','戻し','もどせ'],['直す','なおす','直せ','直し','なおせ'],['使う','つかう','使え','つかえ'],['探す','さがす'],['送る','おくる','送れ'],['忘れる','わすれる','忘れ'],['やり方','やりかた']].map(([l,...f])=>[l,f.sort((a,b)=>b.length-a.length)]),
 CSW=['日報','todo','予定','めも','のーと','ついか','れいんじ','つかいかた','しかた','たぐ','ふぁいる','おしらせ'].map(hlF);
-const CSCAT=[["look","色と明るさ","テーマカラー","ボタンや見出しなど、アプリ全体の色が変わります","色 カラー 変える テーマ"],["look","色と明るさ","画面の明るさ","暗い場所では「ダーク」が見やすくなります","ダーク 暗い ライト ダークモード 夜"],["look","文字","文字の大きさ","","文字 大きい 小さい フォント 見づらい"],["look","文字","文字の太さ","",""],["look","見た目の工夫","アイコンの表示","画面のアイコンを消して、文字だけの表示にします(自分で入力した文字の中の絵文字は、確認画面・通知も含めて☆などの線だけの記号に置き換わります)","アイコン 絵文字 シンプル"],["look","見た目の工夫","動き","画面の切り替えやボタンなどに、少しだけ動きをつけます(OSで「動きを減らす」設定のときは自動でオフ)","アニメーション 動き 酔う"],["look","見た目の工夫","ボタンの大きさ","タッチ操作しやすいように、ボタンやチェックを大きくします(自動: タッチ画面のときだけ大きめ)","ボタン 大きく タッチ 押しにくい"],["look","見た目の工夫","タブの件数バッジ","左のタブに、「今日」は未完了のToDo、「ToDo・カレンダー」は期限切れの件数を表示します",""],["look","見た目の工夫","初期設定に戻す","色・明るさ・文字の大きさと太さを元に戻します",""],["view","起動","起動時に開く画面","ログイン(ロック解除ではなく起動)後、最初に表示する画面です","最初 起動 開く 画面 ホーム"],["view","起動","ToDo・カレンダーを開いたときの表示","このタブを開いたときに最初に出す表示です。「前回のまま」は、最後に見ていた表示(週か月)を覚えておきます。週はToDoを早く見たいとき、月は",""],["view","起動","検索タブを開いたときの表示","検索タブを開いたときに最初に出す検索です。「キーワード検索」は今までの検索、「チャット検索」は言葉から候補を1件ずつ提案します。タブの上のボ","検索 チャット キーワード 最初"],["view","週の表示","ToDoの週の始まり","「月曜から」は月〜日で固定します。「今日から」は今日を一番左にして7日分を表示し、日付が変わると自動でずれます","週 月曜 日曜 始まり"],["view","週の表示","カレンダーの週の始まり","月表示のカレンダー(日報の小さなカレンダーも)の、左端の曜日です","週 月曜 日曜 始まり"],["view","日報の表示","去年の今日","今日タブと日報タブに、1〜5年前の同じ日の日報(書いてあるものだけ)を表示します","去年 昨年 同じ日 過去の日報 1年前"],["view","日報の表示","連続記入日数","今日タブの見出しと日報タブの右側に、連続して日報を書いた日数などを表示します","連続 継続 ストリーク 何日"],["view","年度","年度の始まり","年度を区切る月を選びます","年度 4月"],["view","案内","はじめての案内","使い方のポイントを、もう一度表示します","案内 ヒント 使い方 もう一度"],["note","案内","ブラウザ通知","期限が近いToDoを、下の時間帯にお知らせします(ToDoごとにオフにもできます)","通知 お知らせ 期限 リマインド"],["note","案内","何日前から知らせるか","この日数以内に期限が来るToDoと、期限切れを知らせます","通知 何日前 期限"],["note","案内","通知する時間帯","いまは「","通知 時間 朝"],["note","案内","通知にToDo名を出さない","件数だけを表示します。画面を人に見せる場面でも安心です","通知 非表示 プライバシー 人に見られる"],["note","案内","新しいToDoの通知の初期値","ToDoを追加するときの「期限の通知」の初期設定です。ToDoごとに変えられます。通知オフのToDoは、期限が近くても画面上の案内・ブラウザ",""],["data","画像","保存するときの画像サイズ","これから追加する画像に使います。すでに保存した画像はそのままです","画像 写真 容量 圧縮 軽く 小さく"],["data","画像","画質","低いほど容量は小さくなります","画像 写真 容量 圧縮 軽く"],["data","その他","日報をテキストで書き出す","日報だけを読みやすい文章にします(暗号化されません)","テキスト 書き出し 日報 印刷"],["data","その他","今年度を作成","新年度のデータが未作成のときに使います。未完了のToDoを引き継ぎます","新年度 引き継ぎ 持ち越し 年度"],["acct","ロックとパスワード","データの暗号化","","暗号化 パスワード 安全 セキュリティ"],["acct","ロックとパスワード","パスワード","起動時のロックと暗号化の鍵に使います(8文字以上がおすすめ)","パスワード 変更 暗証 変える"],["acct","ロックとパスワード","自動ロック","操作しないでいると、この時間でロックします","ロック 放置 時間 自動 画面"],["acct","ロックとパスワード","パスワード入力を省く","この端末に鍵を覚えさせます。期間中は空欄のままログインできますが、この端末を使える人は誰でも開けます。自分専用の端末だけで使ってください。「","パスワード 打たない 入力しない 省く 省略 自動ログイン ログイン 空欄 覚える 毎回 打たなくても"],["acct","ロックとパスワード","ロック解除のPIN","","pin 暗証番号 4桁 ロック解除 簡単"],["acct","ロックとパスワード","復旧コード","パスワードを忘れたときに使います。再発行すると古いコードは使えません","忘れた 復旧 再発行 パスワード"],["acct","ロックとパスワード","今すぐロック","すぐに画面を隠します","ロック 隠す 画面を隠す"],["acct","バックアップ","過去の状態に戻す","データを保存した日ごとに1個、年度ごとに自動でバックアップしています(日報・ToDo・メモが対象)。画像・添付のファイルはコピーせず、バック","復元 戻す バックアップ 元に戻す 復旧 間違えて消した"],["acct","バックアップ","残すバックアップの数","年度ごとに、新しいほうからこの個数を残し、古いものから自動で削除します(次にバックアップを作るときに整理されます)","バックアップ 個数 古い 削除"],["acct","バックアップ","月ごとの古いバックアップ","上の個数より古いバックアップのうち、月ごとに1個(その月で最後のもの)を、最大12か月分残します",""],["acct","データの移行","全データを書き出す","別の端末へ移すとき用です(画像・添付ファイルも含みます。暗号化がオンなら、書き出したファイルも暗号化されます)。読み込みは、ログイン画面の「","バックアップ 書き出し エクスポート 移行 引っ越し 機種変更"],["acct","データの移行","他の端末のデータと統合する","PCとスマホなど、別々に使った2つのデータを、追加・変更した分だけ1つにそろえます。先に相手の端末で「JSONで書き出す」を行い、そのファイ","データ転送 統合 移行 同期 ファイル pc スマホ"],["acct","データの移行","無線でつないで統合する","PCとスマホを、同じWi-Fi(またはテザリング)につないで、QRコードを読み取って統合します。ファイルを運ぶ必要はなく、データはインターネ","データ転送 統合 無線 qr 同期 スマホ pc"],["acct","データの移行","保存先","通信はせず、このスマホのアプリの中だけに保存します",""],["acct","データの移行","使い方・仕様","各タブの使い方、書き方のルール、仕組み、手順、メッセージ(エラー)の意味、いまの仕様でできないことを、キーワードで調べられます(検索タブで「",""],["acct","データの移行","アップデート履歴","バージョンごとの変更内容",""],["acct","開発者向け","開発者向けページ","コードのダウンロードと、作り替えて使う方法を見られます",""]];
+const CSCAT=[["look","色と明るさ","テーマカラー","ボタンや見出しなど、アプリ全体の色が変わります","色 カラー 変える テーマ"],["look","色と明るさ","画面の明るさ","暗い場所では「ダーク」が見やすくなります","ダーク 暗い ライト ダークモード 夜"],["look","文字","文字の大きさ","","文字 大きい 小さい フォント 見づらい"],["look","文字","文字の太さ","",""],["look","見た目の工夫","ボタンの大きさ","タッチ操作しやすいように、ボタンやチェックを大きくします(自動: タッチ画面のときだけ大きめ)","ボタン 大きく タッチ 押しにくい"],["look","見た目の工夫","タブの件数バッジ","左のタブに、「今日」は未完了のToDo、「ToDo・カレンダー」は期限切れの件数を表示します",""],["look","見た目の工夫","初期設定に戻す","色・明るさ・文字の大きさと太さを元に戻します",""],["view","起動","起動時に開く画面","ログイン(ロック解除ではなく起動)後、最初に表示する画面です","最初 起動 開く 画面 ホーム"],["view","起動","ToDo・カレンダーを開いたときの表示","このタブを開いたときに最初に出す表示です。「前回のまま」は、最後に見ていた表示(週か月)を覚えておきます。週はToDoを早く見たいとき、月は",""],["view","起動","検索タブを開いたときの表示","検索タブを開いたときに最初に出す検索です。「キーワード検索」は今までの検索、「チャット検索」は言葉から候補を1件ずつ提案します。タブの上のボ","検索 チャット キーワード 最初"],["view","週の表示","ToDoの週の始まり","「月曜から」は月〜日で固定します。「今日から」は今日を一番左にして7日分を表示し、日付が変わると自動でずれます","週 月曜 日曜 始まり"],["view","週の表示","カレンダーの週の始まり","月表示のカレンダー(日報の小さなカレンダーも)の、左端の曜日です","週 月曜 日曜 始まり"],["view","日報の表示","去年の今日","今日タブと日報タブに、1〜5年前の同じ日の日報(書いてあるものだけ)を表示します","去年 昨年 同じ日 過去の日報 1年前"],["view","日報の表示","連続記入日数","今日タブの見出しと日報タブの右側に、連続して日報を書いた日数などを表示します","連続 継続 ストリーク 何日"],["view","年度","年度の始まり","年度を区切る月を選びます","年度 4月"],["view","案内","はじめての案内","使い方のポイントを、もう一度表示します","案内 ヒント 使い方 もう一度"],["note","案内","ブラウザ通知","期限が近いToDoを、下の時間帯にお知らせします(ToDoごとにオフにもできます)","通知 お知らせ 期限 リマインド"],["note","案内","何日前から知らせるか","この日数以内に期限が来るToDoと、期限切れを知らせます","通知 何日前 期限"],["note","案内","通知する時間帯","いまは「","通知 時間 朝"],["note","案内","通知にToDo名を出さない","件数だけを表示します。画面を人に見せる場面でも安心です","通知 非表示 プライバシー 人に見られる"],["note","案内","新しいToDoの通知の初期値","ToDoを追加するときの「期限の通知」の初期設定です。ToDoごとに変えられます。通知オフのToDoは、期限が近くても画面上の案内・ブラウザ",""],["data","画像","保存するときの画像サイズ","これから追加する画像に使います。すでに保存した画像はそのままです","画像 写真 容量 圧縮 軽く 小さく"],["data","画像","画質","低いほど容量は小さくなります","画像 写真 容量 圧縮 軽く"],["data","その他","日報をテキストで書き出す","日報だけを読みやすい文章にします(暗号化されません)","テキスト 書き出し 日報 印刷"],["data","その他","今年度を作成","新年度のデータが未作成のときに使います。未完了のToDoを引き継ぎます","新年度 引き継ぎ 持ち越し 年度"],["acct","ロックとパスワード","データの暗号化","","暗号化 パスワード 安全 セキュリティ"],["acct","ロックとパスワード","パスワード","起動時のロックと暗号化の鍵に使います(8文字以上がおすすめ)","パスワード 変更 暗証 変える"],["acct","ロックとパスワード","自動ロック","操作しないでいると、この時間でロックします","ロック 放置 時間 自動 画面"],["acct","ロックとパスワード","パスワード入力を省く","この端末に鍵を覚えさせます。期間中は空欄のままログインできますが、この端末を使える人は誰でも開けます。自分専用の端末だけで使ってください。「","パスワード 打たない 入力しない 省く 省略 自動ログイン ログイン 空欄 覚える 毎回 打たなくても"],["acct","ロックとパスワード","ロック解除のPIN","","pin 暗証番号 4桁 ロック解除 簡単"],["acct","ロックとパスワード","復旧コード","パスワードを忘れたときに使います。再発行すると古いコードは使えません","忘れた 復旧 再発行 パスワード"],["acct","ロックとパスワード","今すぐロック","すぐに画面を隠します","ロック 隠す 画面を隠す"],["acct","バックアップ","過去の状態に戻す","データを保存した日ごとに1個、年度ごとに自動でバックアップしています(日報・ToDo・メモが対象)。画像・添付のファイルはコピーせず、バック","復元 戻す バックアップ 元に戻す 復旧 間違えて消した"],["acct","バックアップ","残すバックアップの数","年度ごとに、新しいほうからこの個数を残し、古いものから自動で削除します(次にバックアップを作るときに整理されます)","バックアップ 個数 古い 削除"],["acct","バックアップ","月ごとの古いバックアップ","上の個数より古いバックアップのうち、月ごとに1個(その月で最後のもの)を、最大12か月分残します",""],["acct","データの移行","全データを書き出す","別の端末へ移すとき用です(画像・添付ファイルも含みます。暗号化がオンなら、書き出したファイルも暗号化されます)。読み込みは、ログイン画面の「","バックアップ 書き出し エクスポート 移行 引っ越し 機種変更"],["acct","データの移行","他の端末のデータと統合する","PCとスマホなど、別々に使った2つのデータを、追加・変更した分だけ1つにそろえます。先に相手の端末で「JSONで書き出す」を行い、そのファイ","データ転送 統合 移行 同期 ファイル pc スマホ"],["acct","データの移行","無線でつないで統合する","PCとスマホを、同じWi-Fi(またはテザリング)につないで、QRコードを読み取って統合します。ファイルを運ぶ必要はなく、データはインターネ","データ転送 統合 無線 qr 同期 スマホ pc"],["acct","データの移行","保存先","通信はせず、このスマホのアプリの中だけに保存します",""],["acct","データの移行","使い方・仕様","各タブの使い方、書き方のルール、仕組み、手順、メッセージ(エラー)の意味、いまの仕様でできないことを、キーワードで調べられます(検索タブで「",""],["acct","データの移行","アップデート履歴","バージョンごとの変更内容",""],["acct","開発者向け","開発者向けページ","コードのダウンロードと、作り替えて使う方法を見られます",""]];
 let csSet0=null;const csSetL=()=>csSet0||(csSet0=CSCAT.map(([sec,h,t,d,k],i)=>({id:'set'+i,c:'set',t:'設定 › '+CSSEC[sec]+' › '+t,k:t+' '+k,b:[['p',d||t]],_s:sec,_n:t})));
 let csVoc=null,csVSet=null;const csVS=()=>csVSet||(csVSet=new Set([...HLSYN.flat(),...CSW]));const csVo=()=>csVoc||(csVoc=new RegExp('('+[...new Set([...HLSYN.flat(),...CSW])].filter(w=>w.length>=2).sort((a,b)=>b.length-a.length).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','g'));
 const csRel=t=>{const T=TD(),D=P(T),y=D.getFullYear(),mo=D.getMonth(),p=n=>String(n).padStart(2,'0'),f=x=>x.getFullYear()+'-'+p(x.getMonth()+1)+'-'+p(x.getDate()),cn=s=>({一:1,二:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9,十:10}[s]||+s),
@@ -2745,5 +2986,857 @@ HLSYN.push(...[['使い方','ヘルプ','マニュアル','ガイド','説明書
 CSE.push('来週 予定','写真 貼りたい','通知 こない','間違えて消した');
 const csC0=csClr;csClr=function(){csLt=null;csLR=[];return csC0()};
 const csL1=lock;lock=function(){csLt=null;csLR=[];csHs=[];return csL1.apply(this,arguments)};
+
+
+/* ===== v1.72m 追記: メモの自動保存 / 外側タップで閉じる / 予定をその場で追加 ===== */
+(function(){
+let MR=0,T=0;
+const d=$('#dlg');
+const isMemoEd=()=>{try{return !!(ED&&DR&&!DR.t&&DR.m&&$('#mb'))}catch(e){return false}};
+function autoM(fin){
+ if(!isMemoEd())return false;
+ if(!fin&&typeof atB!=='undefined'&&atB)return false;
+ try{colM();if(fin)tgPend(DR.m)}catch(e){return false}
+ const m=DR.m;
+ if(DR.n&&!String(m.ti||'').trim()&&!String(m.bd||'').trim()&&!(m.tg||[]).length&&!(m.im||[]).length&&!(m.af||[]).length)return false;
+ if(!DR.n&&JSON.stringify(m)===DS)return false;
+ const nf=DR.nf,of=DR.f;
+ if(!m.cr)m.cr=TD();
+ m.upd=TD();
+ if(!DR.n&&nf!==of){const oy=Y[of];if(oy){oy.memos=oy.memos.filter(x=>x.id!==m.id);touch(of)}}
+ const y=mk(nf),c=JSON.parse(JSON.stringify(m)),i=y.memos.findIndex(x=>x.id===m.id);
+ if(i>=0)y.memos[i]=c;else y.memos.push(c);
+ touch(nf);
+ if(nf!==of){memoFy=nf;mfd=m.fd}
+ DR.f=nf;DR.n=false;DS=JSON.stringify(m);MR=1;
+ return true;
+}
+const sch=()=>{clearTimeout(T);if(isMemoEd())T=setTimeout(()=>autoM(),700)};
+d.addEventListener('input',sch);
+d.addEventListener('change',sch);
+d.addEventListener('close',()=>{clearTimeout(T);if(MR){MR=0;try{render()}catch(e){}}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)autoM(1)});
+addEventListener('pagehide',()=>autoM(1));
+/* 閉じる・戻る・Escのとき、メモは先に自動保存して確認なしで進む */
+const _dirty=dirtyD;
+dirtyD=function(){if(isMemoEd()){autoM(1);return false}return _dirty.apply(this,arguments)};
+/* 画面の外側(薄暗い部分)をタップすると閉じる */
+d.addEventListener('click',e=>{
+ if(e.target!==d)return;
+ const r=d.getBoundingClientRect();
+ if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)return;
+ if(!d.querySelector('#mb,#ti,.vh,#qeT'))return;
+ closeD();
+});
+/* 右下の「＋」→「予定を追加」: いまの画面のまま、その場で予定を足す */
+window.qeP=function(){
+ const t=$('#qeT'),du=$('#qeD'),mm=$('#qeM'),el=$('#qeP');if(!t||!du||!mm||!el)return;
+ const v=t.value.trim();
+ if(!v){if(!du.dataset.u)du.value=TD();if(!mm.dataset.u)mm.value='';el.textContent='';return}
+ const p=parseQ(v);
+ if(!du.dataset.u)du.value=p.d||TD();
+ if(!mm.dataset.u)mm.value=p.tm||'';
+ const dd=du.value||TD(),tm=mm.value||'';
+ el.innerHTML='→ 予定 <b>'+esc(sw(dd))+(tm?' '+esc(tm):'')+'</b> 「'+esc(p.ti)+'」'+(p.tg.length?' タグ: '+p.tg.map(g=>esc(g)).join(', '):'');
+};
+window.qeAdd=function(){
+ const t=$('#qeT'),du=$('#qeD'),mm=$('#qeM');if(!t)return;
+ const v=t.value.trim();if(!v){t.focus();return}
+ const p=parseQ(v);
+ if(!p.ti)return alert('予定の名前を入力してください');
+ const dd=du.value||p.d||TD(),tm=mm.value||p.tm||'';
+ const f=fyOf(TD());mk(f);
+ const sl=tm?(+tm.slice(0,2)>=12?1:0):(new Date().getHours()>=12?1:0);
+ const o=ct(qx({id:nid('t'),kd:'e',ty:'w',ti:p.ti,d:dd,sl,tm,pr:2},p));
+ Y[f].todos.push(o);AID=o.id;AK='n';touch(f);
+ $('#dlg').close();render();
+ toast('予定 '+sw(dd)+(tm?' '+tm:'')+' に追加しました',()=>{const i=Y[f].todos.findIndex(x=>x.id===o.id);if(i>=0){Y[f].todos.splice(i,1);touch(f);render()}});
+};
+window.qeOpen=function(){
+ const dl=$('#dlg');ED=0;
+ dl.innerHTML=`<h3 style="margin-top:0">予定を追加</h3><input id="qeT" placeholder="予定の名前(例: 14:00 会議 #仕事)" style="width:100%" oninput="qeP()" onkeydown="if(event.key==='Enter'&&!event.isComposing&&event.keyCode!==229)qeAdd()"><div class="row"><div style="flex:1"><label class="lb">日付</label><input id="qeD" type="date" value="${TD()}" style="width:100%" onchange="this.dataset.u=1;qeP()"></div><div style="flex:1"><label class="lb">時刻(なくてもOK)</label><input id="qeM" type="time" style="width:100%" onchange="this.dataset.u=1;qeP()"></div></div><div id="qeP" class="mt" style="min-height:1.5em"></div><div class="row" style="margin-top:14px"><button class="p" onclick="qeAdd()">追加</button><button onclick="$('#dlg').close()">閉じる</button></div>`;
+ if(!dl.open)dl.showModal();
+ try{fill()}catch(e){}
+ const t=$('#qeT');if(t)t.focus();
+};
+})();
+
+/* ===== v1.75m スマホ版(通常モード)のUI再設計: 「毎日開くカレンダーアプリ」の手触りに =====
+   【方針】
+   ・保存するデータ(todos/days/memos/folders/tb)・暗号化(NPE1:/NPE1b)・統合(SIG58/LM56/MG56)には一切触れない。
+     ここで差し替えるのは「表示(画面の組み立て)」だけ。
+   ・リッチモードは現状のまま。差し替えた関数は、リッチモードのときは元の関数へそのまま処理を渡す(rich()で判定)。
+   ・見た目のCSSは body:not(.md-rich) の中だけに限定している(別の<style>ブロック「v1.75m」)。
+   【PC版との対応】
+   ・日報(PC) ⇔ 日記(スマホ)。内部データは同じ days。
+   ・ToDo・カレンダー(PC) ⇔ カレンダー(中央タブ)・今日(左タブ)。週の表(朝・昼の7列)はスマホ通常モードでは省略。
+     朝・昼などの項目は「詳しく入力…」(openT)でこれまで通り編集できる。
+   ・タイムライン・週/月のまとめ(PC: 日報タブ内) ⇔ 三本線メニュー「その他の記録」。
+   ・起動時に開くタブは、端末ごとのローカル設定(localStorage 'looma-boot75')。config.json(CF.st)は使わない。 */
+(function(){
+const rich=()=>{try{return MD()==='rich'}catch(e){return false}};
+const MAIN=['today','cal','memo'];
+const BK='looma-boot75';
+const bootGet=()=>{try{const v=localStorage.getItem(BK);return MAIN.includes(v)?v:'cal'}catch(e){return'cal'}};
+window.boot75set=v=>{if(!MAIN.includes(v))return;try{localStorage.setItem(BK,v)}catch(e){}vSet()};
+let BOOT=0,PT='cal',recFrom='',fo=0,SD='',M75=null,u75=0,VH=innerHeight,keepQ='',LT='',LD='';
+const pdo=new Set();
+const HDR=24,BAR=19;
+const $q=s=>document.querySelector(s);
+
+/* ---------- 起動時のタブ(端末ごと) ---------- */
+{const _s=start;start=async function(){BOOT=1;return _s.apply(this,arguments)}}
+
+/* ---------- 共通: 項目を追加する(qadd / qeAdd と同じ作り) ---------- */
+function mk75(v,d){
+  const p=parseQ(v);if(!p.ti){toast('名前を入力してください');return null}
+  const dd=p.d||d,f=fyOf(TD());mk(f);
+  const sl=p.tm?(+p.tm.slice(0,2)>=12?1:0):(new Date().getHours()>=12?1:0);
+  const o=ct(qx(p.tm?{id:nid('t'),kd:'e',ty:'w',ti:p.ti,d:dd,sl,tm:p.tm,pr:2}:{id:nid('t'),ty:'w',ti:p.ti,d:dd,sl,nf:CF.nd!==false},p));
+  Y[f].todos.push(o);AID=o.id;AK='n';touch(f);
+  toast((p.tm?'予定 ':'ToDo ')+sw(dd)+(p.tm?' '+p.tm:'')+' に追加しました');
+  return o;
+}
+const evClick=(t,d)=>`openT('${t.id}'${t.rp?`,null,'${d}'`:''})`;
+
+/* ====================================================================
+   ① 今日タブ
+   ==================================================================== */
+const _vToday=vToday;
+vToday=function(){if(rich())return _vToday.apply(this,arguments);vToday75()};
+window.u75v=o=>{u75=o?1:0};
+function vToday75(){
+  const T=todos(),td=TD(),L=dayT(T,td);
+  const EV=L.filter(t=>t.kd==='e'),TT=L.filter(t=>t.kd!=='e').sort((a,b)=>isD(a,td)-isD(b,td));
+  const DN=TT.filter(t=>isD(t,td)).length,ov=ovT(T,td),un=T.filter(t=>t.kd!=='e'&&!t.rp&&!t.dd&&!due(t));
+  const evR=t=>`<div class="k75-r ev" onclick="${evClick(t,td)}"><span class="tm">${t.tm?esc(t.tm):'終日'}</span><span class="tt">${esc(t.ti)}</span>${exM(t,td)}</div>`;
+  const tdR=t=>`<div class="k75-r td ${isD(t,td)?'dn':''}" data-id="${t.id}"><input type="checkbox" ${isD(t,td)?'checked':''} onchange="tg('${t.id}','${td}')"><span class="tt" onclick="${evClick(t,td)}">${esc(t.ti)}${pg(t)}</span>${t.tg.map(g=>`<span class="tag">${esc(g)}</span>`).join('')}</div>`;
+  let lyH='';
+  if(CF.ly!==false){
+    for(let k=1;k<=5;k++){
+      const p=(+td.slice(0,4)-k)+td.slice(4),x=P(p);if(isNaN(x)||fmt(x)!==p)continue;
+      const e=G(p);if(!isWr(e))continue;
+      const s=([e.t,e.p,e.c,e.a,e.d].find(z=>z&&z.trim())||'').trim().replace(/\s+/g,' ');
+      lyH+=`<div class="k75-ly" onclick="dOpen('${p}')"><span class="mt">${k===1?'去年':k+'年前'}(${p.slice(0,4)})</span><span class="tx">${s?esc(s.slice(0,60))+(s.length>60?'…':''):'(添付のみ)'}</span></div>`;
+    }
+  }
+  $('#main').innerHTML=
+    `<h3 class="k75-h">予定</h3>${EV.length?EV.map(evR).join(''):'<p class="mt k75-em">今日の予定はありません</p>'}`
+   +`<h3 class="k75-h">ToDo <span class="mt">${TT.length?'完了 '+DN+' / '+TT.length:''}</span></h3>${TT.length?tdBar(DN,TT.length):''}${TT.length?TT.map(tdR).join(''):'<p class="mt k75-em">今日のToDoはありません</p>'}`
+   +`<details class="k75-f" ${u75?'open':''} ontoggle="u75v(this.open)"><summary><span>日付未定・期限切れのToDo</span><span class="k75-cnt ${ov.length?'wr':''}">${ov.length+un.length}件</span></summary>`
+   +(ov.length?`<h4>期限切れ ${ov.length}件</h4><div class="row"><button onclick="mvAll(0)">すべて今日へ</button><button onclick="mvAll(1)">すべて明日へ</button></div>${ov.map(t=>row(t,1)).join('')}`:'')
+   +(un.length?`<h4>日付未定 ${un.length}件</h4>${un.map(t=>row(t,1)).join('')}`:'')
+   +(ov.length||un.length?'':'<p class="mt k75-em">ありません</p>')+`</details>`
+   +(lyH?`<h3 class="k75-h">去年の今日</h3>${lyH}`:'');
+}
+
+/* 今日タブ下部の固定入力バー: [日記] [クイック入力] [＋/送信] */
+function initBar(){
+  if($('#bar75'))return;
+  const b=document.createElement('div');b.id='bar75';
+  b.innerHTML=`<button id="bd75" aria-label="今日の日記を開く">${ic('diary','keep')}<i class="dm"></i></button><input id="qb75" placeholder="今日の予定・ToDoをクイック入力…" enterkeyhint="send" autocomplete="off" autocapitalize="off"><button id="bs75" aria-label="詳しく入力">＋</button><div id="pv75"></div>`;
+  $('#app').appendChild(b);
+  const qi=$('#qb75'),bs=$('#bs75');
+  const pv=$('#pv75');
+  const sync=()=>{
+    const v=qi.value.trim(),on=!!v;bs.classList.toggle('send',on);bs.textContent=on?'↑':'＋';bs.setAttribute('aria-label',on?'追加':'詳しく入力');
+    if(!on){pv.style.display='none';pv.textContent='';return}
+    const p=parseQ(v),dd=p.d||TD();   /* 登録される内容を、入力中に見せる(旧「今日」タブの入力欄と同じ) */
+    pv.innerHTML='→ '+(p.tm?'予定 ':'ToDo ')+'<b>'+esc(sw(dd))+(p.tm?' '+esc(p.tm):'')+'</b> 「'+esc(p.ti)+'」'+(p.pr&&!p.tm?' 優先度: '+'高中低'[p.pr-1]:'')+(p.tg.length?' タグ: '+p.tg.map(g=>esc(g)).join(', '):'');
+    pv.style.display='block';
+  };
+  const send=()=>{
+    const v=qi.value.trim();
+    if(!v){openT(null,{d:TD()});return}
+    const o=mk75(v,TD());if(!o)return;
+    qi.value='';sync();render();
+  };
+  qi.addEventListener('input',sync);
+  qi.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();send()}});
+  bs.onclick=send;
+  $('#bd75').onclick=()=>{fo=1;PT='today';tab='diary';dv='d';cur=TD();render();scrollTo(0,0)};
+}
+
+/* ====================================================================
+   ② カレンダータブ(TimeTree風の月カレンダー)
+   ==================================================================== */
+const _vCal=vCal;
+vCal=function(){if(rich())return _vCal.apply(this,arguments);vCal75()};
+
+function weekModel(T,days){
+  const dayL=days.map(d=>dayT(T,d).filter(t=>!CF.cmh||!t.rp));
+  const isM=t=>t.kd==='e'&&!t.rp&&t.ed&&t.ed>t.d;
+  const multi={};
+  dayL.forEach((L,ci)=>L.forEach(t=>{if(isM(t)){const m=multi[t.id]||(multi[t.id]={t,c0:ci,c1:ci});m.c1=ci}}));
+  const list=[];
+  Object.values(multi).sort((a,b)=>a.c0-b.c0||(b.c1-b.c0)-(a.c1-a.c0)).forEach(m=>list.push({t:m.t,c0:m.c0,c1:m.c1,d:days[m.c0],sb:days[m.c0]!==m.t.d,eb:days[m.c1]!==m.t.ed}));
+  dayL.forEach((L,ci)=>L.forEach(t=>{if(isM(t))return;list.push({t,c0:ci,c1:ci,d:days[ci]})}));
+  const occ=[];let max=-1;
+  list.forEach(it=>{
+    for(let l=0;;l++){
+      const row=occ[l]||(occ[l]=[]);let ok=true;
+      for(let c=it.c0;c<=it.c1;c++)if(row[c]){ok=false;break}
+      if(ok){for(let c=it.c0;c<=it.c1;c++)row[c]=1;it.lane=l;break}
+    }
+    if(it.lane>max)max=it.lane;
+  });
+  return{days:days.map(d=>({d,has:isWr(G(d))})),items:list,max};
+}
+function barHtml(it){
+  const t=it.t,ev=t.kd==='e',dn=!ev&&isD(t,it.d),ovd=!ev&&od(t,it.d);
+  return `<div class="k75-i ${ev?'e':'t'} ${dn?'dn':''} ${ovd?'od':''} ${it.sb?'sb':''} ${it.eb?'eb':''}" style="left:calc(${it.c0}*100%/7 + ${it.sb?0:1}px);width:calc(${it.c1-it.c0+1}*100%/7 - ${(it.sb?0:1)+(it.eb?0:1)}px);top:${it.lane*BAR}px">${esc(t.ti)}</div>`;
+}
+function paint75(){
+  const g=$q('.k75-g');if(!g||!M75)return;
+  [...g.children].forEach((w,wi)=>{
+    const W=M75.weeks[wi];if(!W)return;
+    const N=Math.max(1,Math.floor((w.clientHeight-HDR)/BAR)),over=W.max+1>N,vis=over?N-1:N;
+    let h='';
+    W.items.forEach(it=>{if(it.lane<vis)h+=barHtml(it)});
+    if(over)for(let c=0;c<7;c++){
+      const k=W.items.filter(it=>it.lane>=vis&&it.c0<=c&&it.c1>=c).length;
+      if(k)h+=`<div class="k75-m" style="left:calc(${c}*100%/7 + 1px);width:calc(100%/7 - 2px);top:${vis*BAR}px">他${k}件</div>`;
+    }
+    w.querySelector('.k75-l').innerHTML=h;
+  });
+}
+function vCal75(){
+  const T=todos().filter(t=>!TF||t.tg.includes(TF)),td=TD(),y=+cmM.slice(0,4),m=+cmM.slice(5,7);
+  const first=cwk(cmM+'-01'),end=cmM+'-'+pd(new Date(y,m,0).getDate()),ds=[];
+  for(let d=first;d<=end||ds.length%7;d=add(d,1))ds.push(d);
+  const weeks=[];for(let i=0;i<ds.length;i+=7)weeks.push(weekModel(T,ds.slice(i,i+7)));
+  M75={weeks};
+  const wdn=(CS==='s'?'日月火水木金土':'月火水木金土日').split('');
+  const cell=c=>{
+    const d=c.d,wi=P(d).getDay(),ot=d.slice(0,7)!==cmM;
+    return `<div class="k75-c ${ot?'ot':''} ${d===td?'td':''} ${SD&&d===SD?'sel':''} ${wi===6?'sa':wi===0?'su':''}" data-d="${d}" onclick="open75('${d}')"><span class="n">${+d.slice(8)===1?(+d.slice(5,7))+'/1':+d.slice(8)}</span>${c.has?'<i class="dm" title="日記あり"></i>':''}</div>`;
+  };
+  $('#main').innerHTML=`<div class="k75-wd">${wdn.map(w=>`<span class="${w==='土'?'sa':w==='日'?'su':''}">${w}</span>`).join('')}</div>`
+    +(TF?`<div class="k75-tf">タグ「${esc(TF)}」で絞り込み中 <button onclick="TF='';render()">解除</button></div>`:'')
+    +`<div class="k75-g">${weeks.map(W=>`<div class="k75-w">${W.days.map(cell).join('')}<div class="k75-l"></div></div>`).join('')}</div>`;
+  paint75();
+}
+window.cm75=n=>{if(n===0){cmM=TD().slice(0,7);cmD=TD()}else cmM=cmAddM(cmM,n);render()};
+
+/* カレンダーの表示オプション(メニューから) */
+window.calOpt75=function(){
+  const tags=Object.entries((()=>{const c={};todos().forEach(t=>t.tg.forEach(g=>c[g]=(c[g]||0)+1));return c})()).filter(([g])=>!(CF.th||[]).includes(g)).sort((a,b)=>b[1]-a[1]).slice(0,12);
+  const it=[[(CF.cmh?'☐':'☑')+' 繰り返しの予定・ToDoを表示',()=>cmh(CF.cmh?0:1)]];
+  if(TF)it.push(['✕ タグの絞り込みを解除(#'+esc(TF)+')',()=>{TF='';render()}]);
+  else tags.forEach(([g,n])=>it.push(['# '+esc(g)+' で絞り込む <small>'+n+'件</small>',()=>{TF=g;render()}]));
+  shOpen('カレンダーの表示',null,it);
+};
+
+/* ---------- 日付タップ → ボトムシート ---------- */
+function ensureSheet(){
+  if($('#s75'))return;
+  document.body.insertAdjacentHTML('beforeend','<div id="o75"></div><div id="s75" role="dialog" aria-modal="true" aria-label="この日の予定・ToDo・日記"></div>');
+  $('#o75').onclick=()=>close75();
+  const s=$('#s75');let y0=null,dy=0;
+  s.addEventListener('touchstart',e=>{const r=s.getBoundingClientRect();y0=(e.touches[0].clientY-r.top<64)?e.touches[0].clientY:null;dy=0},{passive:true});
+  s.addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy>0){s.style.transition='none';s.style.transform='translateY('+dy+'px)'}},{passive:true});
+  s.addEventListener('touchend',()=>{if(y0==null)return;s.style.transition='';s.style.transform='';if(dy>80)close75();y0=null});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&SD)close75()});
+}
+function sheetHtml(d){
+  const T=todos(),L=dayT(T,d),EV=L.filter(t=>t.kd==='e'),TT=L.filter(t=>t.kd!=='e'),e=G(d),wr=isWr(e),wd=WD[(P(d).getDay()+6)%7];
+  const DN=TT.filter(t=>isD(t,d)).length;
+  const evR=t=>`<div class="k75-r ev" onclick="${evClick(t,d)}"><span class="tm">${t.tm?esc(t.tm):'終日'}</span><span class="tt">${esc(t.ti)}</span>${t.ed&&!t.rp&&t.ed>t.d?`<span class="mt">${sd(t.d)}〜${sd(t.ed)}</span>`:''}${exM(t,d)}</div>`;
+  const tdR=t=>`<div class="k75-r td ${isD(t,d)?'dn':''} ${od(t,d)?'od':''}"><input type="checkbox" ${isD(t,d)?'checked':''} onchange="tg('${t.id}','${d}')"><span class="tt" onclick="${evClick(t,d)}">${esc(t.ti)}${pg(t)}</span>${t.tg.map(g=>`<span class="tag">${esc(g)}</span>`).join('')}</div>`;
+  const ex=([e.t,e.p,e.c,e.a,e.d].find(z=>z&&z.trim())||'').trim();
+  return `<div class="k75-gr"></div>
+<div class="k75-sh-h"><button class="k75-ar" onclick="shDay75(-1)" aria-label="前の日">‹</button><div class="k75-sh-t"><b>${+d.slice(5,7)}月${+d.slice(8)}日(${wd})</b>${d===TD()?'<span class="tag">今日</span>':''}</div><button class="k75-ar" onclick="shDay75(1)" aria-label="次の日">›</button><button class="k75-x" onclick="close75()" aria-label="閉じる">✕</button></div>
+<div class="k75-sb">
+<h4>予定</h4>${EV.length?EV.map(evR).join(''):'<p class="mt k75-em">予定はありません</p>'}
+<h4>ToDo <span class="mt">${TT.length?'完了 '+DN+' / '+TT.length:''}</span></h4>${TT.length?TT.map(tdR).join(''):'<p class="mt k75-em">ToDoはありません</p>'}
+<h4>日記</h4><div class="k75-dc" onclick="sdia75()">${wr?`<div class="tx">${esc(ex)||'<span class="mt">(添付のみ)</span>'}</div><span class="mt">タップで開く</span>`:'<span class="mt">この日の日記はまだありません</span>'}</div>
+<div class="row"><button onclick="sdia75()">${ic('diary')} ${wr?'日記を開く':'日記を書く'}</button><button onclick="sdet75()">詳しく追加…</button></div>
+</div>
+<div class="k75-sq"><input id="qs75" placeholder="予定・ToDoを追加(例: 14:00 会議)" enterkeyhint="send" autocomplete="off" onkeydown="if(event.key==='Enter'&&!event.isComposing&&event.keyCode!==229){event.preventDefault();sadd75()}"><button class="k75-add" onclick="sadd75()" aria-label="追加">＋</button></div>`;
+}
+function sheetPaint(refocus){
+  const s=$('#s75');if(!s||!SD)return;
+  const sb=s.querySelector('.k75-sb'),st=sb?sb.scrollTop:0,qi=s.querySelector('#qs75'),qv=qi?qi.value:'',had=refocus||(qi&&document.activeElement===qi);
+  s.innerHTML=sheetHtml(SD);
+  const q2=s.querySelector('#qs75');if(q2){q2.value=qv;if(had)q2.focus({preventScroll:true})}
+  const sb2=s.querySelector('.k75-sb');if(sb2)sb2.scrollTop=st;
+  try{fill()}catch(e){}
+}
+window.open75=function(d){
+  ensureSheet();const was=SD;SD=d;cmD=d;sheetPaint();
+  document.body.classList.add('k75-sh');
+  $q('#s75').classList.add('open');$q('#o75').classList.add('open');
+  document.querySelectorAll('.k75-c.sel').forEach(x=>x.classList.remove('sel'));
+  const c=document.querySelector('.k75-c[data-d="'+d+'"]');if(c)c.classList.add('sel');
+  if(!was)keepQ='';
+};
+window.close75=function(){
+  SD='';const s=$q('#s75');if(!s)return;
+  s.classList.remove('open');$q('#o75').classList.remove('open');document.body.classList.remove('k75-sh');
+  document.querySelectorAll('.k75-c.sel').forEach(x=>x.classList.remove('sel'));
+  const q=s.querySelector('#qs75');if(q)q.blur();
+};
+window.shDay75=n=>{const d=add(SD,n);if(d.slice(0,7)!==cmM){cmM=d.slice(0,7);cmD=d;SD=d;render()}else open75(d)};
+window.sadd75=()=>{const q=$q('#qs75');if(!q)return;const v=q.value.trim();if(!v){q.focus();return}if(!mk75(v,SD))return;q.value='';sheetPaint(1);render()};
+window.sdet75=()=>{const d=SD;openT(null,{d,kd:'e'})};
+window.sdia75=()=>{const d=SD,e=G(d);fo=txT(e)?0:1;PT='cal';close75();dv='d';cur=d;tab='diary';render();scrollTo(0,0)};
+
+/* 左右スワイプで月を移動 */
+{let sx=null,sy=0;
+ document.addEventListener('touchstart',e=>{const g=e.target.closest&&e.target.closest('.k75-g');sx=(g&&!SD&&tab==='cal'&&!rich())?e.touches[0].clientX:null;sy=e.touches[0].clientY},{passive:true});
+ document.addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6){cm75(dx<0?1:-1);const g=$q('.k75-g');if(g&&g.animate&&document.body.dataset.am!=='0')g.animate([{transform:'translateX('+(dx<0?40:-40)+'px)',opacity:.3},{transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.8,.3,1)'})}},{passive:true});}
+
+/* ====================================================================
+   ③ 日記(PC版の日報): 本文をメインに、PDCAは任意で展開
+   ==================================================================== */
+const _vDiary=vDiary;
+vDiary=function(){
+  if(rich())return _vDiary.apply(this,arguments);
+  if(dv==='d')return vDiary75();
+  _vDiary.apply(this,arguments);recHd75();
+};
+window.pdt75=o=>{if(o)pdo.add(cur);else pdo.delete(cur)};
+window.pa75=()=>{pdo.add(cur);cpA(cur)};
+function vDiary75(){
+  dEd=1;
+  if(lc!==cur||LK!=='diary'){calM=cur.slice(0,7);lc=cur}
+  const e=G(cur),rl=e.rl||[],wd=WD[(P(cur).getDay()+6)%7],n=stkN();
+  const PD=[['p','Plan 計画'],['d','Do 実行(完了したToDoが自動で入ります)'],['c','Check 評価'],['a','Action 改善']];
+  const hasP=PD.some(([k])=>(e[k]||'').trim());
+  const pa=prevA(cur),showPa=pa&&!(e.p||'').includes(pa[1]);
+  const exOpen=(e.tg&&e.tg.length)||(e.im&&e.im.length)||(e.af&&e.af.length)||rl.length;
+  const paT=String(pa&&pa[1]||'').trim().replace(/\s+/g,' ');
+  $('#main').innerHTML=
+   `<div class="k75-dh"><button class="k75-ar" onclick="cur=add(cur,-1);render()" aria-label="前の日">‹</button><label class="k75-dd"><b>${cur.replace(/-/g,'/')}(${wd})</b><input type="date" value="${cur}" onchange="if(this.value){cur=this.value;render()}"></label><button class="k75-ar" onclick="cur=add(cur,1);render()" aria-label="次の日">›</button>${cur!==TD()?'<button class="k75-td" onclick="cur=TD();render()">今日</button>':''}${CF.stk!==false&&n?`<span class="k75-stk">${ic('diary')} 連続 ${n}日</span>`:''}</div>`
+  +(showPa?`<div class="bn in k75-pa">前回のAction(${sw(pa[0])}): ${esc(paT.slice(0,50))}${paT.length>50?'…':''} <button onclick="pa75()">Planに引き継ぐ</button></div>`:'')
+  +dtB(e)
+  +`<textarea class="k75-ta" placeholder="今日あったことを、一言から。" oninput="up('t',this.value)">\n${esc(e.t||'')}</textarea>`
+  +`<details class="k75-pd" ${hasP||pdo.has(cur)?'open':''} ontoggle="pdt75(this.open)"><summary>PDCAで振り返る <small>${hasP?'':'(任意)'}</small></summary><div class="g2 k75-g2">${PD.map(([k,nm])=>`<div><label class="lb">${nm}</label><textarea oninput="up('${k}',this.value)">\n${esc(e[k]||'')}</textarea></div>`).join('')}</div></details>`
+  +`<details class="k75-pd" ${exOpen?'open':''}><summary>タグ・添付・関連 <small>${exOpen?'':'(任意)'}</small></summary>${dTagBox(e)}<label class="lb">添付(画像・PDFなど)</label><div>${thumbs(e.im||[],0,'dRmI')}</div>${fileList(e.af,'dRmF')}<input type="file" multiple onchange="dAtt(this)"><label class="lb">関連ToDo・予定・メモ</label>${dRelI(rl,1)}${dRelSel(rl)}</details>`
+  +ly(cur)+dayAll(cur,1);
+  const ta=$q('#main .k75-ta');
+  if(ta&&fo){ta.focus({preventScroll:true});ta.setSelectionRange(ta.value.length,ta.value.length)}
+  fo=0;
+}
+
+/* その他の記録(タイムライン・週のまとめ・月のまとめ)の見出しを、切り替えボタンつきに差し替える */
+function recHd75(){
+  const M=$('#main'),old=M.querySelector(':scope>.hd');if(!old)return;
+  const segs=[...old.querySelectorAll(':scope>.seg')],nav=segs[1],ttl=old.querySelector(':scope>b'),btn=old.querySelector(':scope>button');
+  const hd=document.createElement('div');hd.className='hd k75-rh';hd.dataset.m51='1';
+  const sg=document.createElement('div');sg.className='seg k75-sg';
+  sg.innerHTML=[['t','タイムライン'],['w','週のまとめ'],['m','月のまとめ']].map(([k,n])=>`<button class="${dv===k?'on':''}" onclick="dvGo('${k}')">${n}</button>`).join('');
+  hd.appendChild(sg);
+  if(nav){const w=document.createElement('div'),b=[...nav.children];w.className='k75-pn';w.append(b[0],...(ttl?[ttl]:[]),b[2],b[1]);hd.appendChild(w)}
+  if(btn){btn.classList.add('k75-ab');hd.appendChild(btn)}
+  old.replaceWith(hd);
+}
+window.rec75=function(k){dv=k;dvNext=k;if(k==='w')rvW=cwk(TD());if(k==='m')rvM=TD().slice(0,7);tab='diary';recFrom='';render();scrollTo(0,0)};
+
+/* ====================================================================
+   ④ 設定: 起動時のタブ(端末ごと)・通常モードで使わない項目の整理
+   ==================================================================== */
+const _vSet=vSet;
+vSet=function(){_vSet.apply(this,arguments);if(rich())return;try{set75()}catch(e){console.error(e)}};
+function set75(){
+  const M=$('#main');if(!M)return;
+  const rows=[...M.querySelectorAll('.sr')],find=t=>rows.find(r=>r.textContent.includes(t));
+  const r=find('起動時に開く画面');
+  if(r){
+    const sc=r.querySelector('.sc'),b=r.querySelector('div>b'),cur=bootGet();
+    if(b&&b.parentElement&&!b.parentElement.querySelector('.mt'))b.parentElement.insertAdjacentHTML('beforeend','<div class="mt">この端末だけの設定です。PC版との統合では変わりません</div>');
+    if(sc)sc.innerHTML=`<div class="seg">${[['today','今日'],['cal','カレンダー'],['memo','メモ']].map(([v,n])=>`<button class="${cur===v?'on':''}" onclick="boot75set('${v}')">${n}</button>`).join('')}</div>`;
+  }
+  ['ToDo・カレンダーを開いたときの表示','ToDoの週の始まり'].forEach(t=>{const x=find(t);if(x)x.remove()});
+  const fixD=(key,from,to)=>{const x=find(key);if(!x)return;const m=[...x.querySelectorAll('.mt,div')].find(e=>e.children.length===0&&e.textContent.includes(from));if(m)m.textContent=m.textContent.replace(from,to)};
+  fixD('タブの件数バッジ','左のタブに、「今日」は未完了のToDo、「ToDo・カレンダー」は期限切れの件数を表示します','下のタブに、「今日」は未完了のToDo、「カレンダー」は期限切れのToDoの件数を表示します');
+  fixD('連続記入日数','今日タブの見出しと日報タブの右側に、連続して日報を書いた日数などを表示します','日記の画面の上に、連続して日記を書いた日数を表示します');
+  fixD('去年の今日','1〜5年前の同じ日の日報を表示します','今日タブに、1〜5年前の同じ日の日記を1行で表示します');
+  const cw=find('カレンダーの週の始まり');
+  if(cw&&!M.querySelector('.k75-cmh'))cw.insertAdjacentHTML('afterend',sr('カレンダーに繰り返しを表示','毎日・毎週などの繰り返しの予定・ToDoを、カレンダーのマスに出すかどうか',onoff(!CF.cmh,'cmh(0)','cmh(1)')).replace('class="sr"','class="sr k75-cmh"'));
+  tx75();
+}
+/* 設定・まとめ画面の「日報」の表記を「日記」に(ユーザーが書いた文章・入力欄は対象外) */
+function tx75(){
+  if(rich())return;
+  const rec=tab==='diary'&&dv!=='d';
+  if(!(tab==='set'||rec))return;
+  const w=document.createTreeWalker($('#main'),NodeFilter.SHOW_TEXT,{acceptNode(n){
+    if(!/日報/.test(n.nodeValue))return NodeFilter.FILTER_REJECT;
+    const p=n.parentElement;if(!p||p.closest('textarea,input,select,script,style,.k75-keep,.vt,.hsn'))return NodeFilter.FILTER_REJECT;
+    if(rec&&!/^(日報|日報を書いた日|日報あり)$/.test(n.nodeValue.trim()))return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT}});
+  const a=[];while(w.nextNode())a.push(w.currentNode);
+  a.forEach(n=>{n.nodeValue=n.nodeValue.replace(/日報/g,'日記')});
+}
+
+/* ====================================================================
+   ⑤ ヘッダー・ボトムタブ・右下の＋・三本線メニュー
+   ==================================================================== */
+const TTL={diary:'日記',set:'設定',help:'使い方・仕様',hist:'更新履歴',dev:'開発',search:'検索'};
+function initHd(){
+  const sf=$q('.sf');if(!sf||$('#t75'))return;
+  const t=document.createElement('div');t.id='t75';sf.insertBefore(t,sf.firstChild);
+  const mb=$('#m51menu'),_mo=mb&&mb.onclick;
+  if(mb)mb.onclick=function(e){if(rich()&&_mo)return _mo.call(this,e);menu75()};
+  const st=$('#st');
+  if(st&&mb)new MutationObserver(()=>mb.classList.toggle('uns75',st.className==='er'||/未保存|保存できません|失敗/.test(st.textContent))).observe(st,{childList:true,characterData:true,subtree:true,attributes:true});
+}
+function hd75(){
+  const t=$('#t75');if(!t)return;
+  const bk='<button class="k75-bk" onclick="back75()" aria-label="戻る">‹</button>';
+  let h='';
+  if(tab==='cal'){
+    const y=+cmM.slice(0,4),m=+cmM.slice(5,7);
+    h=`<button class="k75-ar" onclick="cm75(-1)" aria-label="前の月">‹</button><label class="k75-ym"><b>${y}年${m}月</b><input type="month" value="${cmM}" aria-label="年月を選ぶ" onchange="if(this.value){cmM=this.value;render()}"></label><button class="k75-ar" onclick="cm75(1)" aria-label="次の月">›</button>${cmM!==TD().slice(0,7)?'<button class="k75-td" onclick="cm75(0)">今日</button>':''}`;
+  }else if(tab==='today')h=`<b class="k75-tt">今日</b><span class="mt k75-sub">${sw(TD())}</span>`;
+  else if(tab==='memo')h='<b class="k75-tt">メモ</b>';
+  else h=bk+`<b class="k75-tt">${tab==='diary'&&dv!=='d'?'その他の記録':(TTL[tab]||'')}</b>`;
+  t.innerHTML=h;
+}
+window.back75=function(){
+  if(tab==='diary'&&dv==='d'&&recFrom){const k=recFrom;recFrom='';dv=k;dvNext=k;render();scrollTo(0,0);return}
+  if((tab==='help'||tab==='hist'||tab==='dev')&&HB==='set'){tab='set'}
+  else tab=MAIN.includes(PT)?PT:'cal';
+  render();scrollTo(0,0);
+};
+window.go75=k=>{if(k==='cal'&&tab==='cal'){cm75(0);return}tab=k;render();scrollTo(0,0)};
+function nav75(){
+  const n=$('#nav');if(!n)return;
+  const on=k=>tab===k;
+  n.innerHTML=[['today','今日'],['cal','カレンダー'],['memo','メモ']].map(([k,l])=>`<button class="n-${k} ${on(k)?'on':''}" onclick="go75('${k}')">${l}${k==='today'?nbH('today'):k==='cal'?nbH('todo'):''}</button>`).join('');
+}
+function menu75(){
+  const it=[
+    [ic('timeline')+' その他の記録 <small>タイムライン・週のまとめ・月のまとめ</small>',()=>rec75('t')],
+    [ic('sync')+' 無線でつないで統合',()=>wlOpen()],
+    [ic('setAct')+' 設定'+(window.updBadge?window.updBadge():''),()=>{tab='set';render();scrollTo(0,0)}],
+    [ic('modeRich')+' モード切替 <small>リッチモードへ</small>',()=>{if(confirm('リッチモード(ボード中心の画面)に切り替えますか？\nデータは通常モードと共通です。'))setMode('rich')}],
+    [ic('help')+' 使い方・仕様',()=>{if(tab!=='help'&&tab!=='hist')HB=tab;tab='help';render();scrollTo(0,0)}],
+    [ic('history')+' 更新履歴',()=>{histOpen();scrollTo(0,0)}],
+    [ic('setData')+' 今すぐ保存',()=>{clearTimeout(tm);flush()}],
+    [ic('lock')+' ロック',()=>lock()]
+  ];
+  if(tab==='cal')it.unshift([ic('month')+' カレンダーの表示 <small>繰り返し・タグ</small>',()=>calOpt75()]);
+  shOpen('メニュー',null,it);
+}
+/* 右下の＋ */
+function initFab(){
+  const f=$('#fab');if(!f||$('#a75'))return;
+  const a=document.createElement('div');a.id='a75';
+  a.innerHTML='<button data-k="e">'+ic('event')+' 予定・ToDoを追加</button><button data-k="d">'+ic('diary')+' 日記を書く</button>';
+  $('#app').appendChild(a);
+  const _fo=f.onclick;
+  const close=()=>{a.classList.remove('open');f.classList.remove('open')};
+  window.a75close=close;
+  f.onclick=function(e){
+    if(rich()||tab==='set')return _fo.call(this,e);
+    if(tab==='memo'){openM();return}
+    const o=!a.classList.contains('open');a.classList.toggle('open',o);f.classList.toggle('open',o);
+  };
+  a.onclick=e=>{
+    const k=e.target.closest('button');if(!k)return;close();
+    const d=tab==='cal'?cmD:TD();
+    if(k.dataset.k==='e')openT(null,{d,kd:'e'});
+    else{const g=G(d);fo=txT(g)?0:1;PT=tab;dv='d';cur=d;tab='diary';render();scrollTo(0,0)}
+  };
+  document.addEventListener('click',e=>{if(a.classList.contains('open')&&!e.target.closest('#a75,#fab'))close()});
+}
+
+/* ====================================================================
+   ⑥ render の外側(ここで全体を束ねる)
+   ==================================================================== */
+function post75(){
+  const s=!rich(),b=document.body;
+  if(!s){close75();const a=$('#a75');if(a)a.classList.remove('open');b.removeAttribute('data-f75');return}
+  if(MAIN.includes(tab))PT=tab;
+  if(tab!=='cal'&&SD)close75();
+  b.dataset.f75=(tab==='cal'||tab==='memo'||tab==='set')?'1':'0';
+  const a=$('#a75');if(a)a.classList.remove('open');
+  hd75();nav75();
+  const dm=$q('#bd75 .dm');if(dm)dm.style.display=isWr(G(TD()))?'block':'none';
+  if(tab==='cal'&&SD)sheetPaint();
+  tx75();
+}
+{const _rn=render;
+ render=function(){
+   if(!rich()){
+     if(BOOT){BOOT=0;tab=bootGet()}
+     if(tab==='todo')tab='cal';
+   }else BOOT=0;
+   const r=_rn.apply(this,arguments);
+   if(!rich()){
+     /* 直前に描いた画面(LT/LD)と比べて、「その他の記録 → 日記」と来たときだけ戻り先を覚える */
+     if(LT==='diary'&&LD!=='d'&&tab==='diary'&&dv==='d')recFrom=LD;
+     else if(!(tab==='diary'&&dv==='d'))recFrom='';
+   }
+   LT=tab;LD=dv;
+   try{post75()}catch(e){console.error(e)}
+   return r;
+ };}
+{const _lk=lock;lock=function(){try{close75()}catch(e){}return _lk.apply(this,arguments)}}
+
+/* 画面の高さ(キーボードで縮んだ値は採用しない)・向きの変化 */
+function vh75(){const e=document.activeElement;if(e&&e.matches&&e.matches('input:not([type=checkbox]):not([type=radio]),textarea'))return;VH=innerHeight;document.documentElement.style.setProperty('--vh75',VH+'px')}
+addEventListener('resize',()=>{vh75();if(!rich()&&tab==='cal')paint75()});
+vh75();
+
+/* ====================================================================
+   ⑦ 使い方・仕様(対照表)と更新履歴
+   ==================================================================== */
+{
+  /* 画面の説明を、スマホ版の「日記」に合わせる */
+  HELP.forEach(h=>{
+    h.t=h.t.replace(/日報/g,'日記');
+    h.b=h.b.map(([k,v])=>[k,Array.isArray(v)?v.map(x=>typeof x==='string'?x.replace(/日報/g,'日記'):x):typeof v==='string'?v.replace(/日報/g,'日記'):v]);
+    if(h.k&&!/日記/.test(h.k)&&/日報/.test(h.k))h.k+=' 日記';
+  });
+  const put=(e)=>{const i=HELP.findIndex(x=>x.id===e.id);if(i>=0)Object.assign(HELP[i],e);else HELP.unshift(e)};
+  const spl=a=>[['l',a]];
+  put({id:'sp',c:'tab',t:'スマホ版の操作',go:'cal',k:'スマホ 長押し 移動 追加 検索 タブ ホーム画面 下のタブ カレンダー 今日 メモ メニュー 三本線',r:['pcmobile','start','mig'],b:spl([
+    '下のタブは「今日」「カレンダー」「メモ」の3つです。アプリを開いたとき最初に出る画面は、設定の「動作」で選べます(この端末だけの設定です)。',
+    '右上の虫眼鏡で検索、三本線のメニューから「その他の記録」「無線でつないで統合」「設定」「モード切替」「使い方・仕様」「ロック」を開きます。',
+    'カレンダーでは、日付をタップすると下から「その日の予定・ToDo・日記」が出ます。右下の「＋」で、予定・ToDoの追加か、日記を書くかを選べます。',
+    '移動: 項目を長押しして持ち上げ、移動先をタップします。同じ項目をタップすると中止します。'])});
+  put({id:'today',c:'tab',t:'「今日」タブ',go:'today',k:'ホーム トップ 起動 予定 ToDo 日付未定 期限切れ 去年の今日 クイック入力 日記ボタン',r:['pcmobile','qadd','done'],b:spl([
+    '上から「予定」「ToDo」「日付未定・期限切れのToDo」「去年の今日」の順に並びます。',
+    'ToDoは、チェックで完了にできます。項目の名前をタップすると、詳しい入力画面が開きます。',
+    '「日付未定・期限切れのToDo」は折りたたまれていて、件数だけが見えます。開くと、今日・明日へ移せます。',
+    '「去年の今日」は、1〜5年前の同じ日の日記がある場合だけ、冒頭の1行を小さく出します。タップでその日の日記が開きます。',
+    '画面の下の入力バーは、左から「日記ボタン」「クイック入力」「＋」です。文字を入れて「↑」を押すと、すぐ追加されます(時刻つきは予定、なしはToDo)。入力欄が空のときの「＋」は、詳しい入力画面を開きます。日記ボタンは、今日の日記を開きます(書いてあるときは小さな印がつきます)。'])});
+  put({id:'diary',c:'tab',t:'「日記」(PC版の日報)',go:'cal',k:'日記 日報 PDCA Plan Do Check Action 連続 前回Action 引き継ぎ 本文 一言',r:['pcmobile','prevA','dtpl','streak'],b:spl([
+    '日記は、カレンダーの日付をタップして「日記を書く」、今日タブの日記ボタン、右下の「＋」から開きます。',
+    '本文欄に、その日のことを一言からそのまま書けます。PDCA(Plan・Do・Check・Action)は「PDCAで振り返る」を開いたときだけ出ます。すでにPDCAに書いてある日は、最初から開いています。',
+    '上に、日付と連続記入日数が出ます。前回のActionがあってPlanにまだ入っていないときは、「前回のAction: … [Planに引き継ぐ]」と案内が出ます。自動では書き足しません。',
+    '内部のデータはPC版の日報と同じです。'])});
+  put({id:'tc',c:'tab',t:'「カレンダー」タブ',go:'cal',k:'カレンダー 月 予定 ToDo 帯 バー 日付 ボトムシート 追加 スワイプ 週の表',r:['pcmobile','todoform','kind'],b:spl([
+    '月のカレンダーが画面いっぱいに出ます。予定とToDoは、日付のマスに帯で並びます(予定は色つき、ToDoは薄い色)。複数日の予定は、日をまたいでつながります。日記を書いた日には、日付の横に小さな印が出ます。',
+    '日付をタップすると、下から「その日の予定・ToDo・日記」が出ます。ここで完了のチェック、追加、日記を開く操作ができます。左右にスワイプすると月が変わります。',
+    'PC版の「週の表」(朝・昼の7列)は、スマホの通常モードにはありません。朝・昼の区別などは、「詳しく入力…」の画面でこれまで通り編集できます。',
+    '三本線のメニューの「カレンダーの表示」で、繰り返しの表示の切り替えと、タグでの絞り込みができます。'])});
+  HELP.splice(HELP.findIndex(x=>x.id==='sp')+1,0,{id:'pcmobile',c:'spec',t:'PC版とスマホ版のちがい(用語・画面の対照表)',go:'cal',k:'対照表 用語 ちがい 違い PC版 スマホ版 日報 日記 ToDo カレンダー 今日 タイムライン 週のまとめ 月のまとめ その他の記録 起動時 起動 タブ 端末ごと 互換 統合 週の表',r:['sp','diary','review','sync'],b:[
+    ['p','データはPC版と同じです(日報・ToDo・予定・メモ・暗号化・統合)。スマホ版は、見た目と呼び名だけをスマホ向けにしています。'],
+    ['h','用語・画面の対照表'],
+    ['l',[
+      '日報(PC) ⇔ 日記(スマホ): 中身は同じデータです。スマホでは「日記」と呼びます。',
+      'ToDo・カレンダー(PC) ⇔ カレンダー・今日(スマホ): 月の表示は中央の「カレンダー」、今日の予定・ToDoは左の「今日」です。',
+      '週の表・朝昼の7列(PC) ⇔ スマホの通常モードにはありません(「詳しく入力…」で朝・昼などを編集できます)。',
+      'タイムライン・週のまとめ・月のまとめ(PC: 日報タブの中) ⇔ 三本線のメニュー「その他の記録」(スマホ): 画面の中のボタンで行き来します。',
+      '日報タブのPDCA(PC) ⇔ 日記の「PDCAで振り返る」(スマホ): 本文が主役で、PDCAは任意で開きます。',
+      'ひとこと日報(PC) ⇔ 今日タブの日記ボタン・日記(スマホ)。',
+      '設定・無線でつないで統合・使い方・ロック(PC: 左のタブや下部) ⇔ 三本線のメニュー(スマホ)。',
+      '検索(PC: 検索タブ) ⇔ 右上の虫眼鏡(スマホ): キーワード検索とチャット検索があります。',
+      '起動時に開く画面: PC版は設定ファイルに保存して統合で共有しますが、スマホ版は端末ごとに別保存です(統合しても上書きされません)。通常モードの初期値は「カレンダー」です。'
+    ]],
+    ['n',['リッチモード(ボード中心の画面)は、これまで通りです。三本線のメニューの「モード切替」で、通常モードと行き来できます。']]
+  ]});
+  _hlA=null;
+  HIST.unshift(['v1.75m','2026/12/19','通常モードの画面を、「毎日開くカレンダーアプリ」の手触りに作り直しました。下のタブは「今日」「カレンダー」「メモ」の3つにし、アプリを開くとまずカレンダーが出ます(起動時のタブは設定で変えられ、この端末だけに保存されます)。カレンダーは、予定とToDoを帯で並べたTimeTree風の月表示で、日付をタップすると下からその日の予定・ToDo・日記が出ます。右下の「＋」では、予定・ToDoの追加か日記を書くかを選べます。今日タブは「予定」「ToDo」「日付未定・期限切れ(折りたたみ)」「去年の今日」の順にし、画面の下に日記ボタンつきのクイック入力バーを固定しました。「日報」は、スマホでは「日記」と呼び、本文を主役にしてPDCAは任意で開く形にしました(前回のActionは、案内を押したときだけPlanに入ります)。タイムライン・週のまとめ・月のまとめは、三本線のメニューの「その他の記録」にまとめ、無線での統合や設定、モード切替、使い方、ロックもメニューから開けます。「使い方・仕様」に、PC版とスマホ版の対照表を加えました。データの形・暗号化・統合・リッチモードは変えていません。']);
+}
+
+/* ---------- 起動 ---------- */
+initHd();initBar();initFab();
+})();
+
+
+/* ===== v1.76m ① PC版の用語を、スマホ版の言い方にそろえる =====
+   ・リッチモードでは何もしない(rich()のとき素通し)。
+   ・ユーザーが自分で書いた文章(日記・メモ・ToDoの題名など)は直さない。直すのは「画面の言葉」だけ。
+   ・除外: PC版との対照表(#hl-pcmobile)・更新履歴(過去の記録)・更新内容のお知らせ(#lnw)・入力欄の中身。
+   ・内部データ(キー名・保存形式・検索の種類の値 '日報' など)は変えない。 */
+(function(){
+const rich=()=>{try{return MD()==='rich'}catch(e){return false}};
+
+/* 画面の言葉の置き換え規則(上から順に適用) */
+const RX=[
+  [/左のタブに、「今日」は未完了のToDo、「ToDo・カレンダー」は期限切れの件数を表示します/g,'下のタブに、「今日」は未完了のToDo、「カレンダー」は期限切れのToDoの件数を表示します'],
+  [/今日タブの見出しと日報タブの右側に、連続して日報を書いた日数などを表示します/g,'日記の画面の上に、連続して日記を書いた日数を表示します'],
+  [/今日タブと日報タブに、1〜5年前の同じ日の日報\(書いてあるものだけ\)を表示します/g,'今日タブに、1〜5年前の同じ日の日記(書いてあるものだけ)を1行で表示します'],
+  [/日報タブの「タイムライン」を開きます/g,'メニューの「その他の記録」で、タイムラインを開きます'],
+  [/日報タブ/g,'日記の画面'],
+  [/\(日報の小さなカレンダーも\)/g,'(日記の小さなカレンダーも)'],
+  [/ダブルクリック/g,'長押し','a'],
+  [/右クリック/g,'長押し','a'],
+  [/ドラッグ(?:&|＆)ドロップ|ドラッグ/g,'長押し移動','a'],
+  [/クリック/g,'タップ','a'],
+  [/\s?Enter(?:キー)?/g,'「改行」キー','a'],
+  [/PCとは別の場所/g,'この端末とは別の場所'],
+  [/左のタブ/g,'下のタブ'],
+  /* 日報 → 日記(ことばの前後から「画面のラベル」とわかるものだけ) */
+  [/日報(?=・(?:ToDo|予定|メモ))/g,'日記'],
+  [/(?<=(?:ToDo・予定・メモ|ToDo・予定|メモ|予定|ToDo)・)日報/g,'日記'],
+  [/日報(?=(?:を書|を開|を直|テンプレート|の表示|をテキスト|メモ|あり|も見る|に書いた|に追加|には記入|どうし|だけ))/g,'日記'],
+  [/(?<=(?:この日の|今日の|書きかけの|ひとこと|関連する|元の|今月の|連続して|連続で))日報/g,'日記'],
+  [/(\d)の日報/g,'$1の日記'],
+  [/日報(?= \d)/g,'日記'],
+  [/(?<=1年前 )日報|日報(?= 1年前)/g,'日記'],
+  [/^日報$/,'日記']
+];
+/* 'a' 印の規則(クリック・Enter など)は、ボタンの説明(title など)・通知・確認の文章にだけ使う。
+   画面に表示される本文(ユーザーが書いた文章かもしれない)には使わない */
+const cv=(str,textOnly)=>{let r=str;for(const[a,b,f]of RX){if(textOnly&&f==='a')continue;r=r.replace(a,b)}return r};
+window.cv76=cv;
+
+/* 通知・確認・警告の文章(システムの言葉)は、まるごと「日記」に */
+const cs=m=>typeof m==='string'?cv(m).replace(/日報/g,'日記'):m;
+{const _t=toast;toast=function(m,u){return _t.call(this,rich()?m:cs(m),u)}}
+{const _c=window.confirm,_a=window.alert;
+ window.confirm=function(m){return _c.call(window,rich()?m:cs(m))};
+ window.alert=function(m){return _a.call(window,rich()?m:cs(m))}}
+
+/* 画面に出た言葉を直す(追加された部分だけ、まとめて処理) */
+const SKIP='textarea,input,select,script,style,.k75-keep,#lnw,#hl-pcmobile,.vt,.hsn';
+const ATTR=['title','placeholder','aria-label'];
+function fixNode(root){
+  if(rich()||!root)return;
+  if(root.nodeType===3){const p=root.parentElement;if(p&&!p.closest(SKIP)){const v=root.nodeValue;if(v&&/日報|クリック|Enter|ドラッグ|PCとは|左のタブ/.test(v)){const n=cv(v,1);if(n!==v)root.nodeValue=n}}return}
+  if(root.nodeType!==1||root.closest(SKIP))return;
+  if(tab==='hist'&&root.closest('#main'))return;     // 更新履歴は過去の記録なので直さない
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const a=[];
+  while(n=w.nextNode())a.push(n);
+  a.forEach(t=>fixNode(t));
+  const els=[root,...root.querySelectorAll('[title],[placeholder],[aria-label]')];
+  els.forEach(el=>{if(el.closest&&el.closest(SKIP)&&el.tagName!=='INPUT'&&el.tagName!=='TEXTAREA')return;
+    ATTR.forEach(k=>{const v=el.getAttribute&&el.getAttribute(k);if(v&&/日報|クリック|Enter|ドラッグ|PCとは|左のタブ/.test(v)){const n2=cv(v);if(n2!==v)el.setAttribute(k,n2)}})});
+}
+let pend=new Set(),sch=0;
+const flushFix=()=>{sch=0;const a=[...pend];pend=new Set();a.forEach(n=>{if(n.isConnected)fixNode(n)})};
+new MutationObserver(ms=>{
+  if(rich())return;
+  for(const m of ms)m.addedNodes.forEach(n=>{if(n.nodeType===1||n.nodeType===3)pend.add(n.nodeType===3?n.parentElement||n:n)});
+  if(pend.size&&!sch){sch=1;requestAnimationFrame(flushFix)}
+}).observe(document.body,{childList:true,subtree:true});
+
+/* ===== v1.76m ② 使い方・仕様の文章を、スマホの画面に合わせる ===== */
+{
+  const H=id=>HELP.find(e=>e.id===id);
+  const mapB=(e,f)=>{if(!e)return;e.b=e.b.map(([k,v])=>{
+    if(Array.isArray(v))return[k,v.map(x=>typeof x==='string'?f(x):x).filter(x=>x!==null)];
+    if(typeof v==='string'){const r=f(v);return r===null?null:[k,r]}
+    return[k,v]}).filter(Boolean)};
+  /* 行ごとの書き換え: 先頭が一致する行を、新しい文章に(null なら行ごと削除) */
+  const ov=(id,rules)=>mapB(H(id),x=>{for(const[p,r]of rules){if(typeof p==='string'?x.startsWith(p):p.test(x))return r}return x});
+  const L=(id,arr)=>{const e=H(id);if(e)e.b=[['l',arr]]};
+
+  ov('quick',[
+    ['下のタブの件数バッジ','下のタブの件数バッジ: 「今日」には今日の未完了のToDoの数(青)、「カレンダー」には期限切れのToDoの数(赤)が出ます。0件のときは出ません。設定 › 外観 の「タブの件数バッジ」でオフにできます。'],
+    ['「今日」タブでは、入力欄が','「今日」タブの下の入力バーは、項目が増えても位置が変わりません。'],
+    ['キーボードの N',null]]);
+  {const e=H('quick');if(e){e.t=e.t.replace('・N と /','');e.k=(e.k||'').replace('ショートカット','')}}
+  ov('qadd',[
+    ['「今日」「ToDo・カレンダー」タブの入力欄','「今日」タブの入力バーと、カレンダーの日付シートの入力欄では、日付や時刻を文章の中に混ぜて書くと、自動で読み取って振り分けます。読み取られた部分はタイトルから取り除かれます。今日タブの入力バーでは、入力中に「どう登録されるか」が上にプレビュー表示されます。'],
+    ['日付なし(ToDo・カレンダータブ','日付なし(カレンダーの日付シート): 開いている日付のToDo。時刻だけ書いたときは、その日の予定。'],
+    ['日付なし(今日タブ)','日付なし(今日タブ): 今日のToDo。'],
+    ['表の各マスの欄',null],
+    ['提出書類を確認','提出書類を確認 → 日付なし(今日タブなら今日のToDo)']]);
+  ov('q-date-words',[['入力中に、下に「どう登録','入力中に、「どう登録されるか」のプレビューが出ます(今日タブの入力バー)。確かめてから「改行」キーを押します。']]);
+  L('q-todo-add',[
+    '「今日」タブ: 下の入力バーに書いて、「↑」か「改行」キーで追加します。日付を書かなければ今日のToDo、時刻を書くと今日の予定になります。',
+    'カレンダー: 日付をタップして、下から出るシートの入力欄に書いて追加します。選んだ日付で入ります。',
+    '右下の「＋」の「予定・ToDoを追加」、または今日タブの入力欄が空のときの「＋」から、「詳しく入力…」の画面(日付・繰り返し・サブタスクなど全項目)が開きます。',
+    '入力欄には、日付・時刻・タグ(#)・優先度(!高)を、文章の中に混ぜて書けます(「入力欄に書けるキーワード」を参照)。']);
+  L('q-nodate',[
+    '日付を書かずに追加すると、今日のToDoになります。日付未定のToDoにしたいときは、「詳しく入力…」で日付を空欄にします(予定は日付が必須です)。',
+    '日付未定のToDoは、「今日」タブの「日付未定・期限切れのToDo」を開くと並びます。各行の「今日」「明日」ボタンで、日付がつきます。',
+    '期限だけ入れておくこともできます(「詳しく入力…」で期限を入れます)。']);
+  L('q-todo-move',[
+    '項目を開いて「日付」を直して保存すると、別の日へ動かせます。',
+    '期限切れのToDoは、「今日」タブの「日付未定・期限切れのToDo」を開いて、「すべて今日へ」「すべて明日へ」でまとめて移動できます(この一括移動は「元に戻す」できません)。1つずつなら、各行の「今日」「明日」ボタンです。',
+    '日付未定のToDoも、同じ場所の「今日」「明日」ボタンで日付をつけられます。',
+    '繰り返しの項目は、開いて日付(開始日)を変えます。']);
+  L('q-overdue',[
+    '期限切れ: 日付(期限)を過ぎた未完了のToDoです。繰り返しのToDoは、やり忘れても期限切れになりません。',
+    '「今日」タブの「日付未定・期限切れのToDo」を開き、「すべて今日へ」「すべて明日へ」でまとめて移動できます(元に戻せません)。',
+    '1つずつなら、完了にするか、日付を変えます(開いて変更するか、各行の「今日」「明日」ボタン)。',
+    '下のタブ「カレンダー」の赤い件数バッジは、期限切れの数です。']);
+  ov('kind',[
+    ['ToDo: 完了チェックのあるもの。','ToDo: 完了チェックのあるもの。日付があれば、カレンダーと今日タブに出ます。優先度・サブタスク・タグ・期限の通知を持てます。サブタスクがあると、項目に進捗バーと「完了数/全体」が出ます。'],
+    ['日付未定のToDo:','日付未定のToDo: 日付のないToDo。期限だけ入れることもできます。「今日」タブの「日付未定・期限切れのToDo」に並び、「今日」「明日」ボタンか日付入力で日付がつきます。'],
+    ['期限切れ:','期限切れ: 日付(期限)を過ぎた未完了のToDo。カレンダーでは赤く表示され、今日タブでは「日付未定・期限切れのToDo」にまとまります。今日より前の未完了すべてが「期限切れ」です。']]);
+  ov('repeat',[
+    ['完了チェックは日ごとに記録され','完了チェックは日ごとに記録され、翌日はまた未チェックに戻ります。'],
+    ['特定の日だけやめたいときは','特定の日だけやめたいときは、項目の「✕」(この日だけ外す)を使います。']]);
+  ov('notify',[['画面上の案内:','画面上の案内: 「今日」タブの「日付未定・期限切れのToDo」の件数と、下のタブ「カレンダー」の赤い件数バッジ。']]);
+  ov('ts-missing',[['ToDo・カレンダータブ(週の表示)の下の','「今日」タブの「日付未定・期限切れのToDo」を開いて見る。']]);
+  ov('streak',[
+    ['日記タブの右側には','日記の画面の上に、連続記入日数が出ます。'],
+    [/^去年の今日: /,'去年の今日: 今日タブに、1〜5年前の同じ日の日記(書いてあるものだけ)を、冒頭の1行で表示します。タップでその日の日記が開きます。2月29日は、うるう年でない年を飛ばします。']]);
+  ov('review',[['日記タブの見出しで「週」「月」','三本線のメニューの「その他の記録」で「週のまとめ」「月のまとめ」を選ぶと、その期間の日記・ToDo・予定をまとめて見られます。「‹」「›」で期間を移動します。']]);
+  ov('dayall',[['日記タブと、カレンダー(月の表示)の右側','日記の画面の下にあります。見出しに、日記・ToDo・予定・メモの件数が出ます。タップで開閉します。']]);
+  ov('tag',[[/^タグでの絞り込みは、ToDo・カレンダー/,'タグでの絞り込みは、カレンダー(三本線のメニューの「カレンダーの表示」)、メモの「すべて」、検索画面で使えます(検索画面では、複数のタグを組み合わせられます)。']]);
+  /* 旧「ToDo・カレンダー」タブ(週の表・月の表示)の説明は、スマホの通常モードにはない画面のものだと明記する */
+  ['todo','cal'].forEach(id=>{const e=H(id);if(!e)return;
+    e.t=(id==='todo'?'(PC版)「ToDo・カレンダー」の週の表示':'(PC版)「ToDo・カレンダー」の月の表示');
+    e.b.unshift(['p','※スマホの通常モードには、この画面はありません(PC版の画面の説明です)。通常モードでは、中央の「カレンダー」と左の「今日」を使います。くわしくは、『「カレンダー」タブ』『「今日」タブ』の項目を見てください。'])});
+  /* そのほかの言い回し(全項目・「PC版との対照表」は除く) */
+  const G=[
+    [/検索欄で ↑ ↓ キーを押すと結果を選べて、そのあと\s*キーボードの改行\s*で開きます。/g,''],
+    [/キーボードの改行\(確定\)キー/g,'「改行」キー'],
+    [/\s*キーボードの改行\s*/g,'「改行」キー'],
+    [/「検索」タブ/g,'検索画面(右上の虫眼鏡)'],
+    [/検索タブ/g,'検索画面'],
+    [/日記タブ/g,'日記の画面'],
+    [/ToDo・カレンダータブ\(週の表示\)/g,'PC版の週の表'],
+    [/ToDo・カレンダータブ/g,'PC版の「ToDo・カレンダー」'],
+    [/右にプレビュー/g,'プレビュー'],
+    [/PCとは別の場所/g,'この端末とは別の場所'],
+    [/表の項目/g,'項目'],
+    [/\(カレンダーや表の、その日の項目から開いたとき\)/g,'(その日の項目から開いたとき)']
+  ];
+  const gf=x=>{let r=x;for(const[a,b]of G)r=r.replace(a,b);return r};
+  HELP.forEach(e=>{
+    if(e.id==='pcmobile')return;
+    e.t=gf(e.t);
+    mapB(e,x=>gf(x));
+  });
+  _hlA=null;
+}
+
+/* ===== v1.76m ③ → v1.77m 更新: 「更新前に内容を確認してから、好きなときに更新」 =====
+   ・新しいService Workerが待機(waiting)になったら、勝手に再読み込みはしない。待機中のworkerに
+     {type:'GET_UPDATE_INFO'} を送り、新しい版の番号と更新内容(sw.js の SW_VER / SW_NOTES)を受け取って保持する
+     (pendingSw / pendingInfo。返事が来ない・通信エラーのときは、番号なしの汎用表示)
+   ・帯［内容を見る］［あとで］ → 確認モーダル(既存の #lnw を流用)［今すぐ更新］［あとで］
+   ・［あとで］は閉じるだけ。待機中は、三本線メニューの印(body.upd76)・メニューの「設定」の「更新あり」・
+     設定 › このアプリ の行から、いつでも同じ確認モーダルを開いて更新できる
+   ・［今すぐ更新］: 未保存を保存(clearTimeout(tm); await flush())→ 保存できたときだけ SKIP_WAITING →
+     controllerchange で1回だけ再読み込み。再読み込み後は、更新内容のお知らせ(#lnw)を出し直さない */
+if('serviceWorker' in navigator){
+  const sw=navigator.serviceWorker,OKK='looma-upd-ok',RLK='looma-upd-rl';
+  let reg=null,pendingSw=null,pendingInfo=null,asked=0,reloaded=0,later=0,busy=0;
+  /* 「確認して更新した」直後の再読み込みか(読み込み時に1回だけ確かめて、すぐ消す。2分以内のみ有効) */
+  let okSkip=0;try{const t=+localStorage.getItem(OKK);localStorage.removeItem(OKK);okSkip=t>0&&Date.now()-t<120000?1:0}catch(e){}
+  /* 起動時の「更新されました」お知らせ(#lnw): 確認済みの再読み込み直後だけ出さない。それ以外(閉じて開き直したとき等)は従来通り */
+  if(typeof lnShow==='function'){const lnShow0=lnShow;lnShow=function(){if(okSkip){okSkip=0;lnDone=1;lnSave();return}return lnShow0.apply(this,arguments)}}
+
+  const pend=()=>!!pendingSw;
+  const verTxt=()=>pendingInfo&&pendingInfo.ver?'（v'+pendingInfo.ver+'）':'';
+  window.updPend=pend;
+  window.updBadge=()=>pend()?'<span class="upd-bg">更新あり</span>':'';
+  window.updRow=()=>pend()?sr('新しいバージョン'+verTxt()+'があります','内容を確認してから、好きなときに更新できます。更新しなくても、いまのまま使い続けられます','<button class="p" onclick="updOpen()">内容を見る・更新</button>'):'';
+  const mark=()=>{document.body.classList.toggle('upd76',pend());
+    if(typeof tab!=='undefined'&&tab==='set'&&typeof ss!=='undefined'&&ss==='about'&&typeof vSet==='function'){try{vSet()}catch(e){}}};
+
+  /* 待機中workerへ問い合わせ(1.5秒で諦めて、番号なしの汎用表示) */
+  const ask=w=>new Promise(res=>{let done=0;const fin=v=>{if(!done){done=1;res(v)}};
+    try{const ch=new MessageChannel();ch.port1.onmessage=e=>{const d=e.data;fin(d&&Array.isArray(d.notes)?{ver:d.ver?String(d.ver):'',notes:d.notes.map(String)}:null)};
+      w.postMessage({type:'GET_UPDATE_INFO'},[ch.port2]);setTimeout(()=>fin(null),1500)}catch(e){fin(null)}});
+
+  /* ② 初回の帯 */
+  const ban=()=>{
+    let b=document.getElementById('upd75');
+    if(!b){
+      b=document.createElement('div');b.id='upd75';b.setAttribute('role','status');
+      b.innerHTML='<span></span><button class="u" id="upd75u">内容を見る</button><button class="l" id="upd75l">あとで</button>';
+      document.body.appendChild(b);
+      b.querySelector('#upd75l').onclick=()=>{later=1;b.classList.remove('on')};
+      b.querySelector('#upd75u').onclick=updShow;
+    }
+    b.querySelector('span').textContent='新しいバージョンがあります'+verTxt();
+    return b;
+  };
+  const offer=()=>{mark();if(later||!pend())return;const b=ban();requestAnimationFrame(()=>b.classList.add('on'))};
+
+  /* ③ 確認モーダル(既存の #lnw を流用) */
+  function updShow(){
+    if(!pend()||document.getElementById('lnw'))return;
+    later=1;const b0=document.getElementById('upd75');if(b0)b0.classList.remove('on');
+    const i=pendingInfo,nv=i&&i.ver,nt=i&&i.notes&&i.notes.length?i.notes:null,w=document.createElement('div');w.id='lnw';
+    w.innerHTML='<div class="lnb" role="dialog" aria-modal="true" aria-labelledby="upd76h"><h3 id="upd76h">新しいバージョンがあります</h3>'
+      +(nv?'<div class="mt">v'+esc(APPV)+' → v'+esc(nv)+(nv===APPV?'（同じ番号の更新版）':'')+'</div>':'')
+      +'<div class="lnt">'+(nt?'<ul class="upd76l">'+nt.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p>更新内容を取得できませんでした。更新しても、保存済みのデータはそのままです。更新後は、設定 › このアプリ › アップデート履歴 で内容を見られます。</p>')
+      +'<p class="mt">更新の前に、保存していないデータは自動で保存します。いま更新しなくても、あとから三本線メニューの「設定」や、設定 › このアプリ から更新できます。</p></div>'
+      +'<div class="lne" id="upd76e" role="alert"></div>'
+      +'<div class="lnf"><button class="p" id="upd76u">今すぐ更新</button><button id="upd76l">あとで</button></div></div>';
+    document.body.append(w);
+    const close=()=>{if(busy)return;w.remove()};
+    w.querySelector('#upd76l').onclick=close;
+    w.querySelector('#upd76u').onclick=doUpdate;
+    w.addEventListener('click',e=>{if(e.target===w)close()});
+  }
+  window.updOpen=updShow;
+
+  /* 再読み込みは1回だけ(10秒以内に自分で再読み込みした直後は、もう一度しない) */
+  const rl=()=>{if(reloaded)return;try{const t=+sessionStorage.getItem(RLK);if(t&&Date.now()-t<10000)return;sessionStorage.setItem(RLK,String(Date.now()))}catch(e){}reloaded=1;location.reload()};
+
+  async function doUpdate(){
+    if(busy)return;
+    const u=document.getElementById('upd76u'),l=document.getElementById('upd76l'),er=document.getElementById('upd76e');
+    const back=m=>{busy=0;if(u){u.disabled=false;u.textContent='今すぐ更新'}if(l)l.disabled=false;if(er)er.textContent=m||''};
+    busy=1;if(u){u.disabled=true;u.textContent='更新しています…'}if(l)l.disabled=true;if(er)er.textContent='';
+    try{
+      clearTimeout(tm);                                   // 保存待ちの予約を止めて、すぐ保存する
+      if(typeof dirty!=='undefined'&&dirty.size&&typeof flush==='function')await flush();
+      const st=document.getElementById('st');
+      if((typeof dirty!=='undefined'&&dirty.size)||(st&&st.className==='er')){back('保存できなかったため、更新を止めました。保存できてから、もう一度「今すぐ更新」を押してください(左下の赤い表示から、保存をやり直せます)');return}
+    }catch(e){back('保存できなかったため、更新を止めました。保存できてから、もう一度「今すぐ更新」を押してください');return}
+    asked=1;
+    try{localStorage.setItem(OKK,String(Date.now()))}catch(e){}   // 確認済みの再読み込み(更新内容のお知らせを出し直さない)
+    const w=(reg&&reg.waiting)||pendingSw;
+    if(w&&w.state==='installed')w.postMessage({type:'SKIP_WAITING'});
+    else rl();                                             // すでに切り替わっていた場合
+    setTimeout(()=>rl(),4000);                             // 切り替わりの通知が来ないときの保険
+  }
+  sw.addEventListener('controllerchange',()=>{if(!asked||reloaded)return;rl()});
+
+  /* ① 待機中の新しい版を見つけたら、情報を取って保持する(再読み込みはしない) */
+  const waitFound=async w=>{
+    if(!w||!sw.controller||pendingSw===w)return;
+    pendingSw=w;pendingInfo=null;later=0;
+    w.addEventListener('statechange',()=>{if(w.state==='redundant'&&pendingSw===w){pendingSw=null;pendingInfo=null;mark();const b=document.getElementById('upd75');if(b)b.classList.remove('on')}});
+    const info=await ask(w);
+    if(pendingSw!==w)return;
+    pendingInfo=info;offer();
+  };
+  sw.ready.then(r=>{
+    reg=r;
+    if(r.waiting)waitFound(r.waiting);
+    r.addEventListener('updatefound',()=>{
+      const n=r.installing;if(!n)return;
+      n.addEventListener('statechange',()=>{if(n.state==='installed')waitFound(n)});
+    });
+  }).catch(()=>{});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&reg)reg.update().catch(()=>{})});
+}
+
+/* ===== v1.76m ④ 更新履歴 ===== */
+HIST.unshift(['v1.76m','2026/12/20','スマホの通常モードの言葉を、スマホの言い方にそろえました。「クリック」は「タップ」、「Enter」は「改行」キー、「ドラッグ」は「長押し移動」に。「日報」は「日記」に(PC版との対照表・無線統合でPCを指す説明・過去の更新履歴は、そのままです)。使い方・仕様の文章も、今の画面(今日・カレンダー・メモ、三本線のメニュー、検索の虫眼鏡)に合わせて書き直しました。新しいバージョンがあるときは、画面の上に小さな帯「新しいバージョンがあります［更新］［あとで］」が出ます。自動では再読み込みしません。［更新］を押すと、保存していないデータを先に保存してから切り替わります。そのほか、保存に失敗したときの赤い表示がヘッダーから消えていた不具合、お知らせ(トースト)が下のタブや入力バーに隠れる問題、「今日」タブの入力中プレビューが無くなっていた点、カレンダーの下のタブに期限切れの件数バッジが無かった点、月カレンダーの切り替え時のゆれを直しました。データの形・暗号化・統合・リッチモードは変えていません。']);
+})();
+
+
+/* ===== v1.77m: 設定から「アイコンの表示」「動き」を削除(スマホ版) =====
+   ・設定の画面・設定検索・使い方から消した。保存済みの値(CF.sm / CF.am)が残っていても、無視する(読み込みも統合も影響なし)。
+   ・動きは「標準」固定。OSの「視差効果を減らす(prefers-reduced-motion: reduce)」には、これまで通り自動で従う。 */
+{
+  const H=id=>HELP.find(e=>e.id===id);
+  const fix=(id,f)=>{const e=H(id);if(!e)return;e.b=e.b.map(([k,v])=>Array.isArray(v)?[k,v.map(x=>typeof x==='string'?f(x):x).filter(x=>x!==null)]:[k,v])};
+  fix('set',x=>x.replace('アイコンの表示(通常 / シンプル)、動き(オフ / 控えめ / 標準)、',''));
+  fix('set-look',x=>x.startsWith('アイコンの表示:')?null:x.startsWith('動き:')?'画面の動き: アプリの中で選ぶ設定はありません。OSの「視差効果を減らす(動きを減らす)」がオンのときは、画面の切り替えなどの動きが自動で止まります。':x);
+  {const e=H('set-look');if(e)e.k=e.k.replace('アイコン 絵文字 シンプルモード 動き ','動き 視差効果 アニメーション ')}
+  {const e=H('pcmobile');if(e)e.b=e.b.map(([k,v])=>k==='n'?['p',v.join('')]:[k,v])}
+  _hlA=null;
+  HIST.unshift(['v1.77m','2026/12/20','端末間の統合(無線・ファイル)で引き継ぐ設定を整理しました。これまでは、年度の始まりの月(一致の確認のみ)とボードの配置だけでしたが、日記のテンプレート、ToDoのテンプレート、タグの「候補に出さない」設定、保存した検索条件も、統合の確認画面で取り込むかどうかを選べます(相手にだけあるものを追加します。同じ名前で内容が違うものは、チェックしたときだけ相手の内容に置き換えます。この端末の内容を消すことはありません)。外観・通知・起動時の画面・セキュリティ・バックアップ保持数は、これまで通り端末ごとの設定で、統合しても変わりません。スマホ版の設定から、「アイコンの表示」と「動き」を削除しました(OSの「視差効果を減らす」には、これまで通り自動で従います。保存済みの値が残っていても無視されます)。「使い方・仕様」に「PC版とスマホ版で引き継がれる設定／端末ごとの設定」を加えました。新しいバージョンがあるときは、画面の帯の［内容を見る］で更新内容を確認してから、好きなときに更新できます。［あとで］を選んでも、三本線メニューの「設定」の「更新あり」や、設定 › このアプリ から、いつでも更新できます(［今すぐ更新］では、保存していないデータを先に保存します)。データの形・暗号化・リッチモードは変えていません。']);
+}
+
+
+/* ===== v1.77: 使い方・仕様「PC版とスマホ版で引き継がれる設定／端末ごとの設定」 ===== */
+(function(){
+  if(HELP.some(x=>x.id==='cfgshare'))return;
+  const e={id:'cfgshare',c:'spec',t:'PC版とスマホ版で引き継がれる設定／端末ごとの設定',go:'set',
+    k:'引き継ぐ 引き継がれる 引き継がない 共有 共通 端末ごと 別々 設定 統合 同期 テンプレート 日報テンプレート 日記テンプレート ToDoテンプレート 候補に出さない 保存した検索条件 ボード 配置 年度の始まり 外観 色 文字の大きさ 通知 起動時の画面 セキュリティ パスワード PIN 自動ロック バックアップ 保持数 上書き 消える 消えた 同じにしたい 設定が違う PC スマホ 端末ごとに違う 設定が違う どれが共通 共通の設定 別々の設定 違うのはどれ',
+    r:['sync','wireless','mig'],b:[
+    ['p','統合(無線・ファイル)では、設定のうち「データや書き方に関わるもの」だけを、PC版とスマホ版で共通にできます。「見た目・使い勝手・安全に関わるもの」は端末ごとに別々で、統合しても変わりません。'],
+    ['h','統合で引き継ぐ設定(共有)'],
+    ['l',['日報(日記)のテンプレート(曜日ごと・共通)','ToDoのテンプレート','タグの「候補に出さない」設定','保存した検索条件','ボードの配置(リッチモードのボードと枠)','年度の始まりの月: 引き継ぐのではなく、両方で同じかどうかを確かめます。違うときは統合できません(設定 › 動作 で同じ月にしてください)']],
+    ['p','統合の確認画面に「共有する設定」が出て、相手との違いを選んで取り込めます。この端末の内容を消すことはありません。相手にだけあるものを追加し、同じ名前(同じ曜日)で内容が違うものは、チェックを入れたときだけ相手の内容に置き換えます。相手の設定が空のときは、何も変わりません。'],
+    ['h','統合で引き継がない設定(端末ごと)'],
+    ['l',['外観(テーマカラー・画面の明るさ・文字の大きさと太さ・ボタンの大きさ)と、通常 / リッチモード','通知の設定(オン・オフ、時間帯、何日前から)','起動時に開く画面','セキュリティの設定(パスワード・PIN・自動ロック・入力の省略)','バックアップの保持数']],
+    ['p','これらは、それぞれの端末の「設定」で、端末ごとに決めます。']
+  ]};
+  const i=HELP.findIndex(x=>x.id==='pcmobile'),j=i>=0?i:HELP.findIndex(x=>x.id==='sync');
+  HELP.splice(j<0?HELP.length:j+1,0,e);
+  _hlA=null;
+})();
 
 </script></body></html>
