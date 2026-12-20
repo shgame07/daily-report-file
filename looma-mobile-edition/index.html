@@ -689,6 +689,23 @@ body.upd76:not(.md-rich) #m51menu:not(.uns75)::after{content:'';position:absolut
 .lne{color:var(--er,#c0392b);font-size:14px;line-height:1.5;margin:0 0 8px}.lne:empty{display:none}
 .lnf button:disabled{opacity:.6}
 </style>
+<style id="s78">
+/* ===== v1.78m ヘッダー: 左=Loomaのアイコン+タイトル / 右=検索・三本線(同じ大きさ) ===== */
+body:not(.md-rich) .sf{padding-top:calc(env(safe-area-inset-top) + 4px)!important;padding-bottom:4px!important;padding-left:10px!important;padding-right:4px!important;gap:2px!important;align-items:center}
+body:not(.md-rich) #t75{gap:2px;align-items:center}
+body:not(.md-rich) #t75 .k78-lg{flex:none;width:30px;height:30px;margin:0 6px 0 0;border-radius:8px}
+body:not(.md-rich) #t75 .k75-ar,body:not(.md-rich) #t75 .k75-bk{flex:none;width:34px!important;min-width:34px!important;height:40px;min-height:40px!important;padding:0!important;margin:0!important;display:grid!important;place-items:center;font-size:0!important;border:0!important;background:none!important;border-radius:50%;color:var(--fg)}
+.k78-ch{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+body:not(.md-rich) #t75 .k75-ym{flex:none;height:40px}
+body:not(.md-rich) #t75 .k75-ym b{font-size:17px;padding:0 4px}
+body:not(.md-rich) #t75 .k75-tt{flex:none;font-size:17px}
+body:not(.md-rich) #t75 .k75-sub{font-size:15px;margin-left:8px}
+body:not(.md-rich) #t75 .k75-td{flex:none;height:30px;min-height:30px!important;min-width:0!important;padding:0 12px!important;margin:0 0 0 6px!important;font-size:13px!important;line-height:1;display:inline-flex!important;align-items:center;border-radius:999px;border:1px solid var(--ln)!important;background:var(--c)!important;color:var(--fg)}
+body:not(.md-rich) .sf #sbtn,body:not(.md-rich) .sf #m51menu{flex:none;position:relative;width:44px!important;min-width:44px!important;height:44px;min-height:44px!important;padding:0!important;margin:0!important;display:grid!important;place-items:center;font-size:0!important;border-radius:50%}
+body:not(.md-rich) .sf #sbtn .ni{width:24px;height:24px;stroke-width:1.9;vertical-align:0}
+body:not(.md-rich) .sf #sbtn:active,body:not(.md-rich) .sf #m51menu:active,body:not(.md-rich) #t75 .k75-ar:active,body:not(.md-rich) #t75 .k75-bk:active{background:var(--hov)!important}
+body[data-tab=cal]:not(.md-rich) #main{padding-top:calc(env(safe-area-inset-top) + 56px)!important}
+</style>
 </head><body>
 <div id="login"></div>
 <div id="app" class="hide"><aside id="side"><div class="logo"><svg class="lm" viewBox="201 201 622 622" width="30" height="30" aria-hidden="true"><rect x="201" y="201" width="622" height="622" rx="112" fill="#f6f6f1"/><g fill="none" stroke-width="23"><circle cx="442" cy="606" r="90" stroke="#ea7a5b"/><path stroke="#1d2d4e" d="M436 612V357a40 40 0 0 0-80 0V532C356 578 392 612 436 612H642a40.5 40.5 0 0 1 0 81H515C470 693 436 658 436 612Z"/></g></svg><span>Looma</span></div><div id="nav"></div><div class="sf"><span id="st" onclick="retry()"></span><button onclick="lock()">ロック</button><span class="mt" id="vr"></span></div></aside><main id="main"></main></div>
@@ -701,7 +718,7 @@ body.upd76:not(.md-rich) #m51menu:not(.uns75)::after{content:'';position:absolut
    (4) 更新履歴 HIST にも、新しい版の文を追加する(SW_NOTES とは別に持っている)。
    (5) 出力は index.html と sw.js の両方。sw.js が変わらないと、ブラウザは更新に気づかず、「新しいバージョンがあります」の帯も出ない。
    詳しくは README.txt。 */
-const SRC0=document.documentElement.outerHTML,APPV='1.77.1m';
+const SRC0=document.documentElement.outerHTML,APPV='1.78m';
 document.getElementById('vr').textContent='v'+APPV;
 const ICONS={
   // ① サイドバー・ドック・プライバシー
@@ -2104,7 +2121,7 @@ else if(ss==='note')h=sr('ブラウザ通知','期限が近いToDoを、下の�
 else if(ss==='tag')h=vTags();
 else if(ss==='tpl')h=sht('ToDoテンプレート')+vTpl()+vDia();
 else if(ss==='data')h=sht('保存容量')+'<div id="szbox" class="mt">計算中…</div>'+sht('画像')+sr('保存するときの画像サイズ','これから追加する画像に使います。すでに保存した画像はそのままです',sgc('imx',[['800','小(800px)'],['1280','標準(1280px)'],['1920','大(1920px)'],['0','元のサイズ']],String(IMX())))+sr('画質','',sgc('iq',[['0.6','低'],['0.8','標準'],['0.92','高']],String(IQ())))+`<div class="sr" style="display:block"><b>保存済みの画像をまとめて圧縮</b><div class="mt">上の設定より大きい画像だけを縮めます</div><div id="icbox" style="margin-top:10px"><button onclick="imgPlan()">調べる</button></div></div>`+sht('その他')+sr('日報をテキストで書き出す','日報だけを読みやすい文章にします(暗号化されません)','<button onclick="expT()">テキストで書き出す</button>')+sr('今年度を作成','新年度のデータが未作成のときに使います。未完了のToDoを引き継ぎます','<button onclick="mkFy()">作成</button>');
-else if(ss==='acct')h=sht('ロックとパスワード')+sr('データの暗号化',CF.k?'オン: 日報・ToDo・メモ・設定・画像・添付・バックアップを暗号化して保存しています':'オフ: パスワードを設定(または次のログインで確認)すると、暗号化できます','')+sr('パスワード','起動時のロックと暗号化の鍵に使います(8文字以上がおすすめ)','<button onclick="chPw()">変更</button>')+sr('自動ロック','',`<select onchange="CF.al=+this.value;touch('cfg');vSet()">${[[1,'1分'],[5,'5分'],[15,'15分'],[30,'30分'],[60,'1時間'],[240,'4時間'],[720,'12時間'],[0,'しない']].map(([v,l])=>`<option value="${v}" ${ALM()===v?'selected':''}>${l}</option>`).join('')}</select>`)+(CF.k?sr('パスワード入力を省く','この端末に鍵を覚えさせます。期間中は空欄のままログインできますが、この端末を使える人は誰でも開けます。自分専用の端末だけで使ってください。「ロック」を押すと忘れます',`<select onchange="setRem(this.value)">${[[0,'省かない'],[1,'1日'],[7,'7日'],[30,'30日']].map(([v,l])=>`<option value="${v}" ${(CF.rem||0)===v?'selected':''}>${l}</option>`).join('')}</select>`):'')+(CF.pw?sr('ロック解除のPIN',CF.pin?'設定済み: ロックした画面は数字だけで解除できます(5回間違えるとパスワードが必要)':'ロックした画面を、短い数字で解除できるようにします',`<button onclick="setPin()">${CF.pin?'変更・解除':'設定'}</button>`):'')+sr('復旧コード','パスワードを忘れたときに使います。再発行すると古いコードは使えません','<button onclick="rcNew()">再発行</button>')+sr('今すぐロック','','<button onclick="lock()">'+ic('lock')+' ロックする</button>')+sht('バックアップ')+sr('過去の状態に戻す','データを保存した日ごとに1個、年度ごとに自動でバックアップしています(日報・ToDo・メモが対象)。画像・添付のファイルはコピーせず、バックアップが使っているものを整理で削除しないことで、戻したときに残るようにしています<div id="bkbox" style="margin-top:4px"></div>','<button onclick="bkUi()">バックアップを開く</button>')+sr('残すバックアップの数','年度ごとに、新しいほうからこの個数を残し、古いものから自動で削除します(次にバックアップを作るときに整理されます)',sgc('bkn',BKS.map(n=>[String(n),n+'個']),String(BKN())))+sr('月ごとの古いバックアップ','上の個数より古いバックアップのうち、月ごとに1個(その月で最後のもの)を、最大12か月分残します',onoff(!!CF.bkm,"CF.bkm=true;touch('cfg');render()","CF.bkm=false;touch('cfg');render()"))+sht('データの移行')+sr('全データを書き出す','別の端末へ移すとき用です(画像・添付ファイルも含みます。暗号化がオンなら、書き出したファイルも暗号化されます)。読み込みは、ログイン画面の「データ移行」から行います','<button onclick="exp()">JSONで書き出す</button>')+sr('他の端末のデータと統合する','PCとスマホなど、別々に使った2つのデータを、追加・変更した分だけ1つにそろえます。先に相手の端末で「JSONで書き出す」を行い、そのファイルをここで選びます。競合や削除は、1件ずつ確認します(統合の前に、自動でバックアップを作ります)','<button onclick="mgOpen()">ファイルを選んで統合</button>')+sr('無線でつないで統合する','PCとスマホを、同じWi-Fi(またはテザリング)につないで、QRコードを読み取って統合します。ファイルを運ぶ必要はなく、データはインターネットを通りません。確認コードを見比べてから始まり、取り込む側で内容を確認します','<button onclick="wlOpen()">無線でつなぐ</button>')+sr('保存先','通信はせず、このスマホのアプリの中だけに保存します',`<b>アプリ内</b>`);
+else if(ss==='acct')h=sht('ロックとパスワード')+sr('データの暗号化',CF.k?'オン: 日報・ToDo・メモ・設定・画像・添付・バックアップを暗号化して保存しています':'オフ: パスワードを設定(または次のログインで確認)すると、暗号化できます','')+sr('パスワード','起動時のロックと暗号化の鍵に使います(8文字以上がおすすめ)','<button onclick="chPw()">変更</button>')+sr('自動ロック','',`<select onchange="CF.al=+this.value;touch('cfg');vSet()">${[[1,'1分'],[5,'5分'],[15,'15分'],[30,'30分'],[60,'1時間'],[240,'4時間'],[720,'12時間'],[0,'しない']].map(([v,l])=>`<option value="${v}" ${ALM()===v?'selected':''}>${l}</option>`).join('')}</select>`)+(CF.k?sr('パスワード入力を省く','この端末に鍵を覚えさせます。期間中は空欄のままログインできますが、この端末を使える人は誰でも開けます。自分専用の端末だけで使ってください。「ロック」を押すと忘れます',`<select onchange="setRem(this.value)">${[[0,'省かない'],[1,'1日'],[7,'7日'],[30,'30日']].map(([v,l])=>`<option value="${v}" ${(CF.rem||0)===v?'selected':''}>${l}</option>`).join('')}</select>`):'')+(CF.pw?sr('ロック解除のPIN',CF.pin?'設定済み: ロックした画面は数字だけで解除できます(5回間違えるとパスワードが必要)':'ロックした画面を、短い数字で解除できるようにします',`<button onclick="setPin()">${CF.pin?'変更・解除':'設定'}</button>`):'')+sr('復旧コード','パスワードを忘れたときに使います。再発行すると古いコードは使えません','<button onclick="rcNew()">再発行</button>')+sr('今すぐロック','','<button onclick="lock()">'+ic('lock')+' ロックする</button>')+sht('バックアップ')+sr('今すぐ保存','入力した内容は、自動で保存されます。すぐに保存したいときに押します','<button onclick="clearTimeout(tm);flush()">今すぐ保存</button>')+sr('過去の状態に戻す','データを保存した日ごとに1個、年度ごとに自動でバックアップしています(日報・ToDo・メモが対象)。画像・添付のファイルはコピーせず、バックアップが使っているものを整理で削除しないことで、戻したときに残るようにしています<div id="bkbox" style="margin-top:4px"></div>','<button onclick="bkUi()">バックアップを開く</button>')+sr('残すバックアップの数','年度ごとに、新しいほうからこの個数を残し、古いものから自動で削除します(次にバックアップを作るときに整理されます)',sgc('bkn',BKS.map(n=>[String(n),n+'個']),String(BKN())))+sr('月ごとの古いバックアップ','上の個数より古いバックアップのうち、月ごとに1個(その月で最後のもの)を、最大12か月分残します',onoff(!!CF.bkm,"CF.bkm=true;touch('cfg');render()","CF.bkm=false;touch('cfg');render()"))+sht('データの移行')+sr('全データを書き出す','別の端末へ移すとき用です(画像・添付ファイルも含みます。暗号化がオンなら、書き出したファイルも暗号化されます)。読み込みは、ログイン画面の「データ移行」から行います','<button onclick="exp()">JSONで書き出す</button>')+sr('他の端末のデータと統合する','PCとスマホなど、別々に使った2つのデータを、追加・変更した分だけ1つにそろえます。先に相手の端末で「JSONで書き出す」を行い、そのファイルをここで選びます。競合や削除は、1件ずつ確認します(統合の前に、自動でバックアップを作ります)','<button onclick="mgOpen()">ファイルを選んで統合</button>')+sr('無線でつないで統合する','PCとスマホを、同じWi-Fi(またはテザリング)につないで、QRコードを読み取って統合します。ファイルを運ぶ必要はなく、データはインターネットを通りません。確認コードを見比べてから始まり、取り込む側で内容を確認します','<button onclick="wlOpen()">無線でつなぐ</button>')+sr('保存先','通信はせず、このスマホのアプリの中だけに保存します',`<b>アプリ内</b>`);
 else h=sr('Looma','バージョン '+APPV,'')+(window.updRow?window.updRow():'')+sr('この端末','複数の端末でデータをそろえる(統合)とき、どの端末で変えたかを見分ける印です。日報・ToDoなどのデータには含まれず、統合用の書き出しファイルにだけ入ります','<b>'+LM56.kind+' ・ '+LM56.dev().slice(1,7)+'</b>')+sr('使い方・仕様','各タブの使い方、書き方のルール、仕組み、手順、メッセージ(エラー)の意味、いまの仕様でできないことを、キーワードで調べられます(検索タブで「?」から始めて入力しても探せます)','<button onclick="hlpOpen()">開く</button>')+sr('アップデート履歴','','<button onclick="histOpen()">開く</button>')+sht('開発者向け')+sr('開発者向けページ','','<button onclick="devOpen()">開く</button>');
 $('#main').innerHTML=`<div class="hd"><h2>${(SSN.find(x=>x[0]===ss)||[0,'設定'])[1]}</h2></div><div class="sg"><div class="sn">${SSN.map(([k,n])=>`<button class="${ss===k?'on':''}" onclick="ss='${k}';vSet()">${n}</button>`).join('')}</div><div class="pn">${h}</div></div>`;if(ss==='data')szFill();if(ss==='acct')bkFill()}
 const sgc=(k,o,c)=>`<div class="seg">${o.map(([v,n])=>`<button class="${c===v?'on':''}" onclick="setCf('${k}','${v}')">${n}</button>`).join('')}</div>`;
@@ -3383,16 +3400,19 @@ function initHd(){
   const st=$('#st');
   if(st&&mb)new MutationObserver(()=>mb.classList.toggle('uns75',st.className==='er'||/未保存|保存できません|失敗/.test(st.textContent))).observe(st,{childList:true,characterData:true,subtree:true,attributes:true});
 }
+/* v1.78m: ヘッダー = 左にLoomaのアイコン + 画面のタイトル(今日は「今日 12/20(日)」) / 右に検索・三本線 */
+const CHV=d=>'<svg class="k78-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="'+(d<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'"/></svg>';
+const lgo=()=>{const s=$q('#side .logo svg');if(!s)return'';const n=s.cloneNode(true);n.setAttribute('width','30');n.setAttribute('height','30');n.setAttribute('class','lm k78-lg');n.setAttribute('role','img');n.setAttribute('aria-label','Looma');n.removeAttribute('aria-hidden');return n.outerHTML};
 function hd75(){
   const t=$('#t75');if(!t)return;
-  const bk='<button class="k75-bk" onclick="back75()" aria-label="戻る">‹</button>';
+  const bk='<button class="k75-bk" onclick="back75()" aria-label="戻る">'+CHV(-1)+'</button>';
   let h='';
   if(tab==='cal'){
     const y=+cmM.slice(0,4),m=+cmM.slice(5,7);
-    h=`<button class="k75-ar" onclick="cm75(-1)" aria-label="前の月">‹</button><label class="k75-ym"><b>${y}年${m}月</b><input type="month" value="${cmM}" aria-label="年月を選ぶ" onchange="if(this.value){cmM=this.value;render()}"></label><button class="k75-ar" onclick="cm75(1)" aria-label="次の月">›</button>${cmM!==TD().slice(0,7)?'<button class="k75-td" onclick="cm75(0)">今日</button>':''}`;
-  }else if(tab==='today')h=`<b class="k75-tt">今日</b><span class="mt k75-sub">${sw(TD())}</span>`;
-  else if(tab==='memo')h='<b class="k75-tt">メモ</b>';
-  else h=bk+`<b class="k75-tt">${tab==='diary'&&dv!=='d'?'その他の記録':(TTL[tab]||'')}</b>`;
+    h=lgo()+'<button class="k75-ar" onclick="cm75(-1)" aria-label="前の月">'+CHV(-1)+'</button><label class="k75-ym"><b>'+y+'年'+m+'月</b><input type="month" value="'+cmM+'" aria-label="年月を選ぶ" onchange="if(this.value){cmM=this.value;render()}"></label><button class="k75-ar" onclick="cm75(1)" aria-label="次の月">'+CHV(1)+'</button>'+(cmM!==TD().slice(0,7)?'<button class="k75-td" onclick="cm75(0)">今日</button>':'');
+  }else if(tab==='today')h=lgo()+'<b class="k75-tt">今日</b><span class="mt k75-sub">'+sw(TD())+'</span>';
+  else if(tab==='memo')h=lgo()+'<b class="k75-tt">メモ</b>';
+  else h=bk+'<b class="k75-tt">'+(tab==='diary'&&dv!=='d'?'その他の記録':(TTL[tab]||''))+'</b>';
   t.innerHTML=h;
 }
 window.back75=function(){
@@ -3408,24 +3428,20 @@ function nav75(){
   n.innerHTML=[['today','今日'],['cal','カレンダー'],['memo','メモ']].map(([k,l])=>`<button class="n-${k} ${on(k)?'on':''}" onclick="go75('${k}')">${l}${k==='today'?nbH('today'):k==='cal'?nbH('todo'):''}</button>`).join('');
 }
 function menu75(){
+  /* v1.78m: 三本線は「その他の記録」「設定」(カレンダーでは3つ目に「カレンダーの表示」)だけ。
+     無線で統合・モード切替・使い方・更新履歴・ロック・今すぐ保存は、設定の中にある */
   const it=[
     [ic('timeline')+' その他の記録 <small>タイムライン・週のまとめ・月のまとめ</small>',()=>rec75('t')],
-    [ic('sync')+' 無線でつないで統合',()=>wlOpen()],
-    [ic('setAct')+' 設定'+(window.updBadge?window.updBadge():''),()=>{tab='set';render();scrollTo(0,0)}],
-    [ic('modeRich')+' モード切替 <small>リッチモードへ</small>',()=>{if(confirm('リッチモード(ボード中心の画面)に切り替えますか？\nデータは通常モードと共通です。'))setMode('rich')}],
-    [ic('help')+' 使い方・仕様',()=>{if(tab!=='help'&&tab!=='hist')HB=tab;tab='help';render();scrollTo(0,0)}],
-    [ic('history')+' 更新履歴',()=>{histOpen();scrollTo(0,0)}],
-    [ic('setData')+' 今すぐ保存',()=>{clearTimeout(tm);flush()}],
-    [ic('lock')+' ロック',()=>lock()]
+    [ic('setAct')+' 設定'+(window.updBadge?window.updBadge():''),()=>{tab='set';render();scrollTo(0,0)}]
   ];
-  if(tab==='cal')it.unshift([ic('month')+' カレンダーの表示 <small>繰り返し・タグ</small>',()=>calOpt75()]);
+  if(tab==='cal')it.push([ic('month')+' カレンダーの表示 <small>繰り返し・タグ</small>',()=>calOpt75()]);
   shOpen('メニュー',null,it);
 }
 /* 右下の＋ */
 function initFab(){
   const f=$('#fab');if(!f||$('#a75'))return;
   const a=document.createElement('div');a.id='a75';
-  a.innerHTML='<button data-k="e">'+ic('event')+' 予定・ToDoを追加</button><button data-k="d">'+ic('diary')+' 日記を書く</button>';
+  a.innerHTML='<button data-k="e">'+ic('event')+' ToDo・予定を追加</button><button data-k="d">'+ic('diary')+' 日記を書く</button>';
   $('#app').appendChild(a);
   const _fo=f.onclick;
   const close=()=>{a.classList.remove('open');f.classList.remove('open')};
@@ -3438,7 +3454,7 @@ function initFab(){
   a.onclick=e=>{
     const k=e.target.closest('button');if(!k)return;close();
     const d=tab==='cal'?cmD:TD();
-    if(k.dataset.k==='e')openT(null,{d,kd:'e'});
+    if(k.dataset.k==='e')openT(null,{d,kd:tab==='today'?'t':'e'});
     else{const g=G(d);fo=txT(g)?0:1;PT=tab;dv='d';cur=d;tab='diary';render();scrollTo(0,0)}
   };
   document.addEventListener('click',e=>{if(a.classList.contains('open')&&!e.target.closest('#a75,#fab'))close()});
@@ -3452,7 +3468,7 @@ function post75(){
   if(!s){close75();const a=$('#a75');if(a)a.classList.remove('open');b.removeAttribute('data-f75');return}
   if(MAIN.includes(tab))PT=tab;
   if(tab!=='cal'&&SD)close75();
-  b.dataset.f75=(tab==='cal'||tab==='memo'||tab==='set')?'1':'0';
+  b.dataset.f75=(tab==='today'||tab==='cal'||tab==='memo'||tab==='set')?'1':'0';
   const a=$('#a75');if(a)a.classList.remove('open');
   hd75();nav75();
   const dm=$q('#bd75 .dm');if(dm)dm.style.display=isWr(G(TD()))?'block':'none';
@@ -3496,17 +3512,17 @@ vh75();
   const spl=a=>[['l',a]];
   put({id:'sp',c:'tab',t:'スマホ版の操作',go:'cal',k:'スマホ 長押し 移動 追加 検索 タブ ホーム画面 下のタブ カレンダー 今日 メモ メニュー 三本線',r:['pcmobile','start','mig'],b:spl([
     '下のタブは「今日」「カレンダー」「メモ」の3つです。アプリを開いたとき最初に出る画面は、設定の「動作」で選べます(この端末だけの設定です)。',
-    '右上の虫眼鏡で検索、三本線のメニューから「その他の記録」「無線でつないで統合」「設定」「モード切替」「使い方・仕様」「ロック」を開きます。',
+    '右上の虫眼鏡で検索、三本線のメニューから「その他の記録」と「設定」(カレンダーでは「カレンダーの表示」も)を開きます。無線でつないで統合、モード切替、使い方・仕様、アップデート履歴、ロック、今すぐ保存は、「設定」の中にあります。',
     'カレンダーでは、日付をタップすると下から「その日の予定・ToDo・日記」が出ます。右下の「＋」で、予定・ToDoの追加か、日記を書くかを選べます。',
     '移動: 項目を長押しして持ち上げ、移動先をタップします。同じ項目をタップすると中止します。'])});
-  put({id:'today',c:'tab',t:'「今日」タブ',go:'today',k:'ホーム トップ 起動 予定 ToDo 日付未定 期限切れ 去年の今日 クイック入力 日記ボタン',r:['pcmobile','qadd','done'],b:spl([
+  put({id:'today',c:'tab',t:'「今日」タブ',go:'today',k:'ホーム トップ 起動 予定 ToDo 日付未定 期限切れ 去年の今日 追加 日記 右下の＋',r:['pcmobile','qadd','done'],b:spl([
     '上から「予定」「ToDo」「日付未定・期限切れのToDo」「去年の今日」の順に並びます。',
     'ToDoは、チェックで完了にできます。項目の名前をタップすると、詳しい入力画面が開きます。',
     '「日付未定・期限切れのToDo」は折りたたまれていて、件数だけが見えます。開くと、今日・明日へ移せます。',
     '「去年の今日」は、1〜5年前の同じ日の日記がある場合だけ、冒頭の1行を小さく出します。タップでその日の日記が開きます。',
-    '画面の下の入力バーは、左から「日記ボタン」「クイック入力」「＋」です。文字を入れて「↑」を押すと、すぐ追加されます(時刻つきは予定、なしはToDo)。入力欄が空のときの「＋」は、詳しい入力画面を開きます。日記ボタンは、今日の日記を開きます(書いてあるときは小さな印がつきます)。'])});
+    '右下の「＋」を押すと、「ToDo・予定を追加」と「日記を書く」を選べます。「ToDo・予定を追加」では、詳しい入力画面が開きます(種類でToDoか予定かを選びます)。「日記を書く」は、今日の日記を開きます。'])});
   put({id:'diary',c:'tab',t:'「日記」(PC版の日報)',go:'cal',k:'日記 日報 PDCA Plan Do Check Action 連続 前回Action 引き継ぎ 本文 一言',r:['pcmobile','prevA','dtpl','streak'],b:spl([
-    '日記は、カレンダーの日付をタップして「日記を書く」、今日タブの日記ボタン、右下の「＋」から開きます。',
+    '日記は、カレンダーの日付をタップして「日記を書く」、右下の「＋」(今日・カレンダー)から開きます。',
     '本文欄に、その日のことを一言からそのまま書けます。PDCA(Plan・Do・Check・Action)は「PDCAで振り返る」を開いたときだけ出ます。すでにPDCAに書いてある日は、最初から開いています。',
     '上に、日付と連続記入日数が出ます。前回のActionがあってPlanにまだ入っていないときは、「前回のAction: … [Planに引き継ぐ]」と案内が出ます。自動では書き足しません。',
     '内部のデータはPC版の日報と同じです。'])});
@@ -3524,19 +3540,19 @@ vh75();
       '週の表・朝昼の7列(PC) ⇔ スマホの通常モードにはありません(「詳しく入力…」で朝・昼などを編集できます)。',
       'タイムライン・週のまとめ・月のまとめ(PC: 日報タブの中) ⇔ 三本線のメニュー「その他の記録」(スマホ): 画面の中のボタンで行き来します。',
       '日報タブのPDCA(PC) ⇔ 日記の「PDCAで振り返る」(スマホ): 本文が主役で、PDCAは任意で開きます。',
-      'ひとこと日報(PC) ⇔ 今日タブの日記ボタン・日記(スマホ)。',
-      '設定・無線でつないで統合・使い方・ロック(PC: 左のタブや下部) ⇔ 三本線のメニュー(スマホ)。',
+      'ひとこと日報(PC) ⇔ 右下の「＋」の「日記を書く」・日記(スマホ)。',
+      '設定・無線でつないで統合・使い方・ロック(PC: 左のタブや下部) ⇔ 三本線のメニューの「設定」の中(スマホ)。',
       '検索(PC: 検索タブ) ⇔ 右上の虫眼鏡(スマホ): キーワード検索とチャット検索があります。',
       '起動時に開く画面: PC版は設定ファイルに保存して統合で共有しますが、スマホ版は端末ごとに別保存です(統合しても上書きされません)。通常モードの初期値は「カレンダー」です。'
     ]],
-    ['n',['リッチモード(ボード中心の画面)は、これまで通りです。三本線のメニューの「モード切替」で、通常モードと行き来できます。']]
+    ['n',['リッチモード(ボード中心の画面)は、これまで通りです。設定 › 外観 の「モード」で、通常モードと行き来できます。']]
   ]});
   _hlA=null;
   HIST.unshift(['v1.75m','2026/12/19','通常モードの画面を、「毎日開くカレンダーアプリ」の手触りに作り直しました。下のタブは「今日」「カレンダー」「メモ」の3つにし、アプリを開くとまずカレンダーが出ます(起動時のタブは設定で変えられ、この端末だけに保存されます)。カレンダーは、予定とToDoを帯で並べたTimeTree風の月表示で、日付をタップすると下からその日の予定・ToDo・日記が出ます。右下の「＋」では、予定・ToDoの追加か日記を書くかを選べます。今日タブは「予定」「ToDo」「日付未定・期限切れ(折りたたみ)」「去年の今日」の順にし、画面の下に日記ボタンつきのクイック入力バーを固定しました。「日報」は、スマホでは「日記」と呼び、本文を主役にしてPDCAは任意で開く形にしました(前回のActionは、案内を押したときだけPlanに入ります)。タイムライン・週のまとめ・月のまとめは、三本線のメニューの「その他の記録」にまとめ、無線での統合や設定、モード切替、使い方、ロックもメニューから開けます。「使い方・仕様」に、PC版とスマホ版の対照表を加えました。データの形・暗号化・統合・リッチモードは変えていません。']);
 }
 
 /* ---------- 起動 ---------- */
-initHd();initBar();initFab();
+initHd();initFab(); /* v1.78m: 今日タブの下の入力バー(initBar)は使わない。追加は右下の＋に集約 */
 })();
 
 
@@ -3621,20 +3637,20 @@ new MutationObserver(ms=>{
 
   ov('quick',[
     ['下のタブの件数バッジ','下のタブの件数バッジ: 「今日」には今日の未完了のToDoの数(青)、「カレンダー」には期限切れのToDoの数(赤)が出ます。0件のときは出ません。設定 › 外観 の「タブの件数バッジ」でオフにできます。'],
-    ['「今日」タブでは、入力欄が','「今日」タブの下の入力バーは、項目が増えても位置が変わりません。'],
+    ['「今日」タブでは、入力欄が','右下の「＋」は、項目が増えても位置が変わりません。'],
     ['キーボードの N',null]]);
   {const e=H('quick');if(e){e.t=e.t.replace('・N と /','');e.k=(e.k||'').replace('ショートカット','')}}
   ov('qadd',[
-    ['「今日」「ToDo・カレンダー」タブの入力欄','「今日」タブの入力バーと、カレンダーの日付シートの入力欄では、日付や時刻を文章の中に混ぜて書くと、自動で読み取って振り分けます。読み取られた部分はタイトルから取り除かれます。今日タブの入力バーでは、入力中に「どう登録されるか」が上にプレビュー表示されます。'],
+    ['「今日」「ToDo・カレンダー」タブの入力欄','カレンダーの日付シートの入力欄では、日付や時刻を文章の中に混ぜて書くと、自動で読み取って振り分けます。読み取られた部分はタイトルから取り除かれます。'],
     ['日付なし(ToDo・カレンダータブ','日付なし(カレンダーの日付シート): 開いている日付のToDo。時刻だけ書いたときは、その日の予定。'],
     ['日付なし(今日タブ)','日付なし(今日タブ): 今日のToDo。'],
     ['表の各マスの欄',null],
     ['提出書類を確認','提出書類を確認 → 日付なし(今日タブなら今日のToDo)']]);
-  ov('q-date-words',[['入力中に、下に「どう登録','入力中に、「どう登録されるか」のプレビューが出ます(今日タブの入力バー)。確かめてから「改行」キーを押します。']]);
+  ov('q-date-words',[['入力中に、下に「どう登録',null]]);
   L('q-todo-add',[
-    '「今日」タブ: 下の入力バーに書いて、「↑」か「改行」キーで追加します。日付を書かなければ今日のToDo、時刻を書くと今日の予定になります。',
+    '「今日」タブ: 右下の「＋」を押して「ToDo・予定を追加」を選び、詳しい入力画面に書いて追加します。日付の初期値は今日です。',
     'カレンダー: 日付をタップして、下から出るシートの入力欄に書いて追加します。選んだ日付で入ります。',
-    '右下の「＋」の「予定・ToDoを追加」、または今日タブの入力欄が空のときの「＋」から、「詳しく入力…」の画面(日付・繰り返し・サブタスクなど全項目)が開きます。',
+    '詳しい入力画面(日付・繰り返し・サブタスクなど全項目)では、種類(ToDoか予定か)を選べます。右下の「＋」の「ToDo・予定を追加」から開きます。',
     '入力欄には、日付・時刻・タグ(#)・優先度(!高)を、文章の中に混ぜて書けます(「入力欄に書けるキーワード」を参照)。']);
   L('q-nodate',[
     '日付を書かずに追加すると、今日のToDoになります。日付未定のToDoにしたいときは、「詳しく入力…」で日付を空欄にします(予定は日付が必須です)。',
@@ -3787,6 +3803,8 @@ if('serviceWorker' in navigator){
     w.addEventListener('statechange',()=>{if(w.state==='redundant'&&pendingSw===w){pendingSw=null;pendingInfo=null;mark();const b=document.getElementById('upd75');if(b)b.classList.remove('on')}});
     const info=await ask(w);
     if(pendingSw!==w)return;
+    /* v1.78m: 待機中の版が、いま開いている画面と同じ番号なら、画面はすでにその版になっている(古い仕組みのときに起きる)。確認の帯は出さない */
+    if(info&&info.ver&&info.ver===APPV){pendingSw=null;pendingInfo=null;mark();return}
     pendingInfo=info;offer();
   };
   sw.ready.then(r=>{
@@ -3820,6 +3838,9 @@ HIST.unshift(['v1.76m','2026/12/20','スマホの通常モードの言葉を、�
   HIST.unshift(['v1.77.1m','2026/12/20','スマホ版の右上の三本線(メニュー)を押しても何も起きない不具合を直しました。メニューを開く処理が、下からせり上がるメニューの部品を呼び出せず、エラーで止まっていたためです。カレンダーの「表示」メニューも同じ原因だったので、あわせて直りました。データの形・暗号化・リッチモードは変えていません。']);
 }
 
+
+/* ===== v1.78m ===== */
+HIST.unshift(['v1.78m','2026/12/20','新しいバージョンが、［今すぐ更新］を押す前に先に画面へ反映されてしまう不具合を直しました。原因は、アプリのファイルを毎回ネットワークの最新から取っていたことです。これからは、いま動いている版のファイルを使い、［今すぐ更新］を押したときだけ新しい版に切り替わります(新しい版はその間に裏で準備されます)。上のヘッダーは、左にLoomaのアイコンとタイトル(今日タブは「今日 12/20(日)」)、右に検索の虫眼鏡と三本線を、同じ大きさでそろえました。月を移す矢印と「今日」ボタンも作り直し、「今日」ボタンは、いま見ている月が今月でないときだけ出ます。三本線のメニューは「その他の記録」「設定」(カレンダーでは「カレンダーの表示」も)だけにしました。無線での統合・モード切替・使い方・アップデート履歴・ロックは「設定」の中にあります(「今すぐ保存」は 設定 › アカウント › バックアップ に移しました)。「今日」タブの下の入力バーをやめ、追加は右下の「＋」に集約しました。「＋」を押すと「ToDo・予定を追加」「日記を書く」を選べます。データの形・暗号化・リッチモードは変えていません。']);
 
 /* ===== v1.77: 使い方・仕様「PC版とスマホ版で引き継がれる設定／端末ごとの設定」 ===== */
 (function(){
