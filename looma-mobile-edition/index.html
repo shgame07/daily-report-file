@@ -746,6 +746,40 @@ body.k79-sw .k75-c{-webkit-tap-highlight-color:transparent}
 #g79.pass{pointer-events:none}
 #g79.pass .g79-h{box-shadow:none}
 #g79.pass .g79-b{pointer-events:auto}
+/* 1.80m: ＋の選択肢の影が箱の端で四角く切れないように、影の分の余白をとる(位置は margin で相殺) */
+#a75,#add{box-sizing:content-box;padding:14px 20px 26px!important;margin:-14px -20px -26px!important}
+#a75,#add,#add.open{pointer-events:none}
+#a75 button,#add.open button{pointer-events:auto}
+
+/* ===== 1.81m: 見た目と動きの仕上げ ===== */
+/* 背景のにじみ(灰色・だいだい)が影のように見えるので、無地にする */
+body:not(.md-rich){background:var(--bg)!important}
+/* 設定の「モード」: 文字が1文字ずつ折り返して崩れないようにする */
+.mds button{display:flex!important;flex-direction:column;align-items:flex-start;gap:4px}
+/* 下から出るメニュー: 説明の文字は2行目にする */
+.m51-b>button small{display:block;width:100%;font-size:12px;color:var(--mt);line-height:1.4}
+.m51-b>button{flex-wrap:wrap;align-content:center;padding-top:8px;padding-bottom:8px}
+/* ＋の選択肢: どの画面でも、＋に近いものから順に出て、閉じるときは静かに消える */
+#a75{transition:opacity .16s ease,transform .16s ease,display .16s allow-discrete}
+#a75:not(.open){opacity:0;transform:translateY(8px)}
+#a75:not(.open) button{pointer-events:none!important}
+#a75.open button{animation:m51pop .26s cubic-bezier(.2,1.2,.4,1) backwards}
+#a75.open button:nth-last-child(2),#add.open button:nth-last-child(2){animation-delay:.03s}
+#a75.open button:nth-last-child(3),#add.open button:nth-last-child(3){animation-delay:.06s}
+#add.open button:nth-last-child(1){animation-delay:0s}
+#add.open button:nth-last-child(4){animation-delay:.09s}
+#add.open button:nth-last-child(5){animation-delay:.12s}
+#add.open button:nth-last-child(n+6){animation-delay:.15s}
+/* 押した手ごたえ(押している間だけ少し沈む) */
+#a75 button:active,#add button:active,.m51-b>button:active,.mds button:active,.seg>button:active{transform:scale(.96)!important}
+#nav button:active{opacity:.6}
+/* 入力の画面(下から出る): 閉じるときも、下へ滑って消える */
+body:not(.md-rich) dialog#dlg{transition:transform .2s ease-in,opacity .2s ease-in,display .2s allow-discrete,overlay .2s allow-discrete}
+body:not(.md-rich) dialog#dlg:not([open]){transform:translateY(40%);opacity:0;pointer-events:none}
+/* OSの「視差効果を減らす」では、ここで足した動きも止める */
+@media (prefers-reduced-motion:reduce){#a75,#a75.open button,#add.open button,body:not(.md-rich) dialog#dlg{animation:none!important;transition:none!important}}
+.upd76l li.uh{list-style:none;margin:10px 0 2px -1.2em;font-weight:700}.upd76l li{margin:3px 0;line-height:1.6}
+.hist .uh{font-weight:700;margin-top:8px}.hist .ui{line-height:1.6;margin:2px 0;padding-left:1em;text-indent:-1em}
 </style>
 </head><body>
 <div id="login"></div>
@@ -759,7 +793,7 @@ body.k79-sw .k75-c{-webkit-tap-highlight-color:transparent}
    (4) 更新履歴 HIST にも、新しい版の文を追加する(SW_NOTES とは別に持っている)。
    (5) 出力は index.html と sw.js の両方。sw.js が変わらないと、ブラウザは更新に気づかず、「新しいバージョンがあります」の帯も出ない。
    詳しくは README.txt。 */
-const SRC0=document.documentElement.outerHTML,APPV='1.80m';
+const SRC0=document.documentElement.outerHTML,APPV='1.81m';
 document.getElementById('vr').textContent='v'+APPV;
 const ICONS={
   // ① サイドバー・ドック・プライバシー
@@ -1658,7 +1692,7 @@ $('#dlg').innerHTML=`<h3 style="margin-top:0">この日だけ変更</h3><div cla
 function exSave(){const t=DR.t,d=$('#xd').value;if(!d||!occ(t,d))return alert('その日は、繰り返しの対象日ではありません。日付を選び直してください');const ti=$('#xti').value.trim();if(!ti)return alert('タイトルが空です');const o=own(t.id);if(!o)return;const s=Y[o[0]].todos[o[1]],x={};if(ti!==s.ti)x.ti=ti;if(s.kd==='e'&&$('#xtm')){const tm=$('#xtm').value.trim().slice(0,20);if(tm!==s.tm)x.tm=tm}const sl=+$('#xsl').value;if(sl!==s.sl)x.sl=sl;s.ex=s.ex||{};const ch=Object.keys(x).length;if(ch)s.ex[d]=x;else delete s.ex[d];if(!Object.keys(s.ex).length)delete s.ex;touch(o[0]);DR.t=JSON.parse(JSON.stringify(s));DR.v=1;DR.od=d;render();drawTV();toast(ch?sd(d)+' だけ変更しました':sd(d)+' は、ふだんと同じ内容です')}
 function exDel(d){const o=own(DR.t.id);if(!o)return;d=d||($('#xd')&&$('#xd').value)||DR.od;const s=Y[o[0]].todos[o[1]];if(!s.ex||!s.ex[d])return;delete s.ex[d];if(!Object.keys(s.ex).length)delete s.ex;touch(o[0]);DR.t=JSON.parse(JSON.stringify(s));DR.v=1;render();drawTV()}
 function exRm(d){if(!confirm(sd(d)+' の変更を元に戻しますか？'))return;exDel(d)}
-const histT=t=>{t=t.replace(/(^|。)[(（][0-9０-９]+[)）]/g,'$1');const o=[];let d=0,s='';for(const c of t){s+=c;if('(「（['.includes(c))d++;else if(')」）]'.includes(c))d=Math.max(0,d-1);else if(c==='。'&&d===0){o.push(s);s=''}}if(s.trim())o.push(s);return o.length>1?'<ul class="hl">'+o.map(x=>'<li>'+x.replace(/。$/,'')+'</li>').join('')+'</ul>':t};
+const histT=t=>{if(t.startsWith('【'))return t.split('\n').map(x=>x.startsWith('【')?'<div class="uh">'+x+'</div>':'<div class="ui">'+x+'</div>').join('');t=t.replace(/(^|。)[(（][0-9０-９]+[)）]/g,'$1');const o=[];let d=0,s='';for(const c of t){s+=c;if('(「（['.includes(c))d++;else if(')」）]'.includes(c))d=Math.max(0,d-1);else if(c==='。'&&d===0){o.push(s);s=''}}if(s.trim())o.push(s);return o.length>1?'<ul class="hl">'+o.map(x=>'<li>'+x.replace(/。$/,'')+'</li>').join('')+'</ul>':t};
 let NB={a:0,b:0};
 const nbN=()=>{if(CF.nb===false)return{a:0,b:0};const td=TD(),T=todos();return{a:dayT(T,td).filter(t=>t.kd!=='e'&&!isD(t,td)).length,b:T.filter(t=>t.kd!=='e'&&!t.rp&&!t.dd&&due(t)&&due(t)<td).length}};
 const nbH=k=>{const v=k==='today'?NB.a:k==='todo'?NB.b:0;return v?`<span class="nb${k==='todo'?' wr':''}" title="${k==='today'?'今日の未完了 ':'期限切れ '}${v}件">${v>99?'99+':v}</span>`:''};
@@ -3835,7 +3869,7 @@ if('serviceWorker' in navigator){
     const i=pendingInfo,nv=i&&i.ver,nt=i&&i.notes&&i.notes.length?i.notes:null,w=document.createElement('div');w.id='lnw';
     w.innerHTML='<div class="lnb" role="dialog" aria-modal="true" aria-labelledby="upd76h"><h3 id="upd76h">新しいバージョンがあります</h3>'
       +(nv?'<div class="mt">v'+esc(APPV)+' → v'+esc(nv)+(nv===APPV?'（同じ番号の更新版）':'')+'</div>':'')
-      +'<div class="lnt">'+(nt?'<ul class="upd76l">'+nt.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p>更新内容を取得できませんでした。更新しても、保存済みのデータはそのままです。更新後は、設定 › このアプリ › アップデート履歴 で内容を見られます。</p>')
+      +'<div class="lnt">'+(nt?'<ul class="upd76l">'+nt.map(x=>x.startsWith('【')?'<li class="uh">'+esc(x)+'</li>':'<li>'+esc(x.replace(/^・/,''))+'</li>').join('')+'</ul>':'<p>更新内容を取得できませんでした。更新しても、保存済みのデータはそのままです。更新後は、設定 › このアプリ › アップデート履歴 で内容を見られます。</p>')
       +'<p class="mt">更新の前に、保存していないデータは自動で保存します。いま更新しなくても、あとから三本線メニューの「設定」や、設定 › このアプリ から更新できます。</p></div>'
       +'<div class="lne" id="upd76e" role="alert"></div>'
       +'<div class="lnf"><button class="p" id="upd76u">今すぐ更新</button><button id="upd76l">あとで</button></div></div>';
@@ -4077,8 +4111,11 @@ function fabApply(){
 window.fab79reset=function(){FP=null;try{localStorage.removeItem(FK)}catch(e){}fabApply();toast('＋ボタンを、元の位置に戻しました')};
 function fabDrag(){
   const f=$q('#fab');if(!f||f._d79)return;f._d79=1;
-  let dr=null,last=0;
-  f.addEventListener('pointerdown',e=>{if(rich()||(e.button||0)>0)return;dr={id:e.pointerId,x0:e.clientX,y0:e.clientY,moved:0,th:e.pointerType==='mouse'?6:12,r:f.getBoundingClientRect()}});
+  let dr=null,last=0,snap=null;
+  f.addEventListener('pointerdown',e=>{if(rich()||(e.button||0)>0)return;dr={id:e.pointerId,x0:e.clientX,y0:e.clientY,moved:0,th:e.pointerType==='mouse'?6:12,r:null};
+    /* 吸い付き中につかんだら先に終わらせ、押して縮む前の大きさで位置を測る */
+    if(snap){snap.finish();snap=null}
+    const c=f.getBoundingClientRect(),w=f.offsetWidth||FW,h=f.offsetHeight||FW,L=c.left+(c.width-w)/2,T=c.top+(c.height-h)/2;dr.r={left:L,top:T,width:w,height:h}});
   f.addEventListener('contextmenu',e=>e.preventDefault());
   f.addEventListener('pointermove',e=>{
     if(!dr||e.pointerId!==dr.id)return;
@@ -4099,10 +4136,14 @@ function fabDrag(){
     const w=d.r.width||FW,h=d.r.height||FW;
     const side=(d.x+w/2)<innerWidth/2?'l':'r',b=clampB(innerHeight-(d.y+h));
     FP={s:side,b};try{localStorage.setItem(FK,JSON.stringify(FP))}catch(_){}
+    /* 先に最終の位置へ置いてから、その差のぶんだけを1回で動かす(途中で位置の指定を入れ替えないので、がくっとしない) */
+    const p=f.getBoundingClientRect();
+    ['left','top','right','bottom','transition'].forEach(k=>f.style.removeProperty(k));
+    fabApply();
+    const q=f.getBoundingClientRect();
     f.classList.remove('g79-drag');
-    f.style.transition='left .2s ease,top .2s ease';
-    f.style.setProperty('left',(side==='l'?16:innerWidth-16-w)+'px','important');f.style.setProperty('top',(innerHeight-b-h)+'px','important');
-    setTimeout(()=>{['left','top','right','bottom','transition'].forEach(p=>f.style.removeProperty(p));fabApply()},240);
+    const mx=p.left+p.width/2-q.left-q.width/2,my=p.top+p.height/2-q.top-q.height/2;
+    if(f.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)snap=f.animate([{translate:mx+'px '+my+'px'},{translate:'0px 0px'}],{duration:280,easing:'cubic-bezier(.2,.8,.3,1)'});
   };
   f.addEventListener('pointerup',end);f.addEventListener('pointercancel',end);
   /* 動かしたあとの指離しで、メニューが開いてしまうのを防ぐ */
@@ -4220,6 +4261,7 @@ window.K79={reset,go};
 
 /* ---------- 更新のお知らせ ---------- */
 HIST.unshift(['v1.80m','2026/12/21','追加: カレンダーの月移動が、指の動きに合わせて前後の月が地続きでついてくる形になりました(◀▶ボタンも同じ動きです)。設定の説明で、「☰」から次の項目へ移ることも案内します。変更: ＋ボタンを動かすときの指のふるえや、項目が多いメニューの開き方を直しました。なくなった: ありません。']);
+HIST.unshift(['v1.81m','2026/12/25',['【追加した項目】','・ボタンを押したときに少し沈む動き','・＋の選択肢と入力画面の、閉じるときの動き','【変更した項目】','・＋ボタンが端に吸い付くときの動きを、なめらかにしました','・＋の選択肢の影が切れないようにしました','・設定の「モード」とメニューの文字の崩れを直しました','・更新内容を、追加・変更・削除の3つに分けて表示します','【削除した項目】','・背景のにじんだ色'].join('\n')]);
 })();
 
 
